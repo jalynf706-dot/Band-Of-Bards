@@ -1,3 +1,16 @@
 # Unity regenerates this local cache when the project is opened.
-/[Ll]ibrary/
-/Logs/
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+UserSettings/
+
+.vs/
+.vscode/
+.idea/
+
+*.csproj
+*.sln
+*.slnx
