@@ -1,2 +1,2 @@
 # MUSI-4450-Final-Project
-Medieval music adventure built with processing and Max/MSP
+Medieval music adventure built with Unity and Max/MSP
