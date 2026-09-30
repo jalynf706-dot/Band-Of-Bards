@@ -14,7 +14,6 @@ namespace extOSC.Editor
 
 		static OSCHierarchyIcon()
 		{
-			EditorApplication.hierarchyWindowItemOnGUI += DrawHierarchyIcon;
 		}
 
 		#endregion
