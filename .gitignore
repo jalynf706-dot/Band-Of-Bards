@@ -1,17 +1,27 @@
-# Unity regenerates this local cache when the project is opened.
+# Unity
 [Ll]ibrary/
 [Tt]emp/
-[Oo]bj/
-[Bb]uild/
-[Bb]uilds/
 [Ll]ogs/
 UserSettings/
 
+# IDE files
 .vs/
 .vscode/
 .idea/
-.vsconfig
 
+# Visual Studio generated files
 *.csproj
 *.sln
 *.slnx
+*.user
+
+# Local config
+.vsconfig
+
+# Max/MSP autosaves and backups
+.maxproj.user
+*.bak
+
+# ChucK recordings/temp files (if you generate any)
+*.wav
+*.aiff
