@@ -731,7 +731,7 @@ public class LibPdInstance : MonoBehaviour
 				activePatches[i].pipePrintToConsole = pipePrintToConsoleStatic;
 		}
 
-		#if UNITY_EDITOR
+#if UNITY_EDITOR
 		string lastName = patchName;
 
 		//We use this to store the name of our PD patch as a string, as we need
@@ -743,7 +743,7 @@ public class LibPdInstance : MonoBehaviour
 		   ((patch != null) && (patchDir == null)) ||
 		   ((patch != null) && (patchDir != null) && (patchDir.IndexOf("StreamingAssets") != -1))) //This is unfortunately necessary to upgrade the serialised data saved from versions of LibPdIntegration < v2.0.1.
 		{
-			patchDir = AssetDatabase.GetAssetPath(patch.GetInstanceID());
+			patchDir = AssetDatabase.GetAssetPath(patch);
 
 			//Strip out "Assets/StreamingAssets", as the files won't be in the
 			//Assets folder in a built version, only when running in the editor.
@@ -752,12 +752,12 @@ public class LibPdInstance : MonoBehaviour
 			//Remove the name of the patch, as we only need the directory.
 			patchDir = patchDir.Substring(0, patchDir.LastIndexOf('/') + 1);
 		}
-		#endif
-	}
+#endif
+    }
 
-	//--------------------------------------------------------------------------
-	/// Process audio.
-	void OnAudioFilterRead(float[] data, int channels)
+    //--------------------------------------------------------------------------
+    /// Process audio.
+    void OnAudioFilterRead(float[] data, int channels)
 	{
 		if(!pdFail && !patchFail && loaded)
 		{
