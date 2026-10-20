@@ -1,0 +1,663 @@
+fileFormatVersion: 2
+guid: 1e317656416cf40d695d77b9b89afcf2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4666992215761830679
+    second: breakable-pots-anim-4-V1-11frames_0
+  - first:
+      213: -328760185684335567
+    second: breakable-pots-anim-4-V1-11frames_1
+  - first:
+      213: -4839462041952849121
+    second: breakable-pots-anim-4-V1-11frames_2
+  - first:
+      213: -5411417211324023941
+    second: breakable-pots-anim-4-V1-11frames_3
+  - first:
+      213: 9153801688748799064
+    second: breakable-pots-anim-4-V1-11frames_4
+  - first:
+      213: 28997431124935579
+    second: breakable-pots-anim-4-V1-11frames_5
+  - first:
+      213: 9167605559192657480
+    second: breakable-pots-anim-4-V1-11frames_6
+  - first:
+      213: 4658331906053896914
+    second: breakable-pots-anim-4-V1-11frames_7
+  - first:
+      213: -5741962466421886685
+    second: breakable-pots-anim-4-V1-11frames_8
+  - first:
+      213: -4638037892430049591
+    second: breakable-pots-anim-4-V1-11frames_9
+  - first:
+      213: 6728793796724110632
+    second: breakable-pots-anim-4-V1-11frames_10
+  - first:
+      213: 1634450888198373443
+    second: breakable-pots-anim-4-V1-11frames_11
+  - first:
+      213: 1077517167659415704
+    second: breakable-pots-anim-4-V1-11frames_12
+  - first:
+      213: 8786401167802779727
+    second: breakable-pots-anim-4-V1-11frames_13
+  - first:
+      213: -7038471762628187359
+    second: breakable-pots-anim-4-V1-11frames_14
+  - first:
+      213: -3339395029860878188
+    second: breakable-pots-anim-4-V1-11frames_15
+  - first:
+      213: -5251416756371223212
+    second: breakable-pots-anim-4-V1-11frames_16
+  - first:
+      213: -641589785378433329
+    second: breakable-pots-anim-4-V1-11frames_17
+  - first:
+      213: -8621114567773007755
+    second: breakable-pots-anim-4-V1-11frames_18
+  - first:
+      213: 5044394927863040270
+    second: breakable-pots-anim-4-V1-11frames_19
+  - first:
+      213: -7573719584710629924
+    second: breakable-pots-anim-4-V1-11frames_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: breakable-pots-anim-4-V1-11frames_0
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 34
+        width: 22
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ecb00a7e438b3fb0800000000000000
+      internalID: -4666992215761830679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakable-pots-anim-4-V1-11frames_1
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 50
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1346efb5a52007bf0800000000000000
+      internalID: -328760185684335567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakable-pots-anim-4-V1-11frames_2
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 49
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f13f965d9e6c6dcb0800000000000000
+      internalID: -4839462041952849121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakable-pots-anim-4-V1-11frames_3
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 53
+        width: 26
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7bb89b97b8c6e4b0800000000000000
+      internalID: -5411417211324023941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakable-pots-anim-4-V1-11frames_4
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 46
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8543e321326d80f70800000000000000
+      internalID: 9153801688748799064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakable-pots-anim-4-V1-11frames_5
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 38
+        width: 45
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b93c99d8205076000800000000000000
+      internalID: 28997431124935579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakable-pots-anim-4-V1-11frames_6
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 47
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84e139c1fa0e93f70800000000000000
+      internalID: 9167605559192657480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakable-pots-anim-4-V1-11frames_7
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 55
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2daf53a0038b5a040800000000000000
+      internalID: 4658331906053896914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakable-pots-anim-4-V1-11frames_8
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 41
+        width: 35
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3213c4b1f837050b0800000000000000
+      internalID: -5741962466421886685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakable-pots-anim-4-V1-11frames_9
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 36
+        width: 55
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cec7e63c1162afb0800000000000000
+      internalID: -4638037892430049591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakable-pots-anim-4-V1-11frames_10
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 35
+        width: 26
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 825b794be4a716d50800000000000000
+      internalID: 6728793796724110632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakable-pots-anim-4-V1-11frames_11
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 32
+        width: 334
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 340c2e15c6cbea610800000000000000
+      internalID: 1634450888198373443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakable-pots-anim-4-V1-11frames_12
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 45
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89879b1b72c14fe00800000000000000
+      internalID: 1077517167659415704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakable-pots-anim-4-V1-11frames_13
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 39
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4846fc4f419fe970800000000000000
+      internalID: 8786401167802779727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakable-pots-anim-4-V1-11frames_14
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 33
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12bedea2933525e90800000000000000
+      internalID: -7038471762628187359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakable-pots-anim-4-V1-11frames_15
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 39
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 498ff68c9e518a1d0800000000000000
+      internalID: -3339395029860878188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakable-pots-anim-4-V1-11frames_16
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 38
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45d85f488483f17b0800000000000000
+      internalID: -5251416756371223212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakable-pots-anim-4-V1-11frames_17
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 40
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc6dffe4d7d9817f0800000000000000
+      internalID: -641589785378433329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakable-pots-anim-4-V1-11frames_18
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 37
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 570d1fb2af5ab5880800000000000000
+      internalID: -8621114567773007755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakable-pots-anim-4-V1-11frames_19
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 43
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e090f06e57a410640800000000000000
+      internalID: 5044394927863040270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: breakable-pots-anim-4-V1-11frames_20
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 37
+        width: 29
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd567ec3a2eb4e690800000000000000
+      internalID: -7573719584710629924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      breakable-pots-anim-4-V1-11frames_0: -4666992215761830679
+      breakable-pots-anim-4-V1-11frames_1: -328760185684335567
+      breakable-pots-anim-4-V1-11frames_10: 6728793796724110632
+      breakable-pots-anim-4-V1-11frames_11: 1634450888198373443
+      breakable-pots-anim-4-V1-11frames_12: 1077517167659415704
+      breakable-pots-anim-4-V1-11frames_13: 8786401167802779727
+      breakable-pots-anim-4-V1-11frames_14: -7038471762628187359
+      breakable-pots-anim-4-V1-11frames_15: -3339395029860878188
+      breakable-pots-anim-4-V1-11frames_16: -5251416756371223212
+      breakable-pots-anim-4-V1-11frames_17: -641589785378433329
+      breakable-pots-anim-4-V1-11frames_18: -8621114567773007755
+      breakable-pots-anim-4-V1-11frames_19: 5044394927863040270
+      breakable-pots-anim-4-V1-11frames_2: -4839462041952849121
+      breakable-pots-anim-4-V1-11frames_20: -7573719584710629924
+      breakable-pots-anim-4-V1-11frames_3: -5411417211324023941
+      breakable-pots-anim-4-V1-11frames_4: 9153801688748799064
+      breakable-pots-anim-4-V1-11frames_5: 28997431124935579
+      breakable-pots-anim-4-V1-11frames_6: 9167605559192657480
+      breakable-pots-anim-4-V1-11frames_7: 4658331906053896914
+      breakable-pots-anim-4-V1-11frames_8: -5741962466421886685
+      breakable-pots-anim-4-V1-11frames_9: -4638037892430049591
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
