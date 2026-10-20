@@ -4,27 +4,38 @@ public class PlayerInteraction : MonoBehaviour
 {
     private ChallengeNPC currentChallenge;
 
+    public DialogueManager dialogueManager;
+
+    private bool activated = false;
+
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log("Touched: " + other.gameObject.name);
+        ChallengeNPC npc =
+            other.GetComponent<ChallengeNPC>();
 
-        ChallengeNPC npc = other.GetComponent<ChallengeNPC>();
-
-        if (npc != null)
+        if (npc != null && !activated)
         {
             currentChallenge = npc;
-            Debug.Log("Found challenge NPC: " + npc.challengeName);
+
+            dialogueManager.StartDialogue(
+                npc.dialogue,
+                npc.instructions,
+                npc.sceneToLoad
+            );
+
+            activated = true;
         }
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        ChallengeNPC npc = other.GetComponent<ChallengeNPC>();
+        ChallengeNPC npc =
+            other.GetComponent<ChallengeNPC>();
 
-        if (npc != null && npc == currentChallenge)
+        if (npc == currentChallenge)
         {
             currentChallenge = null;
-            Debug.Log("Left challenge NPC");
+            activated = false;
         }
     }
 }
