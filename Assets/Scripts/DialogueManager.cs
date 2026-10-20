@@ -1,6 +1,7 @@
 using UnityEngine;
-using TMPro;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
+using TMPro;
 
 public class DialogueManager : MonoBehaviour
 {
@@ -8,11 +9,17 @@ public class DialogueManager : MonoBehaviour
     public TMP_Text dialogueText;
 
     private string sceneName;
+    private bool dialogueActive;
+
+    private void Start()
+    {
+        dialoguePanel.SetActive(false);
+    }
 
     public void StartDialogue(
         string dialogue,
         string instructions,
-        string sceneToLoad)
+        string targetScene)
     {
         dialoguePanel.SetActive(true);
 
@@ -20,15 +27,25 @@ public class DialogueManager : MonoBehaviour
             dialogue +
             "\n\n" +
             instructions +
-            "\n\nPress ENTER to begin.";
+            "\n\nPress SPACE to begin.";
 
-        sceneName = sceneToLoad;
+        sceneName = targetScene;
+        dialogueActive = true;
     }
 
-    void Update()
+    public void CloseDialogue()
     {
-        if (dialoguePanel.activeSelf &&
-            Input.GetKeyDown(KeyCode.Return))
+        dialoguePanel.SetActive(false);
+        dialogueText.text = "";
+        dialogueActive = false;
+    }
+
+    private void Update()
+    {
+        if (!dialogueActive)
+            return;
+
+        if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             SceneManager.LoadScene(sceneName);
         }

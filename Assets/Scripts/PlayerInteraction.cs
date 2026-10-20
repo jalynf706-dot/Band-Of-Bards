@@ -1,41 +1,40 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerInteraction : MonoBehaviour
 {
     private ChallengeNPC currentChallenge;
 
-    public DialogueManager dialogueManager;
+    [SerializeField]
+    private DialogueManager dialogueManager;
 
-    private bool activated = false;
-
-    private void OnTriggerEnter2D(Collider2D other)
+    public void SetCurrentNPC(ChallengeNPC npc)
     {
-        ChallengeNPC npc =
-            other.GetComponent<ChallengeNPC>();
-
-        if (npc != null && !activated)
-        {
-            currentChallenge = npc;
-
-            dialogueManager.StartDialogue(
-                npc.dialogue,
-                npc.instructions,
-                npc.sceneToLoad
-            );
-
-            activated = true;
-        }
+        currentChallenge = npc;
     }
 
-    private void OnTriggerExit2D(Collider2D other)
+    public void ClearCurrentNPC()
     {
-        ChallengeNPC npc =
-            other.GetComponent<ChallengeNPC>();
+        currentChallenge = null;
+    }
 
-        if (npc == currentChallenge)
+    private void Update()
+    {
+        if (currentChallenge == null)
+            return;
+
+        if (Keyboard.current.eKey.wasPressedThisFrame)
         {
-            currentChallenge = null;
-            activated = false;
+            dialogueManager.StartDialogue(
+                currentChallenge.dialogue,
+                currentChallenge.instructions,
+                currentChallenge.sceneToLoad
+            );
+
+            if (currentChallenge.promptCanvas != null)
+            {
+                currentChallenge.promptCanvas.SetActive(false);
+            }
         }
     }
 }
