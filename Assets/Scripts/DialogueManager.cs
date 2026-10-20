@@ -26,8 +26,7 @@ public class DialogueManager : MonoBehaviour
         dialogueText.text =
             dialogue +
             "\n\n" +
-            instructions +
-            "\n\nPress SPACE to begin.";
+            instructions;
 
         sceneName = targetScene;
         dialogueActive = true;
