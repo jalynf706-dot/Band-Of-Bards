@@ -2,12 +2,18 @@ using UnityEngine;
 
 public class ChunityTest : MonoBehaviour
 {
-    public ChuckMainInstance chuck;
+    ChuckSubInstance chuck;
 
     void Start()
     {
+        chuck = GetComponent<ChuckSubInstance>();
+
         chuck.RunCode(@"
-            <<< ""Hello from Chunity!"" >>>;
+            SinOsc s => dac;
+
+            440 => s.freq;
+
+            2::second => now;
         ");
     }
 }
