@@ -1,0 +1,1287 @@
+fileFormatVersion: 2
+guid: 3787da478626c42b4b9cbea8b5cbfa34
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 623710116588828728
+    second: Premade_Exterior_c-shadows_0
+  - first:
+      213: -8551428583351944321
+    second: Premade_Exterior_c-shadows_1
+  - first:
+      213: -4205084474423657616
+    second: Premade_Exterior_c-shadows_2
+  - first:
+      213: -7422573468079847217
+    second: Premade_Exterior_c-shadows_3
+  - first:
+      213: -8169568588702272810
+    second: Premade_Exterior_c-shadows_4
+  - first:
+      213: 6006328561313679914
+    second: Premade_Exterior_c-shadows_5
+  - first:
+      213: -1106588555077579125
+    second: Premade_Exterior_c-shadows_6
+  - first:
+      213: -5084543168944012818
+    second: Premade_Exterior_c-shadows_7
+  - first:
+      213: -2268199102271652894
+    second: Premade_Exterior_c-shadows_8
+  - first:
+      213: -3878715955695802293
+    second: Premade_Exterior_c-shadows_9
+  - first:
+      213: 1588532738398382599
+    second: Premade_Exterior_c-shadows_10
+  - first:
+      213: 7976311807156163304
+    second: Premade_Exterior_c-shadows_11
+  - first:
+      213: -6020001500373889113
+    second: Premade_Exterior_c-shadows_12
+  - first:
+      213: -4546391613866539019
+    second: Premade_Exterior_c-shadows_13
+  - first:
+      213: 4926928460417127495
+    second: Premade_Exterior_c-shadows_14
+  - first:
+      213: 2968818689643199266
+    second: Premade_Exterior_c-shadows_15
+  - first:
+      213: 3230499376208580294
+    second: Premade_Exterior_c-shadows_16
+  - first:
+      213: 8780959041703659315
+    second: Premade_Exterior_c-shadows_17
+  - first:
+      213: -1005345571184869542
+    second: Premade_Exterior_c-shadows_18
+  - first:
+      213: -8276573174835954037
+    second: Premade_Exterior_c-shadows_19
+  - first:
+      213: -8514397377668607263
+    second: Premade_Exterior_c-shadows_20
+  - first:
+      213: -7182655482176659702
+    second: Premade_Exterior_c-shadows_21
+  - first:
+      213: -7229700650819729634
+    second: Premade_Exterior_c-shadows_22
+  - first:
+      213: -5900372404902672686
+    second: Premade_Exterior_c-shadows_23
+  - first:
+      213: 5601360504021260016
+    second: Premade_Exterior_c-shadows_24
+  - first:
+      213: 2448466977191571936
+    second: Premade_Exterior_c-shadows_25
+  - first:
+      213: -3530890124819167254
+    second: Premade_Exterior_c-shadows_26
+  - first:
+      213: -6234786147835429310
+    second: Premade_Exterior_c-shadows_27
+  - first:
+      213: 8023883225119876971
+    second: Premade_Exterior_c-shadows_28
+  - first:
+      213: 1526740923734171750
+    second: Premade_Exterior_c-shadows_29
+  - first:
+      213: -6953515547127781742
+    second: Premade_Exterior_c-shadows_30
+  - first:
+      213: 6453636852639065256
+    second: Premade_Exterior_c-shadows_31
+  - first:
+      213: -454194214584897665
+    second: Premade_Exterior_c-shadows_32
+  - first:
+      213: -4699768382009445850
+    second: Premade_Exterior_c-shadows_33
+  - first:
+      213: -4022216854421842192
+    second: Premade_Exterior_c-shadows_34
+  - first:
+      213: 6569478266433865627
+    second: Premade_Exterior_c-shadows_35
+  - first:
+      213: -3101207501852120014
+    second: Premade_Exterior_c-shadows_36
+  - first:
+      213: -2277604488208560270
+    second: Premade_Exterior_c-shadows_37
+  - first:
+      213: -3075493015152199196
+    second: Premade_Exterior_c-shadows_38
+  - first:
+      213: -5932394374840878700
+    second: Premade_Exterior_c-shadows_39
+  - first:
+      213: -5172647706135941565
+    second: Premade_Exterior_c-shadows_40
+  - first:
+      213: 4423141228017440220
+    second: Premade_Exterior_c-shadows_41
+  - first:
+      213: 8222568220969498693
+    second: Premade_Exterior_c-shadows_42
+  - first:
+      213: 692063267553062135
+    second: Premade_Exterior_c-shadows_43
+  - first:
+      213: -4334268255298987585
+    second: Premade_Exterior_c-shadows_44
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_0
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 415
+        width: 39
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8383816eb0dd7a800800000000000000
+      internalID: 623710116588828728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_1
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 423
+        width: 149
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7b7f27c209335980800000000000000
+      internalID: -8551428583351944321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_2
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 463
+        width: 132
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07bb77333f984a5c0800000000000000
+      internalID: -4205084474423657616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_3
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 415
+        width: 84
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc88cdbd1c8bdf890800000000000000
+      internalID: -7422573468079847217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_4
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 455
+        width: 132
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d2363e17acdf9e80800000000000000
+      internalID: -8169568588702272810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_5
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 456
+        width: 140
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2a826de004ca5350800000000000000
+      internalID: 6006328561313679914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_6
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 255
+        width: 41
+        height: 232
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8e8616729b94a0f0800000000000000
+      internalID: -1106588555077579125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_7
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 271
+        width: 28
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee104f94de21079b0800000000000000
+      internalID: -5084543168944012818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_8
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 383
+        width: 69
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ebfc351fecb580e0800000000000000
+      internalID: -2268199102271652894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_9
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 367
+        width: 71
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b48ac1c73680c2ac0800000000000000
+      internalID: -3878715955695802293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_10
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 207
+        width: 158
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70a6052fb1a9b0610800000000000000
+      internalID: 1588532738398382599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_11
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 264
+        width: 118
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e21c4b045d81be60800000000000000
+      internalID: 7976311807156163304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_12
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 399
+        width: 37
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7af45eed788a47ca0800000000000000
+      internalID: -6020001500373889113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_13
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 351
+        width: 68
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f78bad3ae8f7e0c0800000000000000
+      internalID: -4546391613866539019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_14
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 324
+        width: 29
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 744dceca457ff5440800000000000000
+      internalID: 4926928460417127495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_15
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 258
+        width: 85
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22b39b66edc533920800000000000000
+      internalID: 2968818689643199266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_16
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 295
+        width: 24
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ce8806111a05dc20800000000000000
+      internalID: 3230499376208580294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_17
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 280
+        width: 29
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 337400499bb3cd970800000000000000
+      internalID: 8780959041703659315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_18
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 258
+        width: 82
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5f7301978b4c02f0800000000000000
+      internalID: -1005345571184869542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_19
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 292
+        width: 31
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8e30647c84b32d80800000000000000
+      internalID: -8276573174835954037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_20
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 216
+        width: 82
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e29b8b32b8c6d980800000000000000
+      internalID: -8514397377668607263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_21
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 308
+        width: 22
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0f19d0f4e4125c90800000000000000
+      internalID: -7182655482176659702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_22
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 308
+        width: 24
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e17ca7b0091faab90800000000000000
+      internalID: -7229700650819729634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_23
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 127
+        width: 28
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d6424b2f8aad1ea0800000000000000
+      internalID: -5900372404902672686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_24
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 120
+        width: 101
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f6171d73b70cbd40800000000000000
+      internalID: 5601360504021260016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_25
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 135
+        width: 69
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e137c34eb3baf120800000000000000
+      internalID: 2448466977191571936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_26
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 55
+        width: 93
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae708319322cffec0800000000000000
+      internalID: -3530890124819167254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_27
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 239
+        width: 68
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24e3eb728079979a0800000000000000
+      internalID: -6234786147835429310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_28
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 151
+        width: 84
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b676c78e74f8a5f60800000000000000
+      internalID: 8023883225119876971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_29
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 199
+        width: 39
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6602a37f7c2103510800000000000000
+      internalID: 1526740923734171750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_30
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 116
+        width: 111
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 296ea418376208f90800000000000000
+      internalID: -6953515547127781742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_31
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 175
+        width: 24
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a4ebee468cef8950800000000000000
+      internalID: 6453636852639065256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_32
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 119
+        width: 85
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7f21aca4c062b9f0800000000000000
+      internalID: -454194214584897665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_33
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 175
+        width: 24
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 622f6b79e8117ceb0800000000000000
+      internalID: -4699768382009445850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_34
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 119
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f6d89ed4173e28c0800000000000000
+      internalID: -4022216854421842192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_35
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 175
+        width: 24
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b97807e3da97b2b50800000000000000
+      internalID: 6569478266433865627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_36
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 119
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23ce35d353c46f4d0800000000000000
+      internalID: -3101207501852120014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_37
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 127
+        width: 28
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27f4e7509c25460e0800000000000000
+      internalID: -2277604488208560270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_38
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 55
+        width: 28
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e978aab567a155d0800000000000000
+      internalID: -3075493015152199196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_39
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 55
+        width: 116
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 499751c4fb6ebada0800000000000000
+      internalID: -5932394374840878700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_40
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 103
+        width: 33
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34e278f21501738b0800000000000000
+      internalID: -5172647706135941565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_41
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 63
+        width: 44
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd55d571387226d30800000000000000
+      internalID: 4423141228017440220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_42
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 55
+        width: 60
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5487d406b3e6c1270800000000000000
+      internalID: 8222568220969498693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_43
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 55
+        width: 116
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fca89800e3ba9900800000000000000
+      internalID: 692063267553062135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_c-shadows_44
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 55
+        width: 116
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb9d6a95cf599d3c0800000000000000
+      internalID: -4334268255298987585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Premade_Exterior_c-shadows_0: 623710116588828728
+      Premade_Exterior_c-shadows_1: -8551428583351944321
+      Premade_Exterior_c-shadows_10: 1588532738398382599
+      Premade_Exterior_c-shadows_11: 7976311807156163304
+      Premade_Exterior_c-shadows_12: -6020001500373889113
+      Premade_Exterior_c-shadows_13: -4546391613866539019
+      Premade_Exterior_c-shadows_14: 4926928460417127495
+      Premade_Exterior_c-shadows_15: 2968818689643199266
+      Premade_Exterior_c-shadows_16: 3230499376208580294
+      Premade_Exterior_c-shadows_17: 8780959041703659315
+      Premade_Exterior_c-shadows_18: -1005345571184869542
+      Premade_Exterior_c-shadows_19: -8276573174835954037
+      Premade_Exterior_c-shadows_2: -4205084474423657616
+      Premade_Exterior_c-shadows_20: -8514397377668607263
+      Premade_Exterior_c-shadows_21: -7182655482176659702
+      Premade_Exterior_c-shadows_22: -7229700650819729634
+      Premade_Exterior_c-shadows_23: -5900372404902672686
+      Premade_Exterior_c-shadows_24: 5601360504021260016
+      Premade_Exterior_c-shadows_25: 2448466977191571936
+      Premade_Exterior_c-shadows_26: -3530890124819167254
+      Premade_Exterior_c-shadows_27: -6234786147835429310
+      Premade_Exterior_c-shadows_28: 8023883225119876971
+      Premade_Exterior_c-shadows_29: 1526740923734171750
+      Premade_Exterior_c-shadows_3: -7422573468079847217
+      Premade_Exterior_c-shadows_30: -6953515547127781742
+      Premade_Exterior_c-shadows_31: 6453636852639065256
+      Premade_Exterior_c-shadows_32: -454194214584897665
+      Premade_Exterior_c-shadows_33: -4699768382009445850
+      Premade_Exterior_c-shadows_34: -4022216854421842192
+      Premade_Exterior_c-shadows_35: 6569478266433865627
+      Premade_Exterior_c-shadows_36: -3101207501852120014
+      Premade_Exterior_c-shadows_37: -2277604488208560270
+      Premade_Exterior_c-shadows_38: -3075493015152199196
+      Premade_Exterior_c-shadows_39: -5932394374840878700
+      Premade_Exterior_c-shadows_4: -8169568588702272810
+      Premade_Exterior_c-shadows_40: -5172647706135941565
+      Premade_Exterior_c-shadows_41: 4423141228017440220
+      Premade_Exterior_c-shadows_42: 8222568220969498693
+      Premade_Exterior_c-shadows_43: 692063267553062135
+      Premade_Exterior_c-shadows_44: -4334268255298987585
+      Premade_Exterior_c-shadows_5: 6006328561313679914
+      Premade_Exterior_c-shadows_6: -1106588555077579125
+      Premade_Exterior_c-shadows_7: -5084543168944012818
+      Premade_Exterior_c-shadows_8: -2268199102271652894
+      Premade_Exterior_c-shadows_9: -3878715955695802293
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

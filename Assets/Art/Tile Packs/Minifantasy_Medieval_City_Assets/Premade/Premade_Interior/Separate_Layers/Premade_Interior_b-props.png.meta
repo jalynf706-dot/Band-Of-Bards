@@ -1,0 +1,845 @@
+fileFormatVersion: 2
+guid: b86f93eb26b2c43e699d5e9b5013ab7b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1288949527483935275
+    second: Premade_Interior_b-props_0
+  - first:
+      213: -585512756734814319
+    second: Premade_Interior_b-props_1
+  - first:
+      213: -4398793345981760867
+    second: Premade_Interior_b-props_2
+  - first:
+      213: -8760765764292097886
+    second: Premade_Interior_b-props_3
+  - first:
+      213: 7631377264083683969
+    second: Premade_Interior_b-props_4
+  - first:
+      213: -4600616691829658571
+    second: Premade_Interior_b-props_5
+  - first:
+      213: 6689490096060034056
+    second: Premade_Interior_b-props_6
+  - first:
+      213: 6811498373846661846
+    second: Premade_Interior_b-props_7
+  - first:
+      213: 1852784735408875676
+    second: Premade_Interior_b-props_8
+  - first:
+      213: -1749696644598146739
+    second: Premade_Interior_b-props_9
+  - first:
+      213: 7498956589930601152
+    second: Premade_Interior_b-props_10
+  - first:
+      213: 2305240628295747186
+    second: Premade_Interior_b-props_11
+  - first:
+      213: 4997526964110849268
+    second: Premade_Interior_b-props_12
+  - first:
+      213: -3013656410682023143
+    second: Premade_Interior_b-props_13
+  - first:
+      213: 2493162259101560344
+    second: Premade_Interior_b-props_14
+  - first:
+      213: -6902778162979045725
+    second: Premade_Interior_b-props_15
+  - first:
+      213: 7118153334283369483
+    second: Premade_Interior_b-props_16
+  - first:
+      213: -1073423993991731901
+    second: Premade_Interior_b-props_17
+  - first:
+      213: 7142172014795531607
+    second: Premade_Interior_b-props_18
+  - first:
+      213: -7192820720289191403
+    second: Premade_Interior_b-props_19
+  - first:
+      213: -8405741284465211408
+    second: Premade_Interior_b-props_20
+  - first:
+      213: -9037152874642837496
+    second: Premade_Interior_b-props_21
+  - first:
+      213: 405843571691431681
+    second: Premade_Interior_b-props_22
+  - first:
+      213: -6005346667604283063
+    second: Premade_Interior_b-props_23
+  - first:
+      213: -2105048448337167944
+    second: Premade_Interior_b-props_24
+  - first:
+      213: -5122702587038448765
+    second: Premade_Interior_b-props_25
+  - first:
+      213: 5543325187090283341
+    second: Premade_Interior_b-props_26
+  - first:
+      213: -2477208645282653983
+    second: Premade_Interior_b-props_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 8
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_0
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 107
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d599e0eb3bbc1ee0800000000000000
+      internalID: -1288949527483935275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_1
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 95
+        width: 24
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1979c5bff37dfd7f0800000000000000
+      internalID: -585512756734814319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_2
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 99
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9ab764f1c854f2c0800000000000000
+      internalID: -4398793345981760867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_3
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 107
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a847f234f18b6680800000000000000
+      internalID: -8760765764292097886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_4
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 93
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18a43bc503918e960800000000000000
+      internalID: 7631377264083683969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_5
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 99
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53ca2cf6e735720c0800000000000000
+      internalID: -4600616691829658571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_6
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 99
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80ce628ccc7d5dc50800000000000000
+      internalID: 6689490096060034056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_7
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 88
+        width: 24
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6daf741aead478e50800000000000000
+      internalID: 6811498373846661846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_8
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 80
+        width: 18
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c98ef4f76e966b910800000000000000
+      internalID: 1852784735408875676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_9
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 79
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d49d80a0c24d7b7e0800000000000000
+      internalID: -1749696644598146739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_10
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 71
+        width: 24
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ca53e09945a11860800000000000000
+      internalID: 7498956589930601152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_11
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 79
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 276cd53432cddff10800000000000000
+      internalID: 2305240628295747186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_12
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 83
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f4734bbb48ca5540800000000000000
+      internalID: 4997526964110849268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_13
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 85
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 913283626775d26d0800000000000000
+      internalID: -3013656410682023143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_14
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 85
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81ea8258ddd799220800000000000000
+      internalID: 2493162259101560344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_15
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 76
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ae7f4055d76430a0800000000000000
+      internalID: -6902778162979045725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_16
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 43
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0cf8b27eb2c8c260800000000000000
+      internalID: 7118153334283369483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_17
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 42
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 345edb0909e6a11f0800000000000000
+      internalID: -1073423993991731901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_18
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 43
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 755af9a4b971e1360800000000000000
+      internalID: 7142172014795531607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_19
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 43
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51ae7120aa7fd2c90800000000000000
+      internalID: -7192820720289191403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_20
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 34
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f78d9956dec85b80800000000000000
+      internalID: -8405741284465211408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_21
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 39
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80073066755959280800000000000000
+      internalID: -9037152874642837496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_22
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 36
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1072b050498d1a500800000000000000
+      internalID: 405843571691431681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_23
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 34
+        width: 20
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 941fe540609b8aca0800000000000000
+      internalID: -6005346667604283063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_24
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 39
+        width: 14
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b930e9d69d59c2e0800000000000000
+      internalID: -2105048448337167944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_25
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 31
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3834999632188e8b0800000000000000
+      internalID: -5122702587038448765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_26
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 31
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4bfdfa43e8ddec40800000000000000
+      internalID: 5543325187090283341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Interior_b-props_27
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 31
+        width: 16
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e89667acdf2f9dd0800000000000000
+      internalID: -2477208645282653983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Premade_Interior_b-props_0: -1288949527483935275
+      Premade_Interior_b-props_1: -585512756734814319
+      Premade_Interior_b-props_10: 7498956589930601152
+      Premade_Interior_b-props_11: 2305240628295747186
+      Premade_Interior_b-props_12: 4997526964110849268
+      Premade_Interior_b-props_13: -3013656410682023143
+      Premade_Interior_b-props_14: 2493162259101560344
+      Premade_Interior_b-props_15: -6902778162979045725
+      Premade_Interior_b-props_16: 7118153334283369483
+      Premade_Interior_b-props_17: -1073423993991731901
+      Premade_Interior_b-props_18: 7142172014795531607
+      Premade_Interior_b-props_19: -7192820720289191403
+      Premade_Interior_b-props_2: -4398793345981760867
+      Premade_Interior_b-props_20: -8405741284465211408
+      Premade_Interior_b-props_21: -9037152874642837496
+      Premade_Interior_b-props_22: 405843571691431681
+      Premade_Interior_b-props_23: -6005346667604283063
+      Premade_Interior_b-props_24: -2105048448337167944
+      Premade_Interior_b-props_25: -5122702587038448765
+      Premade_Interior_b-props_26: 5543325187090283341
+      Premade_Interior_b-props_27: -2477208645282653983
+      Premade_Interior_b-props_3: -8760765764292097886
+      Premade_Interior_b-props_4: 7631377264083683969
+      Premade_Interior_b-props_5: -4600616691829658571
+      Premade_Interior_b-props_6: 6689490096060034056
+      Premade_Interior_b-props_7: 6811498373846661846
+      Premade_Interior_b-props_8: 1852784735408875676
+      Premade_Interior_b-props_9: -1749696644598146739
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

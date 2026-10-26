@@ -1,0 +1,1573 @@
+fileFormatVersion: 2
+guid: 4134ced7fa51f4feeb0db12410c45230
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6613573604999975046
+    second: Premade_Exterior_i-props_0
+  - first:
+      213: 684621266390190937
+    second: Premade_Exterior_i-props_1
+  - first:
+      213: -8939531755223918545
+    second: Premade_Exterior_i-props_2
+  - first:
+      213: 3678225394188585937
+    second: Premade_Exterior_i-props_3
+  - first:
+      213: 2868538144120405316
+    second: Premade_Exterior_i-props_4
+  - first:
+      213: -3131393794590923875
+    second: Premade_Exterior_i-props_5
+  - first:
+      213: 1974360023814298223
+    second: Premade_Exterior_i-props_6
+  - first:
+      213: -1618899194106738264
+    second: Premade_Exterior_i-props_7
+  - first:
+      213: 7162746092451660
+    second: Premade_Exterior_i-props_8
+  - first:
+      213: 880383553294659711
+    second: Premade_Exterior_i-props_9
+  - first:
+      213: 2268592654208460258
+    second: Premade_Exterior_i-props_10
+  - first:
+      213: -1404162189105703566
+    second: Premade_Exterior_i-props_11
+  - first:
+      213: -5574706367659602756
+    second: Premade_Exterior_i-props_12
+  - first:
+      213: -6278084709623259415
+    second: Premade_Exterior_i-props_13
+  - first:
+      213: 4713018420199334763
+    second: Premade_Exterior_i-props_14
+  - first:
+      213: 553005484957775500
+    second: Premade_Exterior_i-props_15
+  - first:
+      213: -2734250818557815497
+    second: Premade_Exterior_i-props_16
+  - first:
+      213: 6212123401938015518
+    second: Premade_Exterior_i-props_17
+  - first:
+      213: 7250174401714284825
+    second: Premade_Exterior_i-props_18
+  - first:
+      213: 6800327348909000225
+    second: Premade_Exterior_i-props_19
+  - first:
+      213: -5554677637235626510
+    second: Premade_Exterior_i-props_20
+  - first:
+      213: 4131585273982053111
+    second: Premade_Exterior_i-props_21
+  - first:
+      213: -3402506245581830040
+    second: Premade_Exterior_i-props_22
+  - first:
+      213: -1735654196743396421
+    second: Premade_Exterior_i-props_23
+  - first:
+      213: -4457706609902756066
+    second: Premade_Exterior_i-props_24
+  - first:
+      213: -5824179963798203069
+    second: Premade_Exterior_i-props_25
+  - first:
+      213: -1392628125568904321
+    second: Premade_Exterior_i-props_26
+  - first:
+      213: -3498590034098977143
+    second: Premade_Exterior_i-props_27
+  - first:
+      213: -4710099403905565162
+    second: Premade_Exterior_i-props_28
+  - first:
+      213: -1243908656619095752
+    second: Premade_Exterior_i-props_29
+  - first:
+      213: -9188027024925523601
+    second: Premade_Exterior_i-props_30
+  - first:
+      213: -6727154909950268437
+    second: Premade_Exterior_i-props_31
+  - first:
+      213: 3973410886402676352
+    second: Premade_Exterior_i-props_32
+  - first:
+      213: -70422488242522839
+    second: Premade_Exterior_i-props_33
+  - first:
+      213: 7068940110720091422
+    second: Premade_Exterior_i-props_34
+  - first:
+      213: -7834390331360019520
+    second: Premade_Exterior_i-props_35
+  - first:
+      213: 2134026926006047885
+    second: Premade_Exterior_i-props_36
+  - first:
+      213: -7629454330486227899
+    second: Premade_Exterior_i-props_37
+  - first:
+      213: -371888134588436685
+    second: Premade_Exterior_i-props_38
+  - first:
+      213: 1980969273284620040
+    second: Premade_Exterior_i-props_39
+  - first:
+      213: 3306765220163761821
+    second: Premade_Exterior_i-props_40
+  - first:
+      213: 2992674471966172475
+    second: Premade_Exterior_i-props_41
+  - first:
+      213: 6683810011590371192
+    second: Premade_Exterior_i-props_42
+  - first:
+      213: 2808892938429303692
+    second: Premade_Exterior_i-props_43
+  - first:
+      213: 4184431151845791975
+    second: Premade_Exterior_i-props_44
+  - first:
+      213: -8904704069300087245
+    second: Premade_Exterior_i-props_45
+  - first:
+      213: -5329595770827767358
+    second: Premade_Exterior_i-props_46
+  - first:
+      213: 7916656119656759607
+    second: Premade_Exterior_i-props_47
+  - first:
+      213: 1048741759822283710
+    second: Premade_Exterior_i-props_48
+  - first:
+      213: -8746911773097989531
+    second: Premade_Exterior_i-props_49
+  - first:
+      213: 497175313234638655
+    second: Premade_Exterior_i-props_50
+  - first:
+      213: -6963550530825114297
+    second: Premade_Exterior_i-props_51
+  - first:
+      213: -9217284864207517466
+    second: Premade_Exterior_i-props_52
+  - first:
+      213: 8210906989830437632
+    second: Premade_Exterior_i-props_53
+  - first:
+      213: 5060571227122141380
+    second: Premade_Exterior_i-props_54
+  - first:
+      213: -3611111036044135246
+    second: Premade_Exterior_i-props_55
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_0
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 456
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6805ced472228cb50800000000000000
+      internalID: 6613573604999975046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_1
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 456
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95b8ddc1a63408900800000000000000
+      internalID: 684621266390190937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_2
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 423
+        width: 11
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f28dd877b3760f380800000000000000
+      internalID: -8939531755223918545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_3
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 423
+        width: 11
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1db8e68028eab0330800000000000000
+      internalID: 3678225394188585937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_4
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 426
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44d74f07e381fc720800000000000000
+      internalID: 2868538144120405316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_5
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 394
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d93ab854fed0b84d0800000000000000
+      internalID: -3131393794590923875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_6
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 367
+        width: 11
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6ade262bf5566b10800000000000000
+      internalID: 1974360023814298223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_7
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 359
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a90a10a2c38889e0800000000000000
+      internalID: -1618899194106738264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_8
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 351
+        width: 11
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c47f478ca72791000800000000000000
+      internalID: 7162746092451660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_9
+      rect:
+        serializedVersion: 2
+        x: 493
+        y: 364
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7079306d20c73c00800000000000000
+      internalID: 880383553294659711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_10
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 364
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e5e72edff8ab7f10800000000000000
+      internalID: 2268592654208460258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_11
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 359
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 275d157bde9638ce0800000000000000
+      internalID: -1404162189105703566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_12
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 348
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbc8a8c381aa2a2b0800000000000000
+      internalID: -5574706367659602756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_13
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 295
+        width: 11
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ee18152833cfd8a0800000000000000
+      internalID: -6278084709623259415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_14
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 291
+        width: 11
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b63aad35841086140800000000000000
+      internalID: 4713018420199334763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_15
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 287
+        width: 8
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8630c10f8baca700800000000000000
+      internalID: 553005484957775500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_16
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 287
+        width: 8
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7355a010e5dfd0ad0800000000000000
+      internalID: -2734250818557815497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_17
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 291
+        width: 11
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1518612255e53650800000000000000
+      internalID: 6212123401938015518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_18
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 295
+        width: 11
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9196fcd843bcd9460800000000000000
+      internalID: 7250174401714284825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_19
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 303
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1264814b1bd9f5e50800000000000000
+      internalID: 6800327348909000225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_20
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 303
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fda3ce6e12d9e2b0800000000000000
+      internalID: -5554677637235626510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_21
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 271
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fa6fe6aae6565930800000000000000
+      internalID: 4131585273982053111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_22
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 274
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8680c0ec89ed7c0d0800000000000000
+      internalID: -3402506245581830040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_23
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 282
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb3a13634b7b9e7e0800000000000000
+      internalID: -1735654196743396421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_24
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 251
+        width: 18
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1fd5dbc47b0322c0800000000000000
+      internalID: -4457706609902756066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_25
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 251
+        width: 18
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3455cd54e2b5c2fa0800000000000000
+      internalID: -5824179963798203069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_26
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 264
+        width: 37
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f735f3729146cace0800000000000000
+      internalID: -1392628125568904321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_27
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 271
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9860fca76e2827fc0800000000000000
+      internalID: -3498590034098977143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_28
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 271
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61efd6d1c8d52aeb0800000000000000
+      internalID: -4710099403905565162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_29
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 258
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8397f25daafbcbee0800000000000000
+      internalID: -1243908656619095752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_30
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 258
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6100a0e9129d7080800000000000000
+      internalID: -9188027024925523601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_31
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 255
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beba36b504854a2a0800000000000000
+      internalID: -6727154909950268437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_32
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 247
+        width: 11
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08693be2624642730800000000000000
+      internalID: 3973410886402676352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_33
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 247
+        width: 8
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 925fa1cbe1fc50ff0800000000000000
+      internalID: -70422488242522839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_34
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 247
+        width: 8
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e154bfde39be91260800000000000000
+      internalID: 7068940110720091422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_35
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 247
+        width: 11
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cbf7838087a64390800000000000000
+      internalID: -7834390331360019520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_36
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 259
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8495b1ce269d9d10800000000000000
+      internalID: 2134026926006047885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_37
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 258
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54c7d4185bbbe1690800000000000000
+      internalID: -7629454330486227899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_38
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 258
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33f6ca146b9c6daf0800000000000000
+      internalID: -371888134588436685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_39
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 259
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80fe715fe01dd7b10800000000000000
+      internalID: 1980969273284620040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_40
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 241
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d963a7f927df3ed20800000000000000
+      internalID: 3306765220163761821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_41
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 242
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b356ced839d188920800000000000000
+      internalID: 2992674471966172475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_42
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 215
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8772b0f0bc9a1cc50800000000000000
+      internalID: 6683810011590371192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_43
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 183
+        width: 11
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8b8e2fce313bf620800000000000000
+      internalID: 2808892938429303692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_44
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 215
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e8d8d866f5121a30800000000000000
+      internalID: 4184431151845791975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_45
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 178
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 336946ff3d22c6480800000000000000
+      internalID: -8904704069300087245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_46
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 183
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c1036342e87906b0800000000000000
+      internalID: -5329595770827767358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_47
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 178
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 731401debcc9ddd60800000000000000
+      internalID: 7916656119656759607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_48
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 151
+        width: 11
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb34357f211ed8e00800000000000000
+      internalID: 1048741759822283710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_49
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 151
+        width: 11
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56aefc2e51abc9680800000000000000
+      internalID: -8746911773097989531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_50
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 143
+        width: 11
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f37b170305256e600800000000000000
+      internalID: 497175313234638655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_51
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 164
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74dafaacfaf7c5f90800000000000000
+      internalID: -6963550530825114297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_52
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 151
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e883535040a51080800000000000000
+      internalID: -9217284864207517466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_53
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 119
+        width: 11
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00b7d9c676003f170800000000000000
+      internalID: 8210906989830437632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_54
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 135
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c88d2118b2ca3640800000000000000
+      internalID: 5060571227122141380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_i-props_55
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 116
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b4b81c25a1c2edc0800000000000000
+      internalID: -3611111036044135246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Premade_Exterior_i-props_0: 6613573604999975046
+      Premade_Exterior_i-props_1: 684621266390190937
+      Premade_Exterior_i-props_10: 2268592654208460258
+      Premade_Exterior_i-props_11: -1404162189105703566
+      Premade_Exterior_i-props_12: -5574706367659602756
+      Premade_Exterior_i-props_13: -6278084709623259415
+      Premade_Exterior_i-props_14: 4713018420199334763
+      Premade_Exterior_i-props_15: 553005484957775500
+      Premade_Exterior_i-props_16: -2734250818557815497
+      Premade_Exterior_i-props_17: 6212123401938015518
+      Premade_Exterior_i-props_18: 7250174401714284825
+      Premade_Exterior_i-props_19: 6800327348909000225
+      Premade_Exterior_i-props_2: -8939531755223918545
+      Premade_Exterior_i-props_20: -5554677637235626510
+      Premade_Exterior_i-props_21: 4131585273982053111
+      Premade_Exterior_i-props_22: -3402506245581830040
+      Premade_Exterior_i-props_23: -1735654196743396421
+      Premade_Exterior_i-props_24: -4457706609902756066
+      Premade_Exterior_i-props_25: -5824179963798203069
+      Premade_Exterior_i-props_26: -1392628125568904321
+      Premade_Exterior_i-props_27: -3498590034098977143
+      Premade_Exterior_i-props_28: -4710099403905565162
+      Premade_Exterior_i-props_29: -1243908656619095752
+      Premade_Exterior_i-props_3: 3678225394188585937
+      Premade_Exterior_i-props_30: -9188027024925523601
+      Premade_Exterior_i-props_31: -6727154909950268437
+      Premade_Exterior_i-props_32: 3973410886402676352
+      Premade_Exterior_i-props_33: -70422488242522839
+      Premade_Exterior_i-props_34: 7068940110720091422
+      Premade_Exterior_i-props_35: -7834390331360019520
+      Premade_Exterior_i-props_36: 2134026926006047885
+      Premade_Exterior_i-props_37: -7629454330486227899
+      Premade_Exterior_i-props_38: -371888134588436685
+      Premade_Exterior_i-props_39: 1980969273284620040
+      Premade_Exterior_i-props_4: 2868538144120405316
+      Premade_Exterior_i-props_40: 3306765220163761821
+      Premade_Exterior_i-props_41: 2992674471966172475
+      Premade_Exterior_i-props_42: 6683810011590371192
+      Premade_Exterior_i-props_43: 2808892938429303692
+      Premade_Exterior_i-props_44: 4184431151845791975
+      Premade_Exterior_i-props_45: -8904704069300087245
+      Premade_Exterior_i-props_46: -5329595770827767358
+      Premade_Exterior_i-props_47: 7916656119656759607
+      Premade_Exterior_i-props_48: 1048741759822283710
+      Premade_Exterior_i-props_49: -8746911773097989531
+      Premade_Exterior_i-props_5: -3131393794590923875
+      Premade_Exterior_i-props_50: 497175313234638655
+      Premade_Exterior_i-props_51: -6963550530825114297
+      Premade_Exterior_i-props_52: -9217284864207517466
+      Premade_Exterior_i-props_53: 8210906989830437632
+      Premade_Exterior_i-props_54: 5060571227122141380
+      Premade_Exterior_i-props_55: -3611111036044135246
+      Premade_Exterior_i-props_6: 1974360023814298223
+      Premade_Exterior_i-props_7: -1618899194106738264
+      Premade_Exterior_i-props_8: 7162746092451660
+      Premade_Exterior_i-props_9: 880383553294659711
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

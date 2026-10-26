@@ -1,0 +1,637 @@
+fileFormatVersion: 2
+guid: 3092d5c17d5774a81a258b8a685b93cf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5364518575637173426
+    second: Premade_Exterior_f-chimneys_0
+  - first:
+      213: -7351901868058598126
+    second: Premade_Exterior_f-chimneys_1
+  - first:
+      213: 5225593852899909091
+    second: Premade_Exterior_f-chimneys_2
+  - first:
+      213: -1371809565406253016
+    second: Premade_Exterior_f-chimneys_3
+  - first:
+      213: -1884056854998753275
+    second: Premade_Exterior_f-chimneys_4
+  - first:
+      213: -950391126453803990
+    second: Premade_Exterior_f-chimneys_5
+  - first:
+      213: 3566476666422293003
+    second: Premade_Exterior_f-chimneys_6
+  - first:
+      213: -6217254099354222249
+    second: Premade_Exterior_f-chimneys_7
+  - first:
+      213: 973209641663513431
+    second: Premade_Exterior_f-chimneys_8
+  - first:
+      213: -2287952160489749922
+    second: Premade_Exterior_f-chimneys_9
+  - first:
+      213: -6742451107397604238
+    second: Premade_Exterior_f-chimneys_10
+  - first:
+      213: 3855622020486767314
+    second: Premade_Exterior_f-chimneys_11
+  - first:
+      213: -5359877544202739761
+    second: Premade_Exterior_f-chimneys_12
+  - first:
+      213: 793424989286896860
+    second: Premade_Exterior_f-chimneys_13
+  - first:
+      213: 8219461856437037307
+    second: Premade_Exterior_f-chimneys_14
+  - first:
+      213: -8964173005560374987
+    second: Premade_Exterior_f-chimneys_15
+  - first:
+      213: -4204639121549977249
+    second: Premade_Exterior_f-chimneys_16
+  - first:
+      213: -89537560185243948
+    second: Premade_Exterior_f-chimneys_17
+  - first:
+      213: -4987821705461339925
+    second: Premade_Exterior_f-chimneys_18
+  - first:
+      213: -7905732577296911062
+    second: Premade_Exterior_f-chimneys_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Premade_Exterior_f-chimneys_0
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 455
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b496dbd839927a40800000000000000
+      internalID: 5364518575637173426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_f-chimneys_1
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 447
+        width: 10
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21526daf33cc8f990800000000000000
+      internalID: -7351901868058598126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_f-chimneys_2
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 423
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ed509e3ce9058840800000000000000
+      internalID: 5225593852899909091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_f-chimneys_3
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 415
+        width: 10
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8203a7ae77a56fce0800000000000000
+      internalID: -1371809565406253016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_f-chimneys_4
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 431
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 500e825c54c7ad5e0800000000000000
+      internalID: -1884056854998753275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_f-chimneys_5
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 383
+        width: 10
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a24a90e4e488fc2f0800000000000000
+      internalID: -950391126453803990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_f-chimneys_6
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 391
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b02f1d1d1abae7130800000000000000
+      internalID: 3566476666422293003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_f-chimneys_7
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 407
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75186a94650e7b9a0800000000000000
+      internalID: -6217254099354222249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_f-chimneys_8
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 327
+        width: 10
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 753c6574309818d00800000000000000
+      internalID: 973209641663513431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_f-chimneys_9
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 346
+        width: 10
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e52cbe2d1af8f30e0800000000000000
+      internalID: -2287952160489749922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_f-chimneys_10
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 335
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27c602cd0700e62a0800000000000000
+      internalID: -6742451107397604238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_f-chimneys_11
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 319
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d2a947bccbe18530800000000000000
+      internalID: 3855622020486767314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_f-chimneys_12
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 231
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcfd33a75c3ed95b0800000000000000
+      internalID: -5359877544202739761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_f-chimneys_13
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 207
+        width: 10
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd41d52f2dfc20b00800000000000000
+      internalID: 793424989286896860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_f-chimneys_14
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 215
+        width: 10
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf86dc58205611270800000000000000
+      internalID: 8219461856437037307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_f-chimneys_15
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 199
+        width: 10
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5399d6a452cd89380800000000000000
+      internalID: -8964173005560374987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_f-chimneys_16
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 207
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f599d4ffefe16a5c0800000000000000
+      internalID: -4204639121549977249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_f-chimneys_17
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 207
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d67a1b3016e1cef0800000000000000
+      internalID: -89537560185243948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_f-chimneys_18
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 135
+        width: 10
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be86ef2e592b7cab0800000000000000
+      internalID: -4987821705461339925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_f-chimneys_19
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 127
+        width: 10
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a25fbf87b12394290800000000000000
+      internalID: -7905732577296911062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Premade_Exterior_f-chimneys_0: 5364518575637173426
+      Premade_Exterior_f-chimneys_1: -7351901868058598126
+      Premade_Exterior_f-chimneys_10: -6742451107397604238
+      Premade_Exterior_f-chimneys_11: 3855622020486767314
+      Premade_Exterior_f-chimneys_12: -5359877544202739761
+      Premade_Exterior_f-chimneys_13: 793424989286896860
+      Premade_Exterior_f-chimneys_14: 8219461856437037307
+      Premade_Exterior_f-chimneys_15: -8964173005560374987
+      Premade_Exterior_f-chimneys_16: -4204639121549977249
+      Premade_Exterior_f-chimneys_17: -89537560185243948
+      Premade_Exterior_f-chimneys_18: -4987821705461339925
+      Premade_Exterior_f-chimneys_19: -7905732577296911062
+      Premade_Exterior_f-chimneys_2: 5225593852899909091
+      Premade_Exterior_f-chimneys_3: -1371809565406253016
+      Premade_Exterior_f-chimneys_4: -1884056854998753275
+      Premade_Exterior_f-chimneys_5: -950391126453803990
+      Premade_Exterior_f-chimneys_6: 3566476666422293003
+      Premade_Exterior_f-chimneys_7: -6217254099354222249
+      Premade_Exterior_f-chimneys_8: 973209641663513431
+      Premade_Exterior_f-chimneys_9: -2287952160489749922
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,1001 @@
+fileFormatVersion: 2
+guid: 263eb02b61574492c80b886b7dfb0bb7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 813322087643983630
+    second: Premade_Exterior_n-fences_0
+  - first:
+      213: 2893108676741406021
+    second: Premade_Exterior_n-fences_1
+  - first:
+      213: 6780236827566608083
+    second: Premade_Exterior_n-fences_2
+  - first:
+      213: -8538716503299218593
+    second: Premade_Exterior_n-fences_3
+  - first:
+      213: -5544098686628407852
+    second: Premade_Exterior_n-fences_4
+  - first:
+      213: 4952733789694282049
+    second: Premade_Exterior_n-fences_5
+  - first:
+      213: -4340123516295676471
+    second: Premade_Exterior_n-fences_6
+  - first:
+      213: 4608741391453538871
+    second: Premade_Exterior_n-fences_7
+  - first:
+      213: 5652369570767378694
+    second: Premade_Exterior_n-fences_8
+  - first:
+      213: -6332024951408610342
+    second: Premade_Exterior_n-fences_9
+  - first:
+      213: 7030876206629859766
+    second: Premade_Exterior_n-fences_10
+  - first:
+      213: -5472691902851664056
+    second: Premade_Exterior_n-fences_11
+  - first:
+      213: -2135832376288608971
+    second: Premade_Exterior_n-fences_12
+  - first:
+      213: -4885977126804096762
+    second: Premade_Exterior_n-fences_13
+  - first:
+      213: 8020712842347399333
+    second: Premade_Exterior_n-fences_14
+  - first:
+      213: -6418344168249781261
+    second: Premade_Exterior_n-fences_15
+  - first:
+      213: 9031751946930923983
+    second: Premade_Exterior_n-fences_16
+  - first:
+      213: 8845564711665513825
+    second: Premade_Exterior_n-fences_17
+  - first:
+      213: -3147172289519515827
+    second: Premade_Exterior_n-fences_18
+  - first:
+      213: 36749981224473485
+    second: Premade_Exterior_n-fences_19
+  - first:
+      213: -7861327255685093603
+    second: Premade_Exterior_n-fences_20
+  - first:
+      213: 5064075325875932814
+    second: Premade_Exterior_n-fences_21
+  - first:
+      213: -8060195483437301007
+    second: Premade_Exterior_n-fences_22
+  - first:
+      213: -781993379353526705
+    second: Premade_Exterior_n-fences_23
+  - first:
+      213: 2717834896934213071
+    second: Premade_Exterior_n-fences_24
+  - first:
+      213: 5948317425439191167
+    second: Premade_Exterior_n-fences_25
+  - first:
+      213: -5382207337769096484
+    second: Premade_Exterior_n-fences_26
+  - first:
+      213: 4053279914744896245
+    second: Premade_Exterior_n-fences_27
+  - first:
+      213: 1209801239969013623
+    second: Premade_Exterior_n-fences_28
+  - first:
+      213: 6625646961380519962
+    second: Premade_Exterior_n-fences_29
+  - first:
+      213: 8149822079883432755
+    second: Premade_Exterior_n-fences_30
+  - first:
+      213: -794911141840987079
+    second: Premade_Exterior_n-fences_31
+  - first:
+      213: -7958472173511607470
+    second: Premade_Exterior_n-fences_32
+  - first:
+      213: 4555100774657559906
+    second: Premade_Exterior_n-fences_33
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_0
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 433
+        width: 49
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0faff92120894b00800000000000000
+      internalID: 813322087643983630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 440
+        width: 46
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54d95cd5303662820800000000000000
+      internalID: 2893108676741406021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_2
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 457
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3de0120b87d381e50800000000000000
+      internalID: 6780236827566608083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_3
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 457
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f53a51f8492608980800000000000000
+      internalID: -8538716503299218593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_4
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 440
+        width: 46
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d5ddcf4e976f03b0800000000000000
+      internalID: -5544098686628407852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_5
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 433
+        width: 48
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1494dc91425abb440800000000000000
+      internalID: 4952733789694282049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_6
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 464
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cd70e928a8c4c3c0800000000000000
+      internalID: -4340123516295676471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_7
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 456
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73a4a3b90e985ff30800000000000000
+      internalID: 4608741391453538871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_8
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 464
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60911d45d20417e40800000000000000
+      internalID: 5652369570767378694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_9
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 424
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad3316eead02028a0800000000000000
+      internalID: -6332024951408610342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_10
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 287
+        width: 49
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b13be3a8a0b29160800000000000000
+      internalID: 7030876206629859766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_11
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 281
+        width: 46
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 847be5db5b71d04b0800000000000000
+      internalID: -5472691902851664056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_12
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 281
+        width: 46
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53df98715cffb52e0800000000000000
+      internalID: -2135832376288608971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_13
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 287
+        width: 48
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6097820b0b5813cb0800000000000000
+      internalID: -4885977126804096762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_14
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 296
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a8c785a5db4f4f60800000000000000
+      internalID: 8020712842347399333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_15
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 304
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f3954d1cf57de6a0800000000000000
+      internalID: -6418344168249781261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_16
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 280
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc9a2402b8a375d70800000000000000
+      internalID: 9031751946930923983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_17
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 280
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 165bd8c4d32c1ca70800000000000000
+      internalID: 8845564711665513825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_18
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 280
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d478c342a7ff254d0800000000000000
+      internalID: -3147172289519515827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_19
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 217
+        width: 49
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d831368c9ef828000800000000000000
+      internalID: 36749981224473485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_20
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 224
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d172bc51384f6e290800000000000000
+      internalID: -7861327255685093603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_21
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 264
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8ec7a2ada5374640800000000000000
+      internalID: 5064075325875932814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_22
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 264
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f2038d99ee642090800000000000000
+      internalID: -8060195483437301007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_23
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 224
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4efce62a2dc525f0800000000000000
+      internalID: -781993379353526705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_24
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 217
+        width: 48
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc59ce56070b7b520800000000000000
+      internalID: 2717834896934213071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_25
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 192
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f70b192de2bac8250800000000000000
+      internalID: 5948317425439191167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_26
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 160
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdaa5c441fe8e45b0800000000000000
+      internalID: -5382207337769096484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_27
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 152
+        width: 32
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fa58957b94204830800000000000000
+      internalID: 4053279914744896245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_28
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 152
+        width: 32
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77f1e2561d31ac010800000000000000
+      internalID: 1209801239969013623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_29
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 136
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a107b34aec603fb50800000000000000
+      internalID: 6625646961380519962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_30
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 128
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3335616800cf91170800000000000000
+      internalID: 8149822079883432755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_31
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93c51923788e7f4f0800000000000000
+      internalID: -794911141840987079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_32
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 128
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25b720759b3dd8190800000000000000
+      internalID: -7958472173511607470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_n-fences_33
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 120
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26d02954508f63f30800000000000000
+      internalID: 4555100774657559906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Premade_Exterior_n-fences_0: 813322087643983630
+      Premade_Exterior_n-fences_1: 2893108676741406021
+      Premade_Exterior_n-fences_10: 7030876206629859766
+      Premade_Exterior_n-fences_11: -5472691902851664056
+      Premade_Exterior_n-fences_12: -2135832376288608971
+      Premade_Exterior_n-fences_13: -4885977126804096762
+      Premade_Exterior_n-fences_14: 8020712842347399333
+      Premade_Exterior_n-fences_15: -6418344168249781261
+      Premade_Exterior_n-fences_16: 9031751946930923983
+      Premade_Exterior_n-fences_17: 8845564711665513825
+      Premade_Exterior_n-fences_18: -3147172289519515827
+      Premade_Exterior_n-fences_19: 36749981224473485
+      Premade_Exterior_n-fences_2: 6780236827566608083
+      Premade_Exterior_n-fences_20: -7861327255685093603
+      Premade_Exterior_n-fences_21: 5064075325875932814
+      Premade_Exterior_n-fences_22: -8060195483437301007
+      Premade_Exterior_n-fences_23: -781993379353526705
+      Premade_Exterior_n-fences_24: 2717834896934213071
+      Premade_Exterior_n-fences_25: 5948317425439191167
+      Premade_Exterior_n-fences_26: -5382207337769096484
+      Premade_Exterior_n-fences_27: 4053279914744896245
+      Premade_Exterior_n-fences_28: 1209801239969013623
+      Premade_Exterior_n-fences_29: 6625646961380519962
+      Premade_Exterior_n-fences_3: -8538716503299218593
+      Premade_Exterior_n-fences_30: 8149822079883432755
+      Premade_Exterior_n-fences_31: -794911141840987079
+      Premade_Exterior_n-fences_32: -7958472173511607470
+      Premade_Exterior_n-fences_33: 4555100774657559906
+      Premade_Exterior_n-fences_4: -5544098686628407852
+      Premade_Exterior_n-fences_5: 4952733789694282049
+      Premade_Exterior_n-fences_6: -4340123516295676471
+      Premade_Exterior_n-fences_7: 4608741391453538871
+      Premade_Exterior_n-fences_8: 5652369570767378694
+      Premade_Exterior_n-fences_9: -6332024951408610342
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

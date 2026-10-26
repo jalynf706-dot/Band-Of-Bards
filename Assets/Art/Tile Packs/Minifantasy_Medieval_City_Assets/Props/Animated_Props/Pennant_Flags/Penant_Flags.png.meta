@@ -1,0 +1,585 @@
+fileFormatVersion: 2
+guid: 119433ab647d54eb08c9b04a58788fc4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8792770600370833404
+    second: Penant_Flags_0
+  - first:
+      213: 2067346242241055559
+    second: Penant_Flags_1
+  - first:
+      213: 8912403185787843415
+    second: Penant_Flags_2
+  - first:
+      213: 8517680473162547766
+    second: Penant_Flags_3
+  - first:
+      213: 2118445165026643159
+    second: Penant_Flags_4
+  - first:
+      213: 5127752005761707359
+    second: Penant_Flags_5
+  - first:
+      213: -8278169510469617914
+    second: Penant_Flags_6
+  - first:
+      213: 1992268674544688939
+    second: Penant_Flags_7
+  - first:
+      213: -7534107850013224492
+    second: Penant_Flags_8
+  - first:
+      213: -3500722149197646876
+    second: Penant_Flags_9
+  - first:
+      213: 7751493426700214997
+    second: Penant_Flags_10
+  - first:
+      213: 4648988770535542274
+    second: Penant_Flags_11
+  - first:
+      213: 8690618252761003187
+    second: Penant_Flags_12
+  - first:
+      213: -8548920670601493252
+    second: Penant_Flags_13
+  - first:
+      213: 521182024056970177
+    second: Penant_Flags_14
+  - first:
+      213: 3993718479744563394
+    second: Penant_Flags_15
+  - first:
+      213: 1794809269285753505
+    second: Penant_Flags_16
+  - first:
+      213: 8540266134618520016
+    second: Penant_Flags_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Penant_Flags_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 202
+        width: 47
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf70a926642360a70800000000000000
+      internalID: 8792770600370833404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Penant_Flags_1
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 202
+        width: 47
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74b448c3470b0bc10800000000000000
+      internalID: 2067346242241055559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Penant_Flags_2
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 202
+        width: 47
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 753b1ff3a773fab70800000000000000
+      internalID: 8912403185787843415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Penant_Flags_3
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 162
+        width: 47
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63282210341e43670800000000000000
+      internalID: 8517680473162547766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Penant_Flags_4
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 162
+        width: 47
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dc8e8157aa366d10800000000000000
+      internalID: 2118445165026643159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Penant_Flags_5
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 162
+        width: 47
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5d29bff74f692740800000000000000
+      internalID: 5127752005761707359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Penant_Flags_6
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 122
+        width: 47
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6073df990b80e1d80800000000000000
+      internalID: -8278169510469617914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Penant_Flags_7
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 122
+        width: 47
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2fdf53ddc5f5ab10800000000000000
+      internalID: 1992268674544688939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Penant_Flags_8
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 122
+        width: 47
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d1da7ce3d8717790800000000000000
+      internalID: -7534107850013224492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Penant_Flags_9
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 82
+        width: 47
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e37bbfb0cfea6fc0800000000000000
+      internalID: -3500722149197646876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Penant_Flags_10
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 82
+        width: 47
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d2ed31d336d29b60800000000000000
+      internalID: 7751493426700214997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Penant_Flags_11
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 82
+        width: 47
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20e0d88c7a6848040800000000000000
+      internalID: 4648988770535542274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Penant_Flags_12
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 42
+        width: 47
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b4785a81474b9870800000000000000
+      internalID: 8690618252761003187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Penant_Flags_13
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 42
+        width: 47
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf4cdc7b1f12c5980800000000000000
+      internalID: -8548920670601493252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Penant_Flags_14
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 42
+        width: 47
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cb1c3f1a4c9b3700800000000000000
+      internalID: 521182024056970177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Penant_Flags_15
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 2
+        width: 47
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c876163cc98c6730800000000000000
+      internalID: 3993718479744563394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Penant_Flags_16
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 2
+        width: 47
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a21b57658178e810800000000000000
+      internalID: 1794809269285753505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Penant_Flags_17
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 2
+        width: 47
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d93c391dce158670800000000000000
+      internalID: 8540266134618520016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Penant_Flags_0: 8792770600370833404
+      Penant_Flags_1: 2067346242241055559
+      Penant_Flags_10: 7751493426700214997
+      Penant_Flags_11: 4648988770535542274
+      Penant_Flags_12: 8690618252761003187
+      Penant_Flags_13: -8548920670601493252
+      Penant_Flags_14: 521182024056970177
+      Penant_Flags_15: 3993718479744563394
+      Penant_Flags_16: 1794809269285753505
+      Penant_Flags_17: 8540266134618520016
+      Penant_Flags_2: 8912403185787843415
+      Penant_Flags_3: 8517680473162547766
+      Penant_Flags_4: 2118445165026643159
+      Penant_Flags_5: 5127752005761707359
+      Penant_Flags_6: -8278169510469617914
+      Penant_Flags_7: 1992268674544688939
+      Penant_Flags_8: -7534107850013224492
+      Penant_Flags_9: -3500722149197646876
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

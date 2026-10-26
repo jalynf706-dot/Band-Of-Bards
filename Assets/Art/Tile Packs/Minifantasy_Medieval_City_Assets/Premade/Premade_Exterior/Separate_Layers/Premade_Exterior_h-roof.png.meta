@@ -1,0 +1,507 @@
+fileFormatVersion: 2
+guid: 2bae882f3179a4ff88dc0011bfaeeb8e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3865650051086922717
+    second: Premade_Exterior_h-roof_0
+  - first:
+      213: -2192474590849546712
+    second: Premade_Exterior_h-roof_1
+  - first:
+      213: 1044189389080852962
+    second: Premade_Exterior_h-roof_2
+  - first:
+      213: -8925117521392411809
+    second: Premade_Exterior_h-roof_3
+  - first:
+      213: 4881330490792347735
+    second: Premade_Exterior_h-roof_4
+  - first:
+      213: 8391422699293748524
+    second: Premade_Exterior_h-roof_5
+  - first:
+      213: 8255131175947348437
+    second: Premade_Exterior_h-roof_6
+  - first:
+      213: -821850286337805551
+    second: Premade_Exterior_h-roof_7
+  - first:
+      213: -5742454977132642372
+    second: Premade_Exterior_h-roof_8
+  - first:
+      213: 5886026457825518801
+    second: Premade_Exterior_h-roof_9
+  - first:
+      213: 3110074524601000236
+    second: Premade_Exterior_h-roof_10
+  - first:
+      213: 8941755431347625796
+    second: Premade_Exterior_h-roof_11
+  - first:
+      213: -6322354839842237051
+    second: Premade_Exterior_h-roof_12
+  - first:
+      213: 6311887932082933111
+    second: Premade_Exterior_h-roof_13
+  - first:
+      213: 5864627333695355367
+    second: Premade_Exterior_h-roof_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Premade_Exterior_h-roof_0
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 399
+        width: 74
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32c4ef672c37a5ac0800000000000000
+      internalID: -3865650051086922717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_h-roof_1
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 399
+        width: 74
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 826c751d9f3c291e0800000000000000
+      internalID: -2192474590849546712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_h-roof_2
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 431
+        width: 90
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e9756e87b4bd7e00800000000000000
+      internalID: 1044189389080852962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_h-roof_3
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 383
+        width: 90
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5b5acec6ec932480800000000000000
+      internalID: -8925117521392411809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_h-roof_4
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 367
+        width: 74
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75806fe0838fdb340800000000000000
+      internalID: 4881330490792347735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_h-roof_5
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 287
+        width: 90
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2dad8f3c72547470800000000000000
+      internalID: 8391422699293748524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_h-roof_6
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 367
+        width: 90
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d92894211e109270800000000000000
+      internalID: 8255131175947348437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_h-roof_7
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 279
+        width: 90
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1133848d4833894f0800000000000000
+      internalID: -821850286337805551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_h-roof_8
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 279
+        width: 90
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbfb5558f93be40b0800000000000000
+      internalID: -5742454977132642372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_h-roof_9
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 183
+        width: 74
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d4ad3db0ed5fa150800000000000000
+      internalID: 5886026457825518801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_h-roof_10
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 183
+        width: 74
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c21a5df5d44392b20800000000000000
+      internalID: 3110074524601000236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_h-roof_11
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 183
+        width: 90
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44f15e9703f771c70800000000000000
+      internalID: 8941755431347625796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_h-roof_12
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 159
+        width: 90
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5855b3b35cb7248a0800000000000000
+      internalID: -6322354839842237051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_h-roof_13
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 159
+        width: 90
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77dc0e5e1a4589750800000000000000
+      internalID: 6311887932082933111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_h-roof_14
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 111
+        width: 90
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e935f4ec77536150800000000000000
+      internalID: 5864627333695355367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Premade_Exterior_h-roof_0: -3865650051086922717
+      Premade_Exterior_h-roof_1: -2192474590849546712
+      Premade_Exterior_h-roof_10: 3110074524601000236
+      Premade_Exterior_h-roof_11: 8941755431347625796
+      Premade_Exterior_h-roof_12: -6322354839842237051
+      Premade_Exterior_h-roof_13: 6311887932082933111
+      Premade_Exterior_h-roof_14: 5864627333695355367
+      Premade_Exterior_h-roof_2: 1044189389080852962
+      Premade_Exterior_h-roof_3: -8925117521392411809
+      Premade_Exterior_h-roof_4: 4881330490792347735
+      Premade_Exterior_h-roof_5: 8391422699293748524
+      Premade_Exterior_h-roof_6: 8255131175947348437
+      Premade_Exterior_h-roof_7: -821850286337805551
+      Premade_Exterior_h-roof_8: -5742454977132642372
+      Premade_Exterior_h-roof_9: 5886026457825518801
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

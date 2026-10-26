@@ -1,0 +1,507 @@
+fileFormatVersion: 2
+guid: 1f0debd1955b04796add7c1cce729a67
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4424524092919796394
+    second: Premade_Exterior_d-props_on_city_walls_0
+  - first:
+      213: 9153522793719094743
+    second: Premade_Exterior_d-props_on_city_walls_1
+  - first:
+      213: -4452236189292815934
+    second: Premade_Exterior_d-props_on_city_walls_2
+  - first:
+      213: 5183151256797084019
+    second: Premade_Exterior_d-props_on_city_walls_3
+  - first:
+      213: 2291027627350865318
+    second: Premade_Exterior_d-props_on_city_walls_4
+  - first:
+      213: -8458799331186134149
+    second: Premade_Exterior_d-props_on_city_walls_5
+  - first:
+      213: 7091301775246276324
+    second: Premade_Exterior_d-props_on_city_walls_6
+  - first:
+      213: 5824271301034847539
+    second: Premade_Exterior_d-props_on_city_walls_7
+  - first:
+      213: -4431881609503972444
+    second: Premade_Exterior_d-props_on_city_walls_8
+  - first:
+      213: -4645001396949878836
+    second: Premade_Exterior_d-props_on_city_walls_9
+  - first:
+      213: -6398006810522866523
+    second: Premade_Exterior_d-props_on_city_walls_10
+  - first:
+      213: -8992352352173412059
+    second: Premade_Exterior_d-props_on_city_walls_11
+  - first:
+      213: -7591924392002542214
+    second: Premade_Exterior_d-props_on_city_walls_12
+  - first:
+      213: 4959104666963775124
+    second: Premade_Exterior_d-props_on_city_walls_13
+  - first:
+      213: -5534761632676267251
+    second: Premade_Exterior_d-props_on_city_walls_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Premade_Exterior_d-props_on_city_walls_0
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 471
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65dab5597cee892c0800000000000000
+      internalID: -4424524092919796394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_d-props_on_city_walls_1
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 482
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dd5113cb78d70f70800000000000000
+      internalID: 9153522793719094743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_d-props_on_city_walls_2
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 474
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c9101956ca7632c0800000000000000
+      internalID: -4452236189292815934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_d-props_on_city_walls_3
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 482
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37972864b904ee740800000000000000
+      internalID: 5183151256797084019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_d-props_on_city_walls_4
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 471
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a5bada1d7d5bcf10800000000000000
+      internalID: 2291027627350865318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_d-props_on_city_walls_5
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 475
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b73b65e23de4c9a80800000000000000
+      internalID: -8458799331186134149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_d-props_on_city_walls_6
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 475
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e6b6aca46d596260800000000000000
+      internalID: 7091301775246276324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_d-props_on_city_walls_7
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 475
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33d2fa5d3e7f3d050800000000000000
+      internalID: 5824271301034847539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_d-props_on_city_walls_8
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 471
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a3ede2482bce72c0800000000000000
+      internalID: -4431881609503972444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_d-props_on_city_walls_9
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 471
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc7fb99f6d3a98fb0800000000000000
+      internalID: -4645001396949878836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_d-props_on_city_walls_10
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 471
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ac214434b6b537a0800000000000000
+      internalID: -6398006810522866523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_d-props_on_city_walls_11
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 471
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5213e81ed2fb43380800000000000000
+      internalID: -8992352352173412059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_d-props_on_city_walls_12
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 267
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a75a01d3df014a690800000000000000
+      internalID: -7591924392002542214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_d-props_on_city_walls_13
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 83
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49e8b5e8b6742d440800000000000000
+      internalID: 4959104666963775124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Premade_Exterior_d-props_on_city_walls_14
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 83
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0bbed79e939033b0800000000000000
+      internalID: -5534761632676267251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Premade_Exterior_d-props_on_city_walls_0: -4424524092919796394
+      Premade_Exterior_d-props_on_city_walls_1: 9153522793719094743
+      Premade_Exterior_d-props_on_city_walls_10: -6398006810522866523
+      Premade_Exterior_d-props_on_city_walls_11: -8992352352173412059
+      Premade_Exterior_d-props_on_city_walls_12: -7591924392002542214
+      Premade_Exterior_d-props_on_city_walls_13: 4959104666963775124
+      Premade_Exterior_d-props_on_city_walls_14: -5534761632676267251
+      Premade_Exterior_d-props_on_city_walls_2: -4452236189292815934
+      Premade_Exterior_d-props_on_city_walls_3: 5183151256797084019
+      Premade_Exterior_d-props_on_city_walls_4: 2291027627350865318
+      Premade_Exterior_d-props_on_city_walls_5: -8458799331186134149
+      Premade_Exterior_d-props_on_city_walls_6: 7091301775246276324
+      Premade_Exterior_d-props_on_city_walls_7: 5824271301034847539
+      Premade_Exterior_d-props_on_city_walls_8: -4431881609503972444
+      Premade_Exterior_d-props_on_city_walls_9: -4645001396949878836
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
