@@ -941,7 +941,7 @@ GameObject:
   - component: {fileID: 900895869}
   - component: {fileID: 900895870}
   m_Layer: 0
-  m_Name: BardAudio
+  m_Name: DrumAudio
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 1dff688fdc7481d45a4ec40e7eff2fff
+guid: e55a29afbc100440794a77b6ebaff673
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 343460919943108360
-    second: Icon_35_44_0
+      213: 3991959846336527513
+    second: Drum 2_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 8
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Icon_35_44_0
+      name: Drum 2_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 1
-        width: 30
-        height: 30
+        x: 2
+        y: 0
+        width: 28
+        height: 32
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 807107f03e734c400800000000000000
-      internalID: 343460919943108360
+      spriteID: 99cf286745a466730800000000000000
+      internalID: 3991959846336527513
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Icon_35_44_0: 343460919943108360
+      Drum 2_0: 3991959846336527513
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
