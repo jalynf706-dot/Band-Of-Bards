@@ -1057,7 +1057,7 @@ MonoBehaviour:
   instructions: "I shall begin a melody.\r\nYou must remember it, add to it, and
     carry it forward. \nCan you keep the song alive as it grows?\n\nPress SPACE to
     begin"
-  sceneToLoad: SimonSays
+  sceneToLoad: TavernInterior
   promptCanvas: {fileID: 840562416}
 --- !u!1 &642672293
 GameObject:
@@ -3609,7 +3609,7 @@ MonoBehaviour:
 
     Play
     only the correct rhythm.'
-  sceneToLoad: DrumAudition
+  sceneToLoad: DrumTrial
   promptCanvas: {fileID: 370646500}
 --- !u!1 &1984863990
 GameObject:
