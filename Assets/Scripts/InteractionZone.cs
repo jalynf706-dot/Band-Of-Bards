@@ -23,17 +23,10 @@ public class InteractionZone : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log("Triggered by object: " + gameObject.name);
         if (!other.CompareTag("Player"))
             return;
 
-        Debug.Log("Before SetCurrentNPC");
-
         player.SetCurrentNPC(npc);
-
-        Debug.Log("After SetCurrentNPC");
-
-        Debug.Log("Prompt Canvas = " + npc.promptCanvas);
 
         if (npc.promptCanvas != null)
         {
