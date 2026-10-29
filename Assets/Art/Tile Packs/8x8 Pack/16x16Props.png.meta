@@ -367,11 +367,11 @@ TextureImporter:
         serializedVersion: 2
         x: 391
         y: 127
-        width: 74
+        width: 120
         height: 122
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 41, y: 8, z: 0, w: 0}
+      border: {x: 41, y: 9, z: 48, w: 0}
       customData: 
       outline: []
       physicsShape: []
