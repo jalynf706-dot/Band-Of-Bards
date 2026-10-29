@@ -25,6 +25,7 @@ public class PlayerInteraction : MonoBehaviour
 
         if (Keyboard.current.eKey.wasPressedThisFrame)
         {
+            Debug.Log("Dialogue Manager = " + dialogueManager);
             dialogueManager.StartDialogue(
                 currentChallenge.dialogue,
                 currentChallenge.instructions,
