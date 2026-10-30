@@ -9915,7 +9915,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -61
   m_MaskInteraction: 0
   m_Sprite: {fileID: 9077197392221664435, guid: 8a673fecf3aa343c2a0601118fb656dd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -9937,7 +9937,7 @@ Transform:
   m_GameObject: {fileID: 425886670}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.330226, y: 6.3816833, z: 0}
+  m_LocalPosition: {x: 7.5, y: 6.4, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10091,8 +10091,9 @@ GameObject:
   m_Component:
   - component: {fileID: 456681095}
   - component: {fileID: 456681094}
+  - component: {fileID: 456681096}
   m_Layer: 0
-  m_Name: TinyFarm_Animals_0
+  m_Name: Cow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10171,8 +10172,30 @@ Transform:
   m_LocalScale: {x: 2.5, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1258212649}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &456681096
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 456681093}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: ab763477cbcbf4eefaddd156ac0cfff9, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &479610233
 GameObject:
   m_ObjectHideFlags: 0
@@ -12163,7 +12186,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: -352722885375812304, guid: 2f3b6302743964465943fa4660533f7b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -13041,7 +13064,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 6
+  m_SortingOrder: 7
   m_MaskInteraction: 0
   m_Sprite: {fileID: -3062193336436783412, guid: 26b3dc504f94d439a966ea94278f633c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -14130,7 +14153,6 @@ Transform:
   - {fileID: 81114654}
   - {fileID: 1979483363}
   - {fileID: 962238705}
-  - {fileID: 456681095}
   - {fileID: 408424427}
   - {fileID: 1731991135}
   - {fileID: 1891352023}
@@ -19350,6 +19372,7 @@ SceneRoots:
   - {fileID: 1258212649}
   - {fileID: 682974439}
   - {fileID: 479610234}
+  - {fileID: 456681095}
   - {fileID: 844785479}
   - {fileID: 436824752}
   - {fileID: 1738405306}
