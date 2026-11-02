@@ -3,20 +3,20 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class RhythmGame : MonoBehaviour
 {
     public RhythmAudio rhythmAudio;
     public TMP_Text instructionText;
-    public TMP_Text arrowText;
 
     public Image[] beatLights;
 
     const int BEATS_PER_MEASURE = 4;
     const float BEAT_LENGTH = 1f;
+    const float PASS_PERCENT = 70f;
 
     List<int> fullRhythm = new();
-    List<int> playerAnswer = new();
 
     IEnumerator Start()
     {
@@ -29,167 +29,222 @@ public class RhythmGame : MonoBehaviour
             () => Input.GetKeyDown(KeyCode.Space)
         );
 
-        yield return StartCoroutine(GameFlow());
+        yield return null;
+
+        StartCoroutine(
+            GameFlow()
+        );
     }
 
     IEnumerator GameFlow()
     {
+
         fullRhythm.Clear();
 
-        //-------------------------------
-        // Measure 1 Computer
-        //-------------------------------
+        //--------------------------------
+        // ROUND 1
+        //--------------------------------
 
-        SetInstruction("Listen");
+        Debug.Log("ROUND 1");
 
-        List<int> measure1 = GenerateMeasure();
+        List<int> measure1 =
+            GenerateMeasure();
 
-        fullRhythm.AddRange(measure1);
-
-        SetInstruction(
-            "Listen"
+        fullRhythm.AddRange(
+            measure1
         );
 
         yield return StartCoroutine(
-            Playback(fullRhythm)
-        );
-
-        //-------------------------------
-        // Measure 2 Player
-        //-------------------------------
-
-        SetInstruction("Create Measure 2, 4 beats");
-
-        List<int> measure2 = new();
-
-
-        yield return StartCoroutine(
-            RecordMeasure(measure2)
-        );
-
-        fullRhythm.AddRange(measure2);
-
-        SetInstruction("Listen");
-
-        yield return StartCoroutine(
-            Playback(fullRhythm)
-        );
-
-        //-------------------------------
-        // Measure 3 Computer
-        //-------------------------------
-
-        List<int> measure3 = GenerateMeasure();
-
-        fullRhythm.AddRange(measure3);
-
-        SetInstruction("Listen");
-
-        yield return StartCoroutine(
-            Playback(fullRhythm)
-        );
-
-        //-------------------------------
-        // Measure 4 Player
-        //-------------------------------
-
-        SetInstruction("Create measure 4, 4 beats");
-
-        List<int> measure4 = new();
-
-        yield return StartCoroutine(
-            RecordMeasure(measure4)
-        );
-
-        fullRhythm.AddRange(measure4);
-
-        SetInstruction("Listen");
-
-        yield return StartCoroutine(
-            Playback(fullRhythm)
-        );
-
-        //-------------------------------
-        // Final Memory Test
-        //-------------------------------
-
-        SetInstruction(
-            "Repeat The Full Rhythm"
+            WaitForEnter(
+                "Press ENTER To Hear The Rhythm"
+            )
         );
 
         yield return StartCoroutine(
-            RecordFinalAnswer()
+            PlaybackPhase(
+                fullRhythm
+            )
         );
 
-        CheckAnswer();
+        yield return StartCoroutine(
+            WaitForEnter(
+                "Press ENTER To Start Rhythm Check\nPress SPACE to enter rhythm in time"
+            )
+        );
+
+        yield return StartCoroutine(
+            CheckPhase(
+                fullRhythm,
+                false
+            )
+        );
+
+        //--------------------------------
+        // ROUND 2
+        //--------------------------------
+
+        Debug.Log("ROUND 2");
+
+        yield return StartCoroutine(
+            WaitForEnter(
+                "Press ENTER To Create Measure 2"
+            )
+        );
+
+        yield return StartCoroutine(
+            PlayerCreateMeasure(
+                2
+            )
+        );
+
+        yield return StartCoroutine(
+            WaitForEnter(
+                "Press ENTER To Hear The Rhythm"
+            )
+        );
+
+        yield return StartCoroutine(
+            PlaybackPhase(
+                fullRhythm
+            )
+        );
+
+        yield return StartCoroutine(
+            WaitForEnter(
+                "Press ENTER To Start Rhythm Check\nPress SPACE to enter rhythm in time"
+            )
+        );
+
+        yield return StartCoroutine(
+            CheckPhase(
+                fullRhythm,
+                false
+            )
+        );
+
+        //--------------------------------
+        // ROUND 3
+        //--------------------------------
+
+        Debug.Log("ROUND 3");
+
+        List<int> measure3 =
+            GenerateMeasure();
+
+        fullRhythm.AddRange(
+            measure3
+        );
+
+        yield return StartCoroutine(
+            WaitForEnter(
+                "Press ENTER To Hear The Rhythm"
+            )
+        );
+
+        yield return StartCoroutine(
+            PlaybackPhase(
+                fullRhythm
+            )
+        );
+
+        yield return StartCoroutine(
+            WaitForEnter(
+                "Press ENTER To Start Rhythm Check\nPress SPACE to enter rhythm in time"
+            )
+        );
+
+        yield return StartCoroutine(
+            CheckPhase(
+                fullRhythm,
+                false
+            )
+        );
+
+        //--------------------------------
+        // ROUND 4
+        //--------------------------------
+
+        Debug.Log("ROUND 4");
+
+        yield return StartCoroutine(
+            WaitForEnter(
+                "Press ENTER To Create Measure 4"
+            )
+        );
+
+        yield return StartCoroutine(
+            PlayerCreateMeasure(
+                4
+            )
+        );
+
+        yield return StartCoroutine(
+            WaitForEnter(
+                "Press ENTER To Hear The Rhythm"
+            )
+        );
+
+        yield return StartCoroutine(
+            PlaybackPhase(
+                fullRhythm
+            )
+        );
+
+        yield return StartCoroutine(
+            WaitForEnter(
+                "Press ENTER To Start Rhythm Check\nPress SPACE to enter rhythm in time"
+            )
+        );
+
+        yield return StartCoroutine(
+            CheckPhase(
+                fullRhythm,
+                true
+            )
+        );
     }
 
-    List<int> GenerateMeasure()
-    {
-        List<int> measure = new();
+    //--------------------------------------------------
+    // PLAYER CREATE
+    //--------------------------------------------------
 
-        do
-        {
-            measure.Clear();
-
-            for (int i = 0; i < 4; i++)
-            {
-                measure.Add(
-                    Random.Range(0, 2)
-                );
-            }
-
-        }
-        while (!measure.Contains(1));
-
-        return measure;
-    }
-
-    IEnumerator Playback(List<int> rhythm)
-    {
-        yield return StartCoroutine(
-            CountIn()
-        );
-
-        DrawRhythm();
-
-        for (int i = 0; i < rhythm.Count; i++)
-        {
-            MoveArrow(i);
-
-            if (rhythm[i] == 1)
-            {
-                rhythmAudio.PlayClick();
-            }
-
-            yield return new WaitForSeconds(
-                BEAT_LENGTH
-            );
-        }
-    }
-
-    IEnumerator RecordMeasure(
-        List<int> measure
+    IEnumerator PlayerCreateMeasure(
+        int measureNumber
     )
     {
+        SetInstruction(
+            "Create Measure "
+            + measureNumber
+            + " by pressing SPACE in time with the beat"
+        );
+
+        ClearBoard();
+
+        List<int> measure =
+            new List<int>();
+
         yield return StartCoroutine(
             CountIn()
         );
 
-        int startBeat = fullRhythm.Count;
-
-        for (int beat = 0; beat < 4; beat++)
+        for (
+            int beat = 0;
+            beat < 4;
+            beat++
+        )
         {
-            int visualIndex =
-                startBeat + beat;
-
-            MoveArrow(visualIndex);
-
             bool hit = false;
 
-            float timer = 0;
+            ShowCursor(
+                measure.Count +
+                fullRhythm.Count
+            );
 
-            while (timer < BEAT_LENGTH)
+            float timer = 0f;
+
+            while (
+                timer < BEAT_LENGTH
+            )
             {
                 if (
                     Input.GetKeyDown(
@@ -199,10 +254,12 @@ public class RhythmGame : MonoBehaviour
                 {
                     hit = true;
 
-                    rhythmAudio.PlayClick();
+                    rhythmAudio
+                        .PlayClick();
                 }
 
-                timer += Time.deltaTime;
+                timer +=
+                    Time.deltaTime;
 
                 yield return null;
             }
@@ -211,40 +268,116 @@ public class RhythmGame : MonoBehaviour
                 hit ? 1 : 0
             );
 
-            if (hit)
-            {
-                beatLights[
-                    visualIndex
-                ].color =
-                    Color.cyan;
-            }
+            DrawPartialRhythm(
+                measure,
+                fullRhythm.Count
+            );
         }
+
+        fullRhythm.AddRange(
+            measure
+        );
+
+        yield return new WaitForSeconds(
+            1f
+        );
+
+        ClearBoard();
     }
 
-    IEnumerator RecordFinalAnswer()
+    //--------------------------------------------------
+    // PLAYBACK
+    //--------------------------------------------------
+
+    IEnumerator PlaybackPhase(
+        List<int> rhythm
+    )
     {
-        playerAnswer.Clear();
+        DrawRhythm(
+            rhythm
+        );
 
         yield return StartCoroutine(
             CountIn()
         );
 
+        SetInstruction(
+            "Listen"
+        );
+
         for (
             int beat = 0;
-            beat < fullRhythm.Count;
+            beat < rhythm.Count;
             beat++
         )
         {
-            MoveArrow(beat);
+            DrawRhythm(
+                rhythm
+            );
 
-            beatLights[beat].color =
-                Color.yellow;
+            ShowCursor(
+                beat
+            );
+
+            if (
+                rhythm[beat]
+                == 1
+            )
+            {
+                rhythmAudio
+                    .PlayClick();
+            }
+
+            yield return new WaitForSeconds(
+                BEAT_LENGTH
+            );
+        }
+
+        ClearBoard();
+    }
+
+    //--------------------------------------------------
+    // CHECK
+    //--------------------------------------------------
+    IEnumerator CheckPhase(
+        List<int> expected,
+        bool finalRound
+    )
+    {
+        SetInstruction(
+            "Repeat Rhythm"
+        );
+
+        List<int> player =
+            new List<int>();
+
+        ClearBoard();
+
+        yield return StartCoroutine(
+            CountIn()
+        );
+
+        SetInstruction(
+            "Your Turn, Use SPACE To Add Beats"
+        );
+
+        for (
+            int beat = 0;
+            beat < expected.Count;
+            beat++
+        )
+        {
+            ShowCursor(
+                beat
+            );
 
             bool hit = false;
 
-            float timer = 0;
+            float timer = 0f;
 
-            while (timer < BEAT_LENGTH)
+            while (
+                timer < BEAT_LENGTH
+            )
             {
                 if (
                     Input.GetKeyDown(
@@ -254,27 +387,318 @@ public class RhythmGame : MonoBehaviour
                 {
                     hit = true;
 
-                    rhythmAudio.PlayClick();
+                    rhythmAudio
+                        .PlayClick();
                 }
 
-                timer += Time.deltaTime;
+                timer +=
+                    Time.deltaTime;
 
                 yield return null;
             }
 
-            playerAnswer.Add(
+            player.Add(
                 hit ? 1 : 0
+            );
+
+            DrawPlayerInput(
+                player
+            );
+        }
+
+        DrawPlayerInput(
+            player
+        );
+
+        yield return new WaitForSeconds(
+            0.5f
+        );
+
+        int correct = 0;
+
+        for (
+            int i = 0;
+            i < expected.Count;
+            i++
+        )
+        {
+            if (
+                expected[i] == 1 &&
+                player[i] == 1
+            )
+            {
+                beatLights[i].color =
+                    Color.green;
+
+                correct++;
+            }
+            else if (
+                expected[i] == 0 &&
+                player[i] == 0
+            )
+            {
+                beatLights[i].color =
+                    Color.gray;
+
+                correct++;
+            }
+            else
+            {
+                beatLights[i].color =
+                    Color.red;
+            }
+        }
+
+        yield return new WaitForSeconds(
+            2f
+        );
+
+        if (
+            finalRound
+        )
+        {
+            float percent =
+                (
+                    (float)correct
+                    / expected.Count
+                ) * 100f;
+
+            yield return StartCoroutine(
+                FinalResult(
+                    percent
+                )
+            );
+        }
+
+        ClearBoard();
+    }
+
+    //--------------------------------------------------
+    // FINAL RESULT
+    //--------------------------------------------------
+
+    IEnumerator FinalResult(
+        float percent
+    )
+    {
+        SetInstruction(
+            "Score: "
+            + percent.ToString("F1")
+            + "%"
+        );
+
+        yield return new WaitForSeconds(
+            3f
+        );
+
+        if (
+            percent >= PASS_PERCENT
+        )
+        {
+            SetInstruction(
+                "Score: "
+                + percent.ToString("F1")
+                + "%\nSUCCESS!"
+            );
+
+            yield return new WaitForSeconds(
+                2f
+            );
+
+            SceneManager.LoadScene(
+                "OverWorld"
+            );
+        }
+        else
+        {
+            SetInstruction(
+                "Score: "
+                + percent.ToString("F1")
+                + "%\nTRY AGAIN"
+            );
+
+            yield return new WaitForSeconds(
+                2f
+            );
+
+            SceneManager.LoadScene(
+                SceneManager
+                    .GetActiveScene()
+                    .name
             );
         }
     }
 
+    //--------------------------------------------------
+    // VISUALS
+    //--------------------------------------------------
+    IEnumerator WaitForEnter(
+    string message
+)
+    {
+        SetInstruction(message);
+
+        yield return new WaitUntil(
+            () => Input.GetKeyDown(
+                KeyCode.Return
+            )
+            ||
+            Input.GetKeyDown(
+                KeyCode.KeypadEnter
+            )
+        );
+    }
+    void DrawRhythm(
+        List<int> rhythm
+    )
+    {
+        ClearBoard();
+
+        for (
+            int i = 0;
+            i < rhythm.Count;
+            i++
+        )
+        {
+            if (
+                rhythm[i] == 1
+            )
+            {
+                beatLights[i]
+                    .color =
+                    Color.yellow;
+            }
+        }
+    }
+
+    void DrawPlayerInput(
+        List<int> rhythm
+    )
+    {
+        ClearBoard();
+
+        for (
+            int i = 0;
+            i < rhythm.Count;
+            i++
+        )
+        {
+            if (
+                rhythm[i] == 1
+            )
+            {
+                beatLights[i]
+                    .color =
+                    Color.yellow;
+            }
+        }
+    }
+
+    void DrawPartialRhythm(
+        List<int> rhythm,
+        int offset
+    )
+    {
+        ClearBoard();
+
+        for (
+            int i = 0;
+            i < rhythm.Count;
+            i++
+        )
+        {
+            if (
+                rhythm[i] == 1
+            )
+            {
+                beatLights[
+                    i + offset
+                ].color =
+                    Color.yellow;
+            }
+        }
+    }
+
+    void ShowCursor(
+        int index
+    )
+    {
+        if (
+            index < 0 ||
+            index >= beatLights.Length
+        )
+        {
+            return;
+        }
+
+        beatLights[index].color =
+            Color.white;
+    }
+
+
+
+    void ClearBoard()
+    {
+        foreach (
+            Image light
+            in beatLights
+        )
+        {
+            light.color =
+                Color.gray;
+        }
+    }
+
+    //--------------------------------------------------
+    // HELPERS
+    //--------------------------------------------------
+
+    List<int> GenerateMeasure()
+    {
+        List<int> measure =
+            new();
+
+        do
+        {
+            measure.Clear();
+
+            for (
+                int i = 0;
+                i < 4;
+                i++
+            )
+            {
+                measure.Add(
+                    Random.Range(
+                        0,
+                        2
+                    )
+                );
+            }
+        }
+        while (
+            !measure.Contains(
+                1
+            )
+        );
+
+        return measure;
+    }
+
     IEnumerator CountIn()
     {
-        SetInstruction("Count In");
+        SetInstruction(
+            "Count In"
+        );
 
-        for (int i = 0; i < 4; i++)
+        for (
+            int i = 0;
+            i < 4;
+            i++
+        )
         {
-            rhythmAudio.PlayClick();
+            rhythmAudio
+                .PlayClick();
 
             yield return new WaitForSeconds(
                 BEAT_LENGTH
@@ -282,113 +706,30 @@ public class RhythmGame : MonoBehaviour
         }
     }
 
-    void ResetLights()
-    {
-        foreach (Image light in beatLights)
-        {
-            if (light != null)
-            {
-                light.color =
-                    Color.gray;
-            }
-        }
-    }
-
-    void DrawRhythm()
-    {
-        ResetLights();
-
-        for (
-            int i = 0;
-            i < fullRhythm.Count;
-            i++
-        )
-        {
-            if (fullRhythm[i] == 1)
-            {
-                beatLights[i].color =
-                    Color.green;
-            }
-        }
-    }
-
-    void MoveArrow(int beatIndex)
-    {
-        if (
-            arrowText == null ||
-            beatIndex >= beatLights.Length
-        )
-        {
-            return;
-        }
-
-        RectTransform arrow =
-            arrowText.GetComponent
-            <RectTransform>();
-
-        RectTransform beat =
-            beatLights[beatIndex]
-            .GetComponent
-            <RectTransform>();
-
-        arrow.position =
-            beat.position +
-            new Vector3(
-                0,
-                60,
-                0
-            );
-    }
-
     void SetInstruction(
-        string message
+        string text
     )
     {
+
         if (
-            instructionText != null
+            instructionText
+            != null
         )
         {
             instructionText.text =
-                message;
+                text;
         }
     }
 
-    void CheckAnswer()
+    string RhythmToString(
+        List<int> rhythm
+    )
     {
-        bool correct = true;
-
-        for (
-            int i = 0;
-            i < fullRhythm.Count;
-            i++
-        )
-        {
-            if (
-                playerAnswer[i]
-                != fullRhythm[i]
-            )
-            {
-                correct = false;
-
-                beatLights[i].color =
-                    Color.red;
-            }
-        }
-
-        arrowText.gameObject
-            .SetActive(false);
-
-        if (correct)
-        {
-            SetInstruction(
-                "SUCCESS!"
-            );
-        }
-        else
-        {
-            SetInstruction(
-                "TRY AGAIN"
-            );
-        }
+        return "[" +
+            string.Join(
+                " ",
+                rhythm
+            ) +
+            "]";
     }
 }
