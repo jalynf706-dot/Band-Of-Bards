@@ -498,7 +498,7 @@ public class RhythmGame : MonoBehaviour
             SetInstruction(
                 "Score: "
                 + percent.ToString("F1")
-                + "%\nSUCCESS!"
+                + "%\nSUCCESS! The Flute has joined your band!\nReturning to Overworld..."
             );
 
             yield return new WaitForSeconds(
@@ -514,7 +514,7 @@ public class RhythmGame : MonoBehaviour
             SetInstruction(
                 "Score: "
                 + percent.ToString("F1")
-                + "%\nTRY AGAIN"
+                + "%\nTRY AGAIN to get the Flute"
             );
 
             yield return new WaitForSeconds(
