@@ -1,55 +1,56 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+[RequireComponent(typeof(ChuckSubInstance))]
 public class FestivalDrum : MonoBehaviour
 {
-    public ChuckSubInstance chuck;
+    ChuckSubInstance chuck;
 
     public float beatLength = 1f;
 
+    void Awake()
+    {
+        chuck =
+            GetComponent<ChuckSubInstance>();
+    }
+
     public IEnumerator PlayRhythm()
     {
-        List<float> rhythm =
-            RhythmSaveData.DrumRhythm;
-
         float startTime =
             Time.time;
 
-        for (
-            int i = 0;
-            i < rhythm.Count;
-            i++
+        foreach (
+            float beat
+            in RhythmSaveData.DrumRhythm
         )
         {
             float targetTime =
                 startTime +
-                rhythm[i] *
-                beatLength;
+                beat * beatLength;
 
             while (
-                Time.time
-                < targetTime
+                Time.time <
+                targetTime
             )
             {
                 yield return null;
             }
 
-            PlayDrumHit();
+            PlayDrum();
         }
     }
 
-    void PlayDrumHit()
+    void PlayDrum()
     {
         chuck.RunCode(@"
-            SinOsc s => dac;
+            SinOsc low => dac;
 
-            120 => s.freq;
-            0.3 => s.gain;
+            120 => low.freq;
+            0.25 => low.gain;
 
             120::ms => now;
 
-            s =< dac;
+            low =< dac;
         ");
     }
 }
