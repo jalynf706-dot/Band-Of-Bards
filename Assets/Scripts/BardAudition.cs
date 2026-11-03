@@ -57,10 +57,10 @@ public class BardAudition : MonoBehaviour
     private bool[] matched;
 
     private string instruction =
-        "A drummer sits beside the tavern fireplace.";
+        "A drummer is training bards for the upcoming festival.";
 
     private string feedback =
-        "\"Match my three rhythms, and I'll join your band.\"";
+        "\"Think you can match my rhythms? I will join the best bard here!\"";
 
     private string result = "";
 
