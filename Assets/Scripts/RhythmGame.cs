@@ -457,6 +457,7 @@ public class RhythmGame : MonoBehaviour
             finalRound
         )
         {
+
             float percent =
                 (
                     (float)correct
@@ -495,6 +496,11 @@ public class RhythmGame : MonoBehaviour
             percent >= PASS_PERCENT
         )
         {
+            RhythmSaveData.SimonRhythm = new List<int>(fullRhythm);
+
+            RhythmSaveData.SimonCompleted =
+                true;
+
             SetInstruction(
                 "Score: "
                 + percent.ToString("F1")
@@ -511,6 +517,10 @@ public class RhythmGame : MonoBehaviour
         }
         else
         {
+            RhythmSaveData.SimonRhythm.Clear();
+
+            RhythmSaveData.SimonCompleted =
+                false;
             SetInstruction(
                 "Score: "
                 + percent.ToString("F1")

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(ChuckSubInstance))]
@@ -194,6 +195,10 @@ public class BardAudition : MonoBehaviour
 
         if (passed && round == patterns.Length - 1)
         {
+            RhythmSaveData.DrumRhythm =new List<float>(currentPattern);
+
+            RhythmSaveData.DrumCompleted = true;
+
             instruction = "AUDITION PASSED - the bard plays a finale!";
             feedback = "Listen to your victory drum solo.";
 
@@ -212,6 +217,7 @@ public class BardAudition : MonoBehaviour
         }
         else
         {
+            RhythmSaveData.DrumCompleted = false;
             instruction = "Try this rhythm again";
             feedback =
                 "\"Listen for the spaces between the hits.\"";
