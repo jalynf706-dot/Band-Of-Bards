@@ -8,19 +8,19 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/OverWorld.unity
     guid: cdf44707026d7ae4d960be89f5695050
   - enabled: 0
     path: Assets/Scenes/DrumChallenge.unity
     guid: 09eb8ee1c63ed29419268357cf47cc5f
   - enabled: 1
-    path: Assets/Scenes/DrumAudition.unity
+    path: Assets/Scenes/DrumTrial.unity
     guid: d5eee80f9e5c0477d9ef2b04cdd2dfb3
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/SimonSays.unity
     guid: 7e3952ba03948ad49a522abfda3d57f6
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/Festival.unity
     guid: 2522706ac852720408afb79fa7090b0e
   - enabled: 1

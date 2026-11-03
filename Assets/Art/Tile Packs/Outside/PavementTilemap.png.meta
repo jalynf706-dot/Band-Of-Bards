@@ -736,7 +736,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -5946,6 +5946,292 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: PavementTilemap_234
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 595
+        width: 165
+        height: 164
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9514edde8e4c4c579300f487c986fd8
+      internalID: -1773707212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PavementTilemap_235
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 583
+        width: 62
+        height: 179
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0df2d086e6e9e48189d2f50a9d4fa156
+      internalID: -585281345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PavementTilemap_236
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 595
+        width: 158
+        height: 155
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 651cc77cc0ee045d3b6ae96d7daab346
+      internalID: -1539367790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PavementTilemap_237
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 192
+        width: 188
+        height: 197
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2066082f4030412aa02027592304e1e
+      internalID: 1394353520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PavementTilemap_238
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 8
+        width: 130
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0822178d6766b4a9ba3fef5aa806994c
+      internalID: -99081509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PavementTilemap_239
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 0
+        width: 97
+        height: 133
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5438562820ba4f86923b59c37525600
+      internalID: 1135561703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PavementTilemap_240
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 446
+        width: 189
+        height: 63
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e055ed48b6e1d4f368fb576bed5bd91f
+      internalID: -350205075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PavementTilemap_241
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 453
+        width: 54
+        height: 45
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3b8a4dffcb694efcb36982c7f54d2d3
+      internalID: -1852994675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PavementTilemap_242
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 198
+        width: 186
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c442ae959b05f4e64840727a0e4e9b7c
+      internalID: -136954239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PavementTilemap_243
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 320
+        width: 63
+        height: 67
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd79c605ff3b54eb3bff9bd052140d23
+      internalID: 1852052156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PavementTilemap_244
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 196
+        width: 65
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd690e4ea6ecf4a1aa3c2de65f2d5360
+      internalID: -574438166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PavementTilemap_245
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 66
+        width: 68
+        height: 69
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 720c1a0241cd14d9b8e3cf9c62daaabd
+      internalID: 1307861934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PavementTilemap_246
+      rect:
+        serializedVersion: 2
+        x: 634
+        y: 70
+        width: 70
+        height: 698
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 113f47531fbee4d0a8f99bb613ce990f
+      internalID: -1740024177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -6111,7 +6397,20 @@ TextureImporter:
       PavementTilemap_231: -8346474706046851281
       PavementTilemap_232: 2866008119339198699
       PavementTilemap_233: 3637564301894733962
+      PavementTilemap_234: -1773707212
+      PavementTilemap_235: -585281345
+      PavementTilemap_236: -1539367790
+      PavementTilemap_237: 1394353520
+      PavementTilemap_238: -99081509
+      PavementTilemap_239: 1135561703
       PavementTilemap_24: 8841251029176758816
+      PavementTilemap_240: -350205075
+      PavementTilemap_241: -1852994675
+      PavementTilemap_242: -136954239
+      PavementTilemap_243: 1852052156
+      PavementTilemap_244: -574438166
+      PavementTilemap_245: 1307861934
+      PavementTilemap_246: -1740024177
       PavementTilemap_25: -3296029409525611245
       PavementTilemap_26: 5726192406016875798
       PavementTilemap_27: -3623230180671092726

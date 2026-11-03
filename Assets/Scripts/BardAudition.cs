@@ -460,78 +460,108 @@ public class BardAudition : MonoBehaviour
     }
 
     void OnGUI()
+{
+    GUIStyle label = new GUIStyle(GUI.skin.label);
+    label.fontSize = 18;
+    label.wordWrap = true;
+
+    GUIStyle title = new GUIStyle(label);
+    title.fontSize = 21;
+    title.fontStyle = FontStyle.Bold;
+
+    GUIStyle button = new GUIStyle(GUI.skin.button);
+    button.fontSize = 17;
+
+    GUIStyle panel = new GUIStyle(GUI.skin.box);
+    panel.padding = new RectOffset(16, 16, 10, 10);
+
+    // Wider panel, centered at the top.
+    // Height automatically fits the text.
+    float width = Mathf.Min(960f, Screen.width - 20f);
+    float left = (Screen.width - width) / 2f;
+
+    GUILayout.BeginArea(
+        new Rect(left, 10f, width, Screen.height - 20f)
+    );
+
+    // Darken the panel without changing its transparency.
+    Color previousBackground = GUI.backgroundColor;
+
+    GUI.backgroundColor = new Color(0.45f, 0.45f, 0.45f, 1f);
+    GUILayout.BeginVertical(panel);
+
+    GUI.backgroundColor = previousBackground;
+
+    // Title, round number, and button share one row.
+    GUILayout.BeginHorizontal();
+
+    GUILayout.Label("THE BARD'S AUDITION", title);
+
+    GUILayout.FlexibleSpace();
+
+    GUILayout.Label(
+        "Round " + (round + 1) + " / " + patterns.Length,
+        label
+    );
+
+    GUILayout.Space(15);
+
+    string buttonText;
+
+    if (busy)
+        buttonText = "Performing...";
+    else if (recruited)
+        buttonText = "Play Again";
+    else if (passed)
+        buttonText = "Next Rhythm";
+    else
+        buttonText = "Start / Retry";
+
+    bool previousEnabled = GUI.enabled;
+    GUI.enabled = previousEnabled && !busy && chuck != null;
+
+    if (GUILayout.Button(
+        buttonText,
+        button,
+        GUILayout.Width(170f),
+        GUILayout.Height(32f)))
     {
-        GUIStyle label = new GUIStyle(GUI.skin.label);
-        label.fontSize = 20;
-        label.wordWrap = true;
-
-        GUIStyle button = new GUIStyle(GUI.skin.button);
-        button.fontSize = 20;
-
-        float width = Mathf.Min(580f, Screen.width - 20f);
-
-        GUILayout.BeginArea(
-            new Rect(10, 10, width, Screen.height - 20f)
-        );
-
-        GUILayout.BeginVertical(GUI.skin.box);
-
-        GUILayout.Label("THE BARD'S AUDITION", label);
-
-        GUILayout.Label(
-            "Round " + (round + 1) + " of " + patterns.Length,
-            label
-        );
-
-        GUILayout.Space(8);
-        GUILayout.Label(instruction, label);
-        GUILayout.Label(feedback, label);
-        GUILayout.Space(8);
-
-        if (!recruited && !(busy && passed))
-            GUILayout.Label(rhythmHints[round], label);
-
-        if (!string.IsNullOrEmpty(result))
-            GUILayout.Label(result, label);
-
-        GUILayout.Space(10);
-
-        string buttonText;
-
-        if (busy)
-            buttonText = "Performance in progress...";
-        else if (recruited)
-            buttonText = "Play Again";
-        else if (passed)
-            buttonText = "Next Rhythm";
-        else
-            buttonText = "Start / Retry Round";
-
-        GUI.enabled = !busy && chuck != null;
-
-        if (GUILayout.Button(
-            buttonText,
-            button,
-            GUILayout.Height(45)))
+        if (recruited)
         {
-            if (recruited)
-            {
-                round = 0;
-                recruited = false;
-            }
-            else if (passed)
-            {
-                round++;
-            }
-
-            StartCoroutine(RunRound());
+            round = 0;
+            recruited = false;
+        }
+        else if (passed)
+        {
+            round++;
         }
 
-        GUI.enabled = true;
-
-        GUILayout.EndVertical();
-        GUILayout.EndArea();
+        StartCoroutine(RunRound());
     }
+
+    GUI.enabled = previousEnabled;
+
+    GUILayout.EndHorizontal();
+
+    GUILayout.Space(4);
+
+    GUILayout.Label(instruction, label);
+
+    if (!string.IsNullOrEmpty(feedback))
+        GUILayout.Label(feedback, label);
+
+    if (!recruited && !(busy && passed))
+        GUILayout.Label(rhythmHints[round], label);
+
+    if (!string.IsNullOrEmpty(result))
+    {
+        // Put the score and hit counts on one line.
+        GUILayout.Label(result.Replace("\n", "    |    "), label);
+    }
+
+    GUILayout.EndVertical();
+    GUILayout.EndArea();
+}
 
     void OnDestroy()
     {

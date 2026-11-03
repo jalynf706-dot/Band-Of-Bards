@@ -3,6 +3,10 @@ using UnityEngine;
 public class RhythmAudio : MonoBehaviour
 {
     private ChuckSubInstance chuck;
+    public bool IsReady
+    {
+        get { return chuck != null; }
+    }
 
     void Start()
     {
@@ -32,7 +36,6 @@ public class RhythmAudio : MonoBehaviour
     {
         if (chuck == null)
         {
-            Debug.LogError("Chuck is NULL");
             return;
         }
 
