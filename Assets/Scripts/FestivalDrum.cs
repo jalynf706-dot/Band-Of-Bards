@@ -1,20 +1,13 @@
 using System.Collections;
 using UnityEngine;
 
-[RequireComponent(typeof(ChuckSubInstance))]
 public class FestivalDrum : MonoBehaviour
 {
-    ChuckSubInstance chuck;
+    public ChuckSubInstance chuck;
 
-    public float beatLength = 1f;
-
-    void Awake()
-    {
-        chuck =
-            GetComponent<ChuckSubInstance>();
-    }
-
-    public IEnumerator PlayRhythm()
+    public IEnumerator PlayRhythm(
+        float secondsPerBeat
+    )
     {
         float startTime =
             Time.time;
@@ -26,7 +19,8 @@ public class FestivalDrum : MonoBehaviour
         {
             float targetTime =
                 startTime +
-                beat * beatLength;
+                beat *
+                secondsPerBeat;
 
             while (
                 Time.time <
@@ -43,14 +37,15 @@ public class FestivalDrum : MonoBehaviour
     void PlayDrum()
     {
         chuck.RunCode(@"
-            SinOsc low => dac;
+            Noise n => LPF f => Gain g => dac;
 
-            120 => low.freq;
-            0.25 => low.gain;
+            1200 => f.freq;
+            0.25 => g.gain;
 
             120::ms => now;
 
-            low =< dac;
+            n =< f;
+            g =< dac;
         ");
     }
 }

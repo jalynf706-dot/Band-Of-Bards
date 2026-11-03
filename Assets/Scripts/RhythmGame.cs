@@ -498,6 +498,8 @@ public class RhythmGame : MonoBehaviour
         {
             RhythmSaveData.SimonRhythm = new List<int>(fullRhythm);
 
+            RhythmSaveData.FestivalBPM = 60f;
+
             RhythmSaveData.SimonCompleted =
                 true;
 
@@ -518,7 +520,6 @@ public class RhythmGame : MonoBehaviour
         else
         {
             RhythmSaveData.SimonRhythm.Clear();
-
             RhythmSaveData.SimonCompleted =
                 false;
             SetInstruction(

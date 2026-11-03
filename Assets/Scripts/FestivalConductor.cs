@@ -1,6 +1,6 @@
 using System.Collections;
-using UnityEngine;
 using TMPro;
+using UnityEngine;
 
 public class FestivalConductor : MonoBehaviour
 {
@@ -9,9 +9,6 @@ public class FestivalConductor : MonoBehaviour
 
     public TMP_Text instructionText;
 
-    public RhythmAudio rhythmAudio;
-
-
     IEnumerator Start()
     {
         instructionText.text =
@@ -19,46 +16,33 @@ public class FestivalConductor : MonoBehaviour
 
         yield return new WaitUntil(
             () =>
-                Input.GetKeyDown(
-                    KeyCode.Return
-                )
-                ||
-                Input.GetKeyDown(
-                    KeyCode.KeypadEnter
-                )
+            Input.GetKeyDown(
+                KeyCode.Return
+            )
+            ||
+            Input.GetKeyDown(
+                KeyCode.KeypadEnter
+            )
         );
 
-        yield return StartCoroutine(
-            CountIn()
-        );
+        float secondsPerBeat =
+            60f /
+            RhythmSaveData.FestivalBPM;
 
         instructionText.text =
             "Performance";
 
         StartCoroutine(
-            flute.PlayRhythm()
+            flute.PlayRhythm(
+                secondsPerBeat
+            )
         );
 
         StartCoroutine(
-            drum.PlayRhythm()
+            drum.PlayRhythm(
+                secondsPerBeat
+            )
         );
     }
-    IEnumerator CountIn()
-    {
-        instructionText.text =
-            "Count In";
 
-        for (
-            int i = 0;
-            i < 4;
-            i++
-        )
-        {
-            rhythmAudio.PlayClick();
-
-            yield return new WaitForSeconds(
-                1f
-            );
-        }
-    }
 }

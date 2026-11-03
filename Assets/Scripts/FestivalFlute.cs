@@ -1,20 +1,13 @@
 using System.Collections;
 using UnityEngine;
 
-[RequireComponent(typeof(ChuckSubInstance))]
 public class FestivalFlute : MonoBehaviour
 {
-    ChuckSubInstance chuck;
+    public ChuckSubInstance chuck;
 
-    public float beatLength = 1f;
-
-    void Awake()
-    {
-        chuck =
-            GetComponent<ChuckSubInstance>();
-    }
-
-    public IEnumerator PlayRhythm()
+    public IEnumerator PlayRhythm(
+        float secondsPerBeat
+    )
     {
         foreach (
             int beat
@@ -27,17 +20,18 @@ public class FestivalFlute : MonoBehaviour
             }
 
             yield return new WaitForSeconds(
-                beatLength
+                secondsPerBeat
             );
         }
     }
 
     void PlayFlute()
     {
+
         chuck.RunCode(@"
             Flute f => JCRev r => dac;
 
-            0.15 => f.gain;
+            0.2 => f.gain;
             0.15 => r.mix;
 
             Std.mtof(72) => f.freq;

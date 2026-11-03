@@ -279,6 +279,8 @@ GameObject:
   m_Component:
   - component: {fileID: 320311741}
   - component: {fileID: 320311740}
+  - component: {fileID: 320311743}
+  - component: {fileID: 320311742}
   m_Layer: 0
   m_Name: FestivalManager
   m_TagString: Untagged
@@ -301,7 +303,6 @@ MonoBehaviour:
   flute: {fileID: 1704877441}
   drum: {fileID: 577375187}
   instructionText: {fileID: 496773464}
-  rhythmAudio: {fileID: 0}
 --- !u!4 &320311741
 Transform:
   m_ObjectHideFlags: 0
@@ -317,6 +318,117 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &320311742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 320311739}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ebd44c97c4e04328abf7e75de2c77cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChuckMainInstance
+  useMicrophone: 1
+  microphoneIdentifier: 
+--- !u!82 &320311743
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 320311739}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &488748006
 GameObject:
   m_ObjectHideFlags: 0
@@ -532,7 +644,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: -255.33981, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -577,7 +689,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d34967031060dc4f96985936e9087f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FestivalDrum
-  beatLength: 1
+  chuck: {fileID: 577375189}
 --- !u!4 &577375188
 Transform:
   m_ObjectHideFlags: 0
@@ -605,7 +717,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b409d6d9706b41988cd9e32bd055751, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChuckSubInstance
-  chuckMainInstance: {fileID: 0}
+  chuckMainInstance: {fileID: 320311742}
   spatialize: 0
 --- !u!82 &577375190
 AudioSource:
@@ -1040,7 +1152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4915add9583d1564288ca95b3372fd79, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FestivalFlute
-  beatLength: 1
+  chuck: {fileID: 1704877443}
 --- !u!4 &1704877442
 Transform:
   m_ObjectHideFlags: 0
@@ -1068,7 +1180,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b409d6d9706b41988cd9e32bd055751, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChuckSubInstance
-  chuckMainInstance: {fileID: 0}
+  chuckMainInstance: {fileID: 320311742}
   spatialize: 0
 --- !u!82 &1704877444
 AudioSource:

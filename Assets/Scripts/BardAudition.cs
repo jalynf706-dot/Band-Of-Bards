@@ -196,6 +196,8 @@ public class BardAudition : MonoBehaviour
         if (passed && round == patterns.Length - 1)
         {
             RhythmSaveData.DrumRhythm =new List<float>(currentPattern);
+            
+            RhythmSaveData.FestivalBPM = beatsPerMinute;
 
             RhythmSaveData.DrumCompleted = true;
 
