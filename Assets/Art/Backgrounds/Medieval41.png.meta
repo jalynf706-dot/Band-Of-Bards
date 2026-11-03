@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: febbcb22cd148423db07395c9b4585ef
+guid: 15c41052ba4664a88b4300c2a272329d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6754417270858961150
-    second: Medieval7_0
+      213: 8668938672328179514
+    second: Medieval41_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 8
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Medieval7_0
+      name: Medieval41_0
       rect:
         serializedVersion: 2
         x: 0
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 20f20b1574d7342a0800000000000000
-      internalID: -6754417270858961150
+      spriteID: a3f74cfdac14e4870800000000000000
+      internalID: 8668938672328179514
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Medieval7_0: -6754417270858961150
+      Medieval41_0: 8668938672328179514
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
