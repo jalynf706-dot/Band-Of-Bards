@@ -11,9 +11,14 @@ public class DialogueManager : MonoBehaviour
     private string sceneName;
     private bool dialogueActive;
 
+    public bool IsLoadingScene { get; private set; }
+
     private void Start()
     {
-        dialoguePanel.SetActive(false);
+        if (dialoguePanel != null)
+        {
+            dialoguePanel.SetActive(false);
+        }
     }
 
     public void StartDialogue(
@@ -21,12 +26,18 @@ public class DialogueManager : MonoBehaviour
         string instructions,
         string targetScene)
     {
-        dialoguePanel.SetActive(true);
+        if (dialoguePanel != null)
+        {
+            dialoguePanel.SetActive(true);
+        }
 
-        dialogueText.text =
-            dialogue +
-            "\n\n" +
-            instructions;
+        if (dialogueText != null)
+        {
+            dialogueText.text =
+                dialogue +
+                "\n\n" +
+                instructions;
+        }
 
         sceneName = targetScene;
         dialogueActive = true;
@@ -34,8 +45,19 @@ public class DialogueManager : MonoBehaviour
 
     public void CloseDialogue()
     {
-        dialoguePanel.SetActive(false);
-        dialogueText.text = "";
+        if (IsLoadingScene)
+            return;
+
+        if (dialoguePanel != null)
+        {
+            dialoguePanel.SetActive(false);
+        }
+
+        if (dialogueText != null)
+        {
+            dialogueText.text = "";
+        }
+
         dialogueActive = false;
     }
 
@@ -46,6 +68,8 @@ public class DialogueManager : MonoBehaviour
 
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
+            IsLoadingScene = true;
+
             SceneManager.LoadScene(sceneName);
         }
     }
