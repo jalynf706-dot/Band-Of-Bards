@@ -34,6 +34,7 @@ public class RhythmGame : MonoBehaviour
         StartCoroutine(
             GameFlow()
         );
+
     }
 
     IEnumerator GameFlow()
@@ -255,7 +256,7 @@ public class RhythmGame : MonoBehaviour
                     hit = true;
 
                     rhythmAudio
-                        .PlayClick();
+                        .PlayFlute();
                 }
 
                 timer +=
@@ -325,7 +326,7 @@ public class RhythmGame : MonoBehaviour
             )
             {
                 rhythmAudio
-                    .PlayClick();
+                    .PlayFlute();
             }
 
             yield return new WaitForSeconds(
@@ -388,7 +389,7 @@ public class RhythmGame : MonoBehaviour
                     hit = true;
 
                     rhythmAudio
-                        .PlayClick();
+                        .PlayFlute();
                 }
 
                 timer +=
@@ -743,4 +744,17 @@ public class RhythmGame : MonoBehaviour
             ) +
             "]";
     }
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.F))
+        {
+            rhythmAudio.PlayFlute();
+        }
+
+        if (Input.GetKeyDown(KeyCode.C))
+        {
+            rhythmAudio.PlayClick();
+        }
+    }
+
 }
