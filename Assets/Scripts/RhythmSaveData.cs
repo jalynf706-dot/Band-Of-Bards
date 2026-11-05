@@ -16,4 +16,5 @@ public static class RhythmSaveData
 
     public static bool DrumCompleted =
         false;
+    public static bool IntroMessageShown = false;
 }
