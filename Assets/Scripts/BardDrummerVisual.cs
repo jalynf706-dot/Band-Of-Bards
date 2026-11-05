@@ -2,23 +2,23 @@ using UnityEngine;
 
 public class BardDrummerVisual : MonoBehaviour
 {
-    [Header("References")]
     public BardAudition audition;
+    public BardClapDetector clapDetector;
     public Transform bard;
 
-    [Header("Recruitment movement")]
     public float moveSpeed = 2f;
-    public Vector3 recruitedOffset = new Vector3(1.4f, 0f, 0f);
+    public float bounceHeight = 0.18f;
 
     private Vector3 startingPosition;
+    private Vector3 groundPosition;
+    private float bounce;
 
     void Start()
     {
-        if (audition == null || bard == null)
+        if (audition == null || clapDetector == null || bard == null)
         {
             Debug.LogError(
-                "BardDrummerVisual: assign Audition and Bard.",
-                this
+                "Connect Audition, Clap Detector, and Bard."
             );
 
             enabled = false;
@@ -26,20 +26,43 @@ public class BardDrummerVisual : MonoBehaviour
         }
 
         startingPosition = transform.position;
+        groundPosition = startingPosition;
+
+    }
+
+    void ReactToClap()
+    {
+        if (isActiveAndEnabled)
+            bounce = bounceHeight;
     }
 
     void Update()
     {
-        // Move beside the bard after recruitment.
-        // Otherwise remain at the original position.
+        // After recruitment, stand beside the bard.
+        // On replay, return to the original position.
         Vector3 destination = audition.IsRecruited
-            ? bard.position + recruitedOffset
+            ? bard.position + new Vector3(1.4f, 0f, 0f)
             : startingPosition;
 
-        transform.position = Vector3.MoveTowards(
-            transform.position,
+        groundPosition = Vector3.MoveTowards(
+            groundPosition,
             destination,
-            moveSpeed * Time.unscaledDeltaTime
+            moveSpeed * Time.deltaTime
         );
+
+        bounce = Mathf.MoveTowards(
+            bounce,
+            0f,
+            Time.deltaTime * 0.8f
+        );
+
+        transform.position =
+            groundPosition + Vector3.up * bounce;
+    }
+
+    void OnDestroy()
+    {
+        if (clapDetector != null)
+            clapDetector.ClapDetected -= ReactToClap;
     }
 }

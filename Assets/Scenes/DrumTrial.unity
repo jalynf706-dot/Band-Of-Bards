@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 38500505}
   - component: {fileID: 38500506}
   m_Layer: 0
-  m_Name: Drummer
+  m_Name: Drummers
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -149,10 +149,16 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1659778416}
+  - {fileID: 865829942}
   - {fileID: 381618237}
+  - {fileID: 1813189353}
   - {fileID: 207363766}
+  - {fileID: 1648565504}
   - {fileID: 1563840221}
+  - {fileID: 1901821872}
   - {fileID: 2064244207}
+  - {fileID: 403812312}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &38500506
@@ -162,15 +168,16 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 38500504}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e3538fc513f064726ac2e8d67cf77f1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BardDrummerVisual
   audition: {fileID: 900895870}
+  clapDetector: {fileID: 900895869}
   bard: {fileID: 1659778416}
   moveSpeed: 2
-  recruitedOffset: {x: 1.4, y: 0, z: 0}
+  bounceHeight: 0.18
 --- !u!1 &101920441
 GameObject:
   m_ObjectHideFlags: 0
@@ -384,10 +391,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 403812312}
-  - {fileID: 1901821872}
-  - {fileID: 1813189353}
-  - {fileID: 1648565504}
   - {fileID: 1028300096}
   - {fileID: 1341806064}
   - {fileID: 2071897119}
@@ -604,8 +607,9 @@ GameObject:
   m_Component:
   - component: {fileID: 403812312}
   - component: {fileID: 403812311}
+  - component: {fileID: 403812313}
   m_Layer: 0
-  m_Name: Drum 2_0
+  m_Name: NPC3Drum
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -680,12 +684,31 @@ Transform:
   m_GameObject: {fileID: 403812310}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.68696, y: -1.22377, z: 0}
+  m_LocalPosition: {x: -6, y: -0.100000024, z: 0}
   m_LocalScale: {x: 0.7, y: 0.7, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 149120050}
+  m_Father: {fileID: 38500505}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &403812313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 403812310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44c945301ec0c42039ea738ff4cb5068, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DrumHitVisual
+  audition: {fileID: 900895870}
+  owner: 2
+  drumVisual: {fileID: 403812312}
+  drumRenderer: {fileID: 403812311}
+  bounceHeight: 0.08
+  animationDuration: 0.18
+  highlightColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -1174,8 +1197,9 @@ GameObject:
   m_Component:
   - component: {fileID: 865829942}
   - component: {fileID: 865829941}
+  - component: {fileID: 865829943}
   m_Layer: 0
-  m_Name: MicCircle
+  m_Name: BardDrum
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1249,13 +1273,32 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 865829940}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.2, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -3, y: 1.0999999, z: 0}
   m_LocalScale: {x: 0.7, y: 0.7, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 38500505}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &865829943
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 865829940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44c945301ec0c42039ea738ff4cb5068, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DrumHitVisual
+  audition: {fileID: 900895870}
+  owner: 1
+  drumVisual: {fileID: 865829942}
+  drumRenderer: {fileID: 865829941}
+  bounceHeight: 0.08
+  animationDuration: 0.18
+  highlightColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!1 &900895863
 GameObject:
   m_ObjectHideFlags: 0
@@ -1423,7 +1466,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 900895863}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9177f4c12367c422ea0c00cf70fca24a, type: 3}
   m_Name: 
@@ -1446,7 +1489,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 443641157348e4d4e999d5052cf7ee50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BardClapDetector
-  audition: {fileID: 900895870}
   circleRenderer: {fileID: 865829941}
   hitThreshold: 0.025
   resetThreshold: 0.01
@@ -1468,19 +1510,15 @@ MonoBehaviour:
   timingTolerance: 0.35
   inputOffsetSeconds: 0.08
   passingScore: 60
-  leadDrummerPerformer: {fileID: 38500505}
-  animateLeadDrummer: 1
-  npc1Performer: {fileID: 207363766}
-  npc2Performer: {fileID: 1563840221}
-  npc3Performer: {fileID: 2064244207}
-  npc1Name: NPC 1
-  npc2Name: NPC 2
-  npc3Name: NPC 3
-  npcPulseSeconds: 0.15
-  npcPulseAmount: 0.08
-  bardPerformer: {fileID: 1659778416}
-  acceptMicrophoneInput: 0
+  npc1Drum: {fileID: 1648565505}
+  npc2Drum: {fileID: 1901821873}
+  npc3Drum: {fileID: 403812313}
+  npc1Name: Doctor
+  npc2Name: Gorb
+  npc3Name: Sir Knight
+  pauseBetweenTurns: 2
   showRhythmHints: 0
+  bardPerformer: {fileID: 1659778416}
   returnSceneName: OverWorld
 --- !u!1 &1028300094
 GameObject:
@@ -2307,8 +2345,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1648565504}
   - component: {fileID: 1648565503}
+  - component: {fileID: 1648565505}
   m_Layer: 0
-  m_Name: Drum_0
+  m_Name: NPC1Drum
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2383,12 +2422,31 @@ Transform:
   m_GameObject: {fileID: 1648565502}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.31304, y: -4.82377, z: 0}
+  m_LocalPosition: {x: -1, y: -3.7, z: 0}
   m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 149120050}
+  m_Father: {fileID: 38500505}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1648565505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1648565502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44c945301ec0c42039ea738ff4cb5068, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DrumHitVisual
+  audition: {fileID: 900895870}
+  owner: 2
+  drumVisual: {fileID: 1648565504}
+  drumRenderer: {fileID: 1648565503}
+  bounceHeight: 0.08
+  animationDuration: 0.18
+  highlightColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!1 &1659778415
 GameObject:
   m_ObjectHideFlags: 0
@@ -2414,12 +2472,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1659778415}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -3, y: 3.3, z: 0}
   m_LocalScale: {x: 1.6, y: 1.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 38500505}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1659778417
 SpriteRenderer:
@@ -2859,8 +2917,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1813189353}
   - component: {fileID: 1813189352}
+  - component: {fileID: 1813189354}
   m_Layer: 0
-  m_Name: Drum 4_0
+  m_Name: GuideDrum
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2935,43 +2994,31 @@ Transform:
   m_GameObject: {fileID: 1813189351}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.31304, y: -1.32377, z: 0}
+  m_LocalPosition: {x: 0, y: -0.20000005, z: 0}
   m_LocalScale: {x: 0.7, y: 0.7, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 149120050}
+  m_Father: {fileID: 38500505}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1828473526
-GameObject:
+--- !u!114 &1813189354
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1828473527}
-  m_Layer: 0
-  m_Name: BardController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1828473527
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1828473526}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.03416, y: 4.43351, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_GameObject: {fileID: 1813189351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44c945301ec0c42039ea738ff4cb5068, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DrumHitVisual
+  audition: {fileID: 900895870}
+  owner: 0
+  drumVisual: {fileID: 1813189353}
+  drumRenderer: {fileID: 1813189352}
+  bounceHeight: 0.08
+  animationDuration: 0.18
+  highlightColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!1 &1830443798
 GameObject:
   m_ObjectHideFlags: 0
@@ -3074,8 +3121,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1901821872}
   - component: {fileID: 1901821871}
+  - component: {fileID: 1901821873}
   m_Layer: 0
-  m_Name: Drum 3_0
+  m_Name: NPC2Drum
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3150,12 +3198,31 @@ Transform:
   m_GameObject: {fileID: 1901821870}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.68696, y: -5.22377, z: 0}
+  m_LocalPosition: {x: -5, y: -4.1000004, z: 0}
   m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 149120050}
+  m_Father: {fileID: 38500505}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1901821873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1901821870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44c945301ec0c42039ea738ff4cb5068, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DrumHitVisual
+  audition: {fileID: 900895870}
+  owner: 2
+  drumVisual: {fileID: 1901821872}
+  drumRenderer: {fileID: 1901821871}
+  bounceHeight: 0.08
+  animationDuration: 0.18
+  highlightColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!1 &1949033389
 GameObject:
   m_ObjectHideFlags: 0
@@ -3716,9 +3783,6 @@ SceneRoots:
   - {fileID: 619394802}
   - {fileID: 719754698}
   - {fileID: 900895866}
-  - {fileID: 865829942}
-  - {fileID: 1659778416}
   - {fileID: 38500505}
   - {fileID: 1110636022}
   - {fileID: 149120050}
-  - {fileID: 1828473527}
