@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(ChuckSubInstance))]
 [RequireComponent(typeof(BardClapDetector))]
@@ -211,6 +212,7 @@ public class BardAudition : MonoBehaviour
             instruction = "DRUMMER RECRUITED!";
             feedback =
                 "\"Now THAT was a performance. I'm joining your band!\"";
+            SceneManager.LoadScene("OverWorld");
         }
         else if (passed)
         {

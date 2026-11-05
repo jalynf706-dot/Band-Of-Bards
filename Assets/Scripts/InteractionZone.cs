@@ -26,9 +26,13 @@ public class InteractionZone : MonoBehaviour
         if (!other.CompareTag("Player"))
             return;
 
-        player.SetCurrentNPC(npc);
+        if (player != null)
+        {
+            player.SetCurrentNPC(npc);
+        }
 
-        if (npc.promptCanvas != null)
+        if (npc != null &&
+            npc.promptCanvas != null)
         {
             npc.promptCanvas.SetActive(true);
         }
@@ -39,9 +43,19 @@ public class InteractionZone : MonoBehaviour
         if (!other.CompareTag("Player"))
             return;
 
-        player.ClearCurrentNPC();
+        if (dialogueManager != null &&
+            dialogueManager.IsLoadingScene)
+        {
+            return;
+        }
 
-        if (npc.promptCanvas != null)
+        if (player != null)
+        {
+            player.ClearCurrentNPC();
+        }
+
+        if (npc != null &&
+            npc.promptCanvas != null)
         {
             npc.promptCanvas.SetActive(false);
         }
