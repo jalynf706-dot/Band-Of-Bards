@@ -16,7 +16,8 @@ public class RhythmGame : MonoBehaviour
     public Image[] beatLights;
 
     const int BEATS_PER_MEASURE = 4;
-    const float BEAT_LENGTH = 1f;
+    const float BPM = 70f;
+    const float BEAT_LENGTH = 60f / BPM;
     const float PASS_PERCENT = 70f;
     const int TARGET_MIDI_NOTE = 41;
 
@@ -580,7 +581,7 @@ public class RhythmGame : MonoBehaviour
         {
             RhythmSaveData.SimonRhythm = new List<int>(fullRhythm);
 
-            RhythmSaveData.FestivalBPM = 60f;
+            RhythmSaveData.FestivalBPM = BPM;
 
             RhythmSaveData.SimonCompleted =
                 true;
