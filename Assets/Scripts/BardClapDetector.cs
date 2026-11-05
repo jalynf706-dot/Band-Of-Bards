@@ -3,6 +3,10 @@ using UnityEngine;
 [RequireComponent(typeof(ChuckSubInstance))]
 public class BardClapDetector : MonoBehaviour
 {
+    [Header("References")]
+    public BardAudition audition;
+
+    [Tooltip("Optional. Leave empty if you do not use a mic circle.")]
     public SpriteRenderer circleRenderer;
 
     [Header("Clap detection")]
@@ -12,25 +16,37 @@ public class BardClapDetector : MonoBehaviour
 
     [Header("Live results")]
     public int hitCount;
+
     public event System.Action ClapDetected;
 
     private ChuckSubInstance chuck;
     private ChuckEventListener hitListener;
+
     private Color originalColor;
     private float flashUntil;
     private bool running;
 
     void Start()
     {
-        if (circleRenderer == null)
+        chuck = GetComponent<ChuckSubInstance>();
+
+        // Your audition and detector normally share a GameObject.
+        if (audition == null)
+            audition = GetComponent<BardAudition>();
+
+        if (audition == null)
         {
-            Debug.LogError("Assign MicCircle to Circle Renderer.");
+            Debug.LogError(
+                "BardClapDetector: assign the Bard Audition reference.",
+                this
+            );
+
             enabled = false;
             return;
         }
 
-        originalColor = circleRenderer.color;
-        chuck = GetComponent<ChuckSubInstance>();
+        if (circleRenderer != null)
+            originalColor = circleRenderer.color;
 
         bool started = chuck.RunCode(@"
             global Event bardClap;
@@ -40,7 +56,7 @@ public class BardClapDetector : MonoBehaviour
 
             adc => Gain clapInput => blackhole;
 
-            // Allow Unity to send the starting settings.
+            // Give Unity time to send the starting settings.
             250::ms => now;
 
             0 => int armed;
@@ -55,38 +71,50 @@ public class BardClapDetector : MonoBehaviour
                 {
                     clapInput.last() => float sample;
                     sample * sample +=> sum;
+
                     1::samp => now;
                 }
 
                 Math.sqrt(sum / 256.0) => float level;
 
-                // Require a short quiet gap before another hit.
+                // A quiet gap is required before the next clap.
                 if (level < bardResetThreshold)
                 {
                     256::samp +=> quietTime;
 
-                    if (quietTime >= 40::ms && now >= nextAllowed)
+                    if (quietTime >= 40::ms
+                        && now >= nextAllowed)
+                    {
                         1 => armed;
+                    }
                 }
                 else
                 {
                     0::samp => quietTime;
                 }
 
-                if (armed && level >= bardHitThreshold
+                if (armed
+                    && level >= bardHitThreshold
                     && now >= nextAllowed)
                 {
                     bardClap.broadcast();
+
                     0 => armed;
                     0::samp => quietTime;
-                    now + bardCooldown::second => nextAllowed;
+
+                    now + bardCooldown::second
+                        => nextAllowed;
                 }
             }
         ");
 
         if (!started)
         {
-            Debug.LogError("ChucK could not start clap detection.");
+            Debug.LogError(
+                "ChucK could not start clap detection.",
+                this
+            );
+
             enabled = false;
             return;
         }
@@ -94,19 +122,37 @@ public class BardClapDetector : MonoBehaviour
         running = true;
         SendSettings();
 
-        hitListener = gameObject.AddComponent<ChuckEventListener>();
-        hitListener.ListenForEvent(chuck, "bardClap", OnClap);
+        hitListener =
+            gameObject.AddComponent<ChuckEventListener>();
+
+        hitListener.ListenForEvent(
+            chuck,
+            "bardClap",
+            OnClap
+        );
     }
 
     void SendSettings()
     {
-        float threshold = Mathf.Max(0.0001f, hitThreshold);
+        float threshold = Mathf.Max(
+            0.0001f,
+            hitThreshold
+        );
 
-        chuck.SetFloat("bardHitThreshold", threshold);
+        chuck.SetFloat(
+            "bardHitThreshold",
+            threshold
+        );
+
         chuck.SetFloat(
             "bardResetThreshold",
-            Mathf.Clamp(resetThreshold, 0.00001f, threshold * 0.9f)
+            Mathf.Clamp(
+                resetThreshold,
+                0.00001f,
+                threshold * 0.9f
+            )
         );
+
         chuck.SetFloat(
             "bardCooldown",
             Mathf.Max(0.05f, cooldownSeconds)
@@ -118,25 +164,51 @@ public class BardClapDetector : MonoBehaviour
         if (!running)
             return;
 
-        // Allows adjustment in the Inspector while testing.
+        // Allow Inspector adjustments while testing.
         SendSettings();
 
-        circleRenderer.color = Time.unscaledTime < flashUntil
-            ? Color.yellow
-            : originalColor;
+        if (circleRenderer == null)
+            return;
+
+        bool canFlash =
+            audition != null
+            && audition.IsPlayerTurn
+            && audition.acceptMicrophoneInput;
+
+        circleRenderer.color =
+            canFlash && Time.unscaledTime < flashUntil
+                ? Color.yellow
+                : originalColor;
     }
 
     void OnClap()
-{
-    if (!isActiveAndEnabled)
-        return;
+    {
+        if (!isActiveAndEnabled || !running)
+            return;
 
-    hitCount++;
-    flashUntil = Time.unscaledTime + 0.12f;
-    Debug.Log("Drum hit! Total: " + hitCount);
+        if (audition == null)
+            return;
 
-    ClapDetected?.Invoke();
-}
+        // Ignore microphone detections outside the player's turn.
+        if (!audition.IsPlayerTurn)
+            return;
+
+        if (!audition.acceptMicrophoneInput)
+            return;
+
+        hitCount++;
+        flashUntil = Time.unscaledTime + 0.12f;
+
+        ClapDetected?.Invoke();
+    }
+
+    void OnDisable()
+    {
+        flashUntil = 0f;
+
+        if (running && circleRenderer != null)
+            circleRenderer.color = originalColor;
+    }
 
     void OnDestroy()
     {

@@ -2,23 +2,23 @@ using UnityEngine;
 
 public class BardDrummerVisual : MonoBehaviour
 {
+    [Header("References")]
     public BardAudition audition;
-    public BardClapDetector clapDetector;
     public Transform bard;
 
+    [Header("Recruitment movement")]
     public float moveSpeed = 2f;
-    public float bounceHeight = 0.18f;
+    public Vector3 recruitedOffset = new Vector3(1.4f, 0f, 0f);
 
     private Vector3 startingPosition;
-    private Vector3 groundPosition;
-    private float bounce;
 
     void Start()
     {
-        if (audition == null || clapDetector == null || bard == null)
+        if (audition == null || bard == null)
         {
             Debug.LogError(
-                "Connect Audition, Clap Detector, and Bard."
+                "BardDrummerVisual: assign Audition and Bard.",
+                this
             );
 
             enabled = false;
@@ -26,44 +26,20 @@ public class BardDrummerVisual : MonoBehaviour
         }
 
         startingPosition = transform.position;
-        groundPosition = startingPosition;
-
-        clapDetector.ClapDetected += ReactToClap;
-    }
-
-    void ReactToClap()
-    {
-        if (isActiveAndEnabled)
-            bounce = bounceHeight;
     }
 
     void Update()
     {
-        // After recruitment, stand beside the bard.
-        // On replay, return to the original position.
+        // Move beside the bard after recruitment.
+        // Otherwise remain at the original position.
         Vector3 destination = audition.IsRecruited
-            ? bard.position + new Vector3(1.4f, 0f, 0f)
+            ? bard.position + recruitedOffset
             : startingPosition;
 
-        groundPosition = Vector3.MoveTowards(
-            groundPosition,
+        transform.position = Vector3.MoveTowards(
+            transform.position,
             destination,
-            moveSpeed * Time.deltaTime
+            moveSpeed * Time.unscaledDeltaTime
         );
-
-        bounce = Mathf.MoveTowards(
-            bounce,
-            0f,
-            Time.deltaTime * 0.8f
-        );
-
-        transform.position =
-            groundPosition + Vector3.up * bounce;
-    }
-
-    void OnDestroy()
-    {
-        if (clapDetector != null)
-            clapDetector.ClapDetected -= ReactToClap;
     }
 }

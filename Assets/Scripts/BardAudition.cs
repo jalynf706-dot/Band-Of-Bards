@@ -15,11 +15,44 @@ public class BardAudition : MonoBehaviour
     [Range(0, 100)]
     public int passingScore = 60;
 
+    [Header("Main drummer")]
+    [Tooltip("Optional visual Transform for the dwarf.")]
+    public Transform leadDrummerPerformer;
+
+    [Tooltip("Leave OFF if another script already animates the dwarf.")]
+    public bool animateLeadDrummer = false;
+
+    [Header("Other NPCs — assign in turn order")]
+    public Transform npc1Performer;
+    public Transform npc2Performer;
+    public Transform npc3Performer;
+
+    public string npc1Name = "Player 1";
+    public string npc2Name = "Player 2";
+    public string npc3Name = "Player 3";
+
+    [Header("Drumming animation")]
+    [Range(0.05f, 0.2f)]
+    public float npcPulseSeconds = 0.15f;
+
+    [Range(0f, 0.2f)]
+    public float npcPulseAmount = 0.08f;
+
     [Header("Victory performance")]
     public Transform bardPerformer;
 
-    // Beat positions start at zero.
-    // 0 = beat 1; 0.5 = the "and" after beat 1.
+    [Header("Input")]
+    [Tooltip("Disable when controller or electronic-drum input is active.")]
+    public bool acceptMicrophoneInput = true;
+
+    [Header("Help")]
+    public bool showRhythmHints = false;
+
+    [Header("Scene")]
+    public string returnSceneName = "OverWorld";
+
+    // Beat positions begin at zero.
+    // 0 = beat 1. 0.5 = the AND after beat 1.
     private readonly float[][] patterns =
     {
         new float[] { 0f, 1f, 2f, 3f },
@@ -29,9 +62,9 @@ public class BardAudition : MonoBehaviour
 
     private readonly string[] rhythmHints =
     {
-        "Clap on: 1, 2, 3, 4",
-        "Clap on: 1, 2, rest on 3, clap on 4",
-        "Clap on: 1, AND after 1, 3, 4"
+        "Correct rhythm: 1, 2, 3, 4",
+        "Correct rhythm: 1, 2, rest on 3, 4",
+        "Correct rhythm: 1, AND after 1, 3, 4"
     };
 
     private ChuckSubInstance chuck;
@@ -46,8 +79,17 @@ public class BardAudition : MonoBehaviour
     private bool passed;
     private bool recruited;
 
-    // BardDrummerVisual reads this to trigger recruitment movement.
+    // Existing visual scripts can still read this.
     public bool IsRecruited => recruited;
+
+    // Input scripts can check these.
+    public bool IsPlayerTurn => listening;
+    public bool IsBusy => busy;
+
+    // Optional event for teammates to connect player hit visuals.
+    // Fires for each submitted hit during the scoring window,
+    // including hits that are off-time.
+    public event System.Action PlayerHitSubmitted;
 
     private float secondsPerBeat;
     private float tolerance;
@@ -58,10 +100,10 @@ public class BardAudition : MonoBehaviour
     private bool[] matched;
 
     private string instruction =
-        "A drummer is training bards for the upcoming festival.";
+        "Remember the dwarf's rhythm as it travels around the circle.";
 
     private string feedback =
-        "\"Think you can match my rhythms? I will join the best bard here!\"";
+        "The other players may make mistakes. Copy the dwarf!";
 
     private string result = "";
 
@@ -71,6 +113,27 @@ public class BardAudition : MonoBehaviour
         detector = GetComponent<BardClapDetector>();
 
         detector.ClapDetected += HandleClap;
+    }
+
+    // Can also be called by a controller script or UI button.
+    public void StartOrRetryRound()
+    {
+        if (!isActiveAndEnabled || busy || chuck == null)
+            return;
+
+        if (recruited)
+        {
+            round = 0;
+            recruited = false;
+        }
+        else if (passed)
+        {
+            round++;
+        }
+
+        round = Mathf.Clamp(round, 0, patterns.Length - 1);
+
+        StartCoroutine(RunRound());
     }
 
     IEnumerator RunRound()
@@ -84,6 +147,7 @@ public class BardAudition : MonoBehaviour
         result = "";
         feedback = "";
 
+        // This remains the correct pattern for scoring.
         currentPattern = patterns[round];
         matched = new bool[currentPattern.Length];
 
@@ -102,29 +166,57 @@ public class BardAudition : MonoBehaviour
             0.5f
         );
 
-        // Demonstrate the rhythm.
-        instruction = "LISTEN to the drummer";
+        // 1. The dwarf demonstrates the correct rhythm.
+        instruction = "LISTEN TO THE DWARF";
+        feedback = "This is the correct rhythm. Remember it.";
+
         yield return new WaitForSecondsRealtime(1f);
 
-        float demoStart = Time.unscaledTime;
+        Transform leadVisual = animateLeadDrummer
+            ? leadDrummerPerformer
+            : null;
 
-        for (int i = 0; i < currentPattern.Length; i++)
-        {
-            float target =
-                demoStart + currentPattern[i] * secondsPerBeat;
+        yield return StartCoroutine(
+            PlayPattern(
+                currentPattern,
+                leadVisual,
+                "LISTEN TO THE DWARF",
+                "Remember this original rhythm."
+            )
+        );
 
-            while (Time.unscaledTime < target)
-                yield return null;
+        // 2. Three NPCs play incorrect copies.
+        // Each turn lasts four beats with no count-in.
+        yield return StartCoroutine(
+            PlayPattern(
+                MakeNpcPattern(0),
+                npc1Performer,
+                npc1Name.ToUpper() + "'S TURN",
+                "Keep the dwarf's original rhythm in mind."
+            )
+        );
 
-            feedback = "Drummer hit " + (i + 1);
-            PlaySound(150);
-        }
+        yield return StartCoroutine(
+            PlayPattern(
+                MakeNpcPattern(1),
+                npc2Performer,
+                npc2Name.ToUpper() + "'S TURN",
+                "Keep the dwarf's original rhythm in mind."
+            )
+        );
 
-        while (Time.unscaledTime < demoStart + 4f * secondsPerBeat)
-            yield return null;
+        yield return StartCoroutine(
+            PlayPattern(
+                MakeNpcPattern(2),
+                npc3Performer,
+                npc3Name.ToUpper() + "'S TURN",
+                "Keep the dwarf's original rhythm in mind."
+            )
+        );
 
-        // Four count-in clicks before the player's turn.
-        instruction = "GET READY - four count-in clicks";
+        // 3. Count in the human player.
+        instruction = "GET READY — COPY THE DWARF";
+        feedback = "Four count-in clicks.";
 
         float countInStart = Time.unscaledTime;
         playerStart = countInStart + 4f * secondsPerBeat;
@@ -141,7 +233,7 @@ public class BardAudition : MonoBehaviour
             PlaySound(700);
         }
 
-        // Allow a slightly early first clap.
+        // Accept a slightly early first hit.
         while (Time.unscaledTime < playerStart - tolerance)
             yield return null;
 
@@ -150,18 +242,19 @@ public class BardAudition : MonoBehaviour
         while (Time.unscaledTime < playerStart)
             yield return null;
 
-        feedback = "Your turn!";
+        feedback = "Your turn! Play the ORIGINAL rhythm.";
 
         float lastTarget =
             currentPattern[currentPattern.Length - 1]
             * secondsPerBeat;
 
+        // Reserve room for supported input latency compensation.
         float finishTime = playerStart + Mathf.Max(
             4f * secondsPerBeat,
-            lastTarget + inputOffset + tolerance
+            lastTarget + 0.5f + tolerance
         );
 
-        // Keep audio playback silent during the player's turn.
+        // Remain silent while listening to the player.
         while (Time.unscaledTime < finishTime)
         {
             int beat = Mathf.Clamp(
@@ -173,13 +266,13 @@ public class BardAudition : MonoBehaviour
                 4
             );
 
-            instruction = "YOUR TURN - beat " + beat;
+            instruction = "YOUR TURN — BEAT " + beat;
             yield return null;
         }
 
         listening = false;
 
-        // Calculate the round score.
+        // 4. Score against the dwarf's original pattern.
         int missed = currentPattern.Length - correctHits;
 
         int score = Mathf.RoundToInt(
@@ -196,13 +289,15 @@ public class BardAudition : MonoBehaviour
 
         if (passed && round == patterns.Length - 1)
         {
-            RhythmSaveData.DrumRhythm =new List<float>(currentPattern);
-            
-            RhythmSaveData.FestivalBPM = beatsPerMinute;
+            RhythmSaveData.DrumRhythm =
+                new List<float>(currentPattern);
+
+            RhythmSaveData.FestivalBPM =
+                60f / secondsPerBeat;
 
             RhythmSaveData.DrumCompleted = true;
 
-            instruction = "AUDITION PASSED - the bard plays a finale!";
+            instruction = "AUDITION PASSED!";
             feedback = "Listen to your victory drum solo.";
 
             yield return StartCoroutine(PlayDrumFinisher());
@@ -212,32 +307,156 @@ public class BardAudition : MonoBehaviour
             instruction = "DRUMMER RECRUITED!";
             feedback =
                 "\"Now THAT was a performance. I'm joining your band!\"";
-            SceneManager.LoadScene("OverWorld");
+
+            // Briefly display the result before returning.
+            yield return new WaitForSecondsRealtime(1f);
+
+            if (!string.IsNullOrEmpty(returnSceneName))
+                SceneManager.LoadScene(returnSceneName);
         }
         else if (passed)
         {
-            instruction = "Round passed!";
+            instruction = "ROUND PASSED!";
             feedback = "\"Nice! Try this next rhythm.\"";
         }
         else
         {
             RhythmSaveData.DrumCompleted = false;
-            instruction = "Try this rhythm again";
+
+            instruction = "TRY THIS RHYTHM AGAIN";
             feedback =
-                "\"Listen for the spaces between the hits.\"";
+                "\"Remember my rhythm, not the other players' mistakes.\"";
         }
 
         busy = false;
     }
 
+    IEnumerator PlayPattern(
+        float[] pattern,
+        Transform performer,
+        string turnInstruction,
+        string turnFeedback)
+    {
+        instruction = turnInstruction;
+        feedback = turnFeedback;
+
+        float turnStart = Time.unscaledTime;
+
+        for (int i = 0; i < pattern.Length; i++)
+        {
+            float target =
+                turnStart + pattern[i] * secondsPerBeat;
+
+            while (Time.unscaledTime < target)
+                yield return null;
+
+            PlaySound(150);
+
+            if (performer != null)
+                StartCoroutine(PulsePerformer(performer));
+        }
+
+        // Complete the whole four-beat bar, including rests.
+        while (Time.unscaledTime < turnStart + 4f * secondsPerBeat)
+            yield return null;
+    }
+
+    float[] MakeNpcPattern(int npcIndex)
+    {
+        // Copy the pattern so NPC errors cannot alter scoring.
+        List<float> variation =
+            new List<float>(currentPattern);
+
+        switch (npcIndex)
+        {
+            case 0:
+                // First NPC misses the second hit.
+                if (variation.Count > 1)
+                    variation.RemoveAt(1);
+                break;
+
+            case 1:
+                // Second NPC plays the final hit early.
+                if (variation.Count > 0)
+                {
+                    int last = variation.Count - 1;
+
+                    variation[last] = Mathf.Max(
+                        0f,
+                        variation[last] - 0.25f
+                    );
+                }
+                break;
+
+            case 2:
+                // Third NPC adds an extra offbeat.
+                // The existing correct patterns do not use 1.5.
+                variation.Add(1.5f);
+                break;
+        }
+
+        variation.Sort();
+        return variation.ToArray();
+    }
+
+    IEnumerator PulsePerformer(Transform performer)
+    {
+        Vector3 originalScale = performer.localScale;
+
+        float duration =
+            Mathf.Clamp(npcPulseSeconds, 0.05f, 0.2f);
+
+        float amount =
+            Mathf.Clamp(npcPulseAmount, 0f, 0.2f);
+
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            if (performer == null)
+                yield break;
+
+            float progress = Mathf.Clamp01(elapsed / duration);
+            float pulse = Mathf.Sin(progress * Mathf.PI);
+
+            performer.localScale = new Vector3(
+                originalScale.x * (1f - pulse * amount * 0.5f),
+                originalScale.y * (1f + pulse * amount),
+                originalScale.z
+            );
+
+            elapsed += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        if (performer != null)
+            performer.localScale = originalScale;
+    }
+
     void HandleClap()
     {
-        if (!listening)
+        if (!acceptMicrophoneInput)
             return;
 
-        // Score the clap without playing a delayed response sound.
-        float clapTime =
-            Time.unscaledTime - playerStart - inputOffset;
+        ScorePlayerHit(inputOffset);
+    }
+
+    // Controller/electronic-drum scripts should call this once
+    // per press or strike, on Unity's main thread.
+    public void SubmitPlayerHit(float inputLatencySeconds = 0f)
+    {
+        ScorePlayerHit(
+            Mathf.Clamp(inputLatencySeconds, 0f, 0.5f)
+        );
+    }
+
+    void ScorePlayerHit(float latencySeconds)
+    {
+        if (!isActiveAndEnabled || !listening)
+            return;
+
+        float hitTime =
+            Time.unscaledTime - playerStart - latencySeconds;
 
         int closest = -1;
         float smallestDifference = float.MaxValue;
@@ -249,7 +468,7 @@ public class BardAudition : MonoBehaviour
                 continue;
 
             float difference =
-                clapTime - currentPattern[i] * secondsPerBeat;
+                hitTime - currentPattern[i] * secondsPerBeat;
 
             if (Mathf.Abs(difference) <= tolerance
                 && Mathf.Abs(difference) < smallestDifference)
@@ -277,11 +496,12 @@ public class BardAudition : MonoBehaviour
         else
         {
             extraHits++;
-            feedback = "Extra or off-time clap";
+            feedback = "Extra or off-time hit";
         }
+
+        PlayerHitSubmitted?.Invoke();
     }
 
-    // Shared ChucK instrument for demonstrations and the finisher.
     string HandDrumCode()
     {
         return @"
@@ -292,7 +512,6 @@ public class BardAudition : MonoBehaviour
                 SinOsc high => mix;
                 Noise hand => LPF soften => mix;
 
-                // Different resonances create a fuller drum body.
                 pitch => low.freq;
                 pitch * 1.59 => middle.freq;
                 pitch * 2.14 => high.freq;
@@ -300,13 +519,11 @@ public class BardAudition : MonoBehaviour
                 1400 => soften.freq;
                 0.65 => mix.gain;
 
-                // Initialize all voices silently.
                 0 => low.gain;
                 0 => middle.gain;
                 0 => high.gain;
                 0 => hand.gain;
 
-                // Brief attack followed by separate decays.
                 for (0 => int i; i < 280; i++)
                 {
                     i / 1000.0 => float t;
@@ -327,14 +544,12 @@ public class BardAudition : MonoBehaviour
                     0.09 * level * Math.exp(-t / 0.022)
                         => high.gain;
 
-                    // Short palm/finger contact sound.
                     0.18 * level * Math.exp(-t / 0.008)
                         => hand.gain;
 
                     1::ms => now;
                 }
 
-                // Fade the remaining tail to silence.
                 for (0 => int i; i < 20; i++)
                 {
                     0.65 * (1.0 - i / 20.0) => mix.gain;
@@ -352,7 +567,6 @@ public class BardAudition : MonoBehaviour
 
         if (frequency == 150)
         {
-            // Warm center hit for the demonstration.
             started = chuck.RunCode(
                 HandDrumCode() + @"
                     tavernHit(135.0, 0.9);
@@ -361,7 +575,6 @@ public class BardAudition : MonoBehaviour
         }
         else
         {
-            // Distinct higher tone for the count-in.
             started = chuck.RunCode(@"
                 SinOsc tone => ADSR envelope => dac;
                 " + frequency + @" => tone.freq;
@@ -387,7 +600,6 @@ public class BardAudition : MonoBehaviour
     {
         bool started = chuck.RunCode(
             HandDrumCode() + @"
-                // Two bars with offbeats, rolls, and a final accent.
                 [
                     0.0, 0.5, 1.0, 1.5, 1.75,
                     2.0, 3.0, 3.5,
@@ -403,18 +615,15 @@ public class BardAudition : MonoBehaviour
                     beginning + beats[i] * beat => time target;
                     target => now;
 
-                    // Higher, lighter stroke.
                     195.0 => float pitch;
                     0.60 => float strength;
 
-                    // Lower center accents.
                     if (i % 3 == 0)
                     {
                         125.0 => pitch;
                         1.0 => strength;
                     }
 
-                    // Final deep hit.
                     if (i == beats.size() - 1)
                     {
                         105.0 => pitch;
@@ -424,7 +633,6 @@ public class BardAudition : MonoBehaviour
                     spork ~ tavernHit(pitch, strength);
                 }
 
-                // Let the last hit finish ringing.
                 350::ms => now;
             "
         );
@@ -441,8 +649,6 @@ public class BardAudition : MonoBehaviour
 
         float elapsed = 0f;
 
-        // The phrase lasts about 3.5 seconds.
-        // Leave a short pause before recruitment.
         while (elapsed < 4f)
         {
             elapsed += Time.unscaledDeltaTime;
@@ -470,108 +676,95 @@ public class BardAudition : MonoBehaviour
     }
 
     void OnGUI()
-{
-    GUIStyle label = new GUIStyle(GUI.skin.label);
-    label.fontSize = 18;
-    label.wordWrap = true;
-
-    GUIStyle title = new GUIStyle(label);
-    title.fontSize = 21;
-    title.fontStyle = FontStyle.Bold;
-
-    GUIStyle button = new GUIStyle(GUI.skin.button);
-    button.fontSize = 17;
-
-    GUIStyle panel = new GUIStyle(GUI.skin.box);
-    panel.padding = new RectOffset(16, 16, 10, 10);
-
-    // Wider panel, centered at the top.
-    // Height automatically fits the text.
-    float width = Mathf.Min(960f, Screen.width - 20f);
-    float left = (Screen.width - width) / 2f;
-
-    GUILayout.BeginArea(
-        new Rect(left, 10f, width, Screen.height - 20f)
-    );
-
-    // Darken the panel without changing its transparency.
-    Color previousBackground = GUI.backgroundColor;
-
-    GUI.backgroundColor = new Color(0.45f, 0.45f, 0.45f, 1f);
-    GUILayout.BeginVertical(panel);
-
-    GUI.backgroundColor = previousBackground;
-
-    // Title, round number, and button share one row.
-    GUILayout.BeginHorizontal();
-
-    GUILayout.Label("THE BARD'S AUDITION", title);
-
-    GUILayout.FlexibleSpace();
-
-    GUILayout.Label(
-        "Round " + (round + 1) + " / " + patterns.Length,
-        label
-    );
-
-    GUILayout.Space(15);
-
-    string buttonText;
-
-    if (busy)
-        buttonText = "Performing...";
-    else if (recruited)
-        buttonText = "Play Again";
-    else if (passed)
-        buttonText = "Next Rhythm";
-    else
-        buttonText = "Start / Retry";
-
-    bool previousEnabled = GUI.enabled;
-    GUI.enabled = previousEnabled && !busy && chuck != null;
-
-    if (GUILayout.Button(
-        buttonText,
-        button,
-        GUILayout.Width(170f),
-        GUILayout.Height(32f)))
     {
-        if (recruited)
-        {
-            round = 0;
-            recruited = false;
-        }
+        GUIStyle label = new GUIStyle(GUI.skin.label);
+        label.fontSize = 18;
+        label.wordWrap = true;
+
+        GUIStyle title = new GUIStyle(label);
+        title.fontSize = 21;
+        title.fontStyle = FontStyle.Bold;
+
+        GUIStyle button = new GUIStyle(GUI.skin.button);
+        button.fontSize = 17;
+
+        GUIStyle panel = new GUIStyle(GUI.skin.box);
+        panel.padding = new RectOffset(16, 16, 10, 10);
+
+        float width = Mathf.Min(960f, Screen.width - 20f);
+        float left = (Screen.width - width) / 2f;
+
+        GUILayout.BeginArea(
+            new Rect(left, 10f, width, Screen.height - 20f)
+        );
+
+        Color previousBackground = GUI.backgroundColor;
+        GUI.backgroundColor = new Color(0.45f, 0.45f, 0.45f, 1f);
+
+        GUILayout.BeginVertical(panel);
+        GUI.backgroundColor = previousBackground;
+
+        GUILayout.BeginHorizontal();
+
+        GUILayout.Label("THE DRUM CIRCLE TRIAL", title);
+        GUILayout.FlexibleSpace();
+
+        GUILayout.Label(
+            "Round " + (round + 1) + " / " + patterns.Length,
+            label
+        );
+
+        GUILayout.Space(15);
+
+        string buttonText;
+
+        if (busy)
+            buttonText = "Performing...";
+        else if (recruited)
+            buttonText = "Play Again";
         else if (passed)
+            buttonText = "Next Rhythm";
+        else
+            buttonText = "Start / Retry";
+
+        bool previousEnabled = GUI.enabled;
+
+        GUI.enabled =
+            previousEnabled && !busy && chuck != null;
+
+        if (GUILayout.Button(
+            buttonText,
+            button,
+            GUILayout.Width(170f),
+            GUILayout.Height(32f)))
         {
-            round++;
+            StartOrRetryRound();
         }
 
-        StartCoroutine(RunRound());
+        GUI.enabled = previousEnabled;
+
+        GUILayout.EndHorizontal();
+        GUILayout.Space(4);
+
+        GUILayout.Label(instruction, label);
+
+        if (!string.IsNullOrEmpty(feedback))
+            GUILayout.Label(feedback, label);
+
+        if (showRhythmHints && !recruited && !(busy && passed))
+            GUILayout.Label(rhythmHints[round], label);
+
+        if (!string.IsNullOrEmpty(result))
+        {
+            GUILayout.Label(
+                result.Replace("\n", "    |    "),
+                label
+            );
+        }
+
+        GUILayout.EndVertical();
+        GUILayout.EndArea();
     }
-
-    GUI.enabled = previousEnabled;
-
-    GUILayout.EndHorizontal();
-
-    GUILayout.Space(4);
-
-    GUILayout.Label(instruction, label);
-
-    if (!string.IsNullOrEmpty(feedback))
-        GUILayout.Label(feedback, label);
-
-    if (!recruited && !(busy && passed))
-        GUILayout.Label(rhythmHints[round], label);
-
-    if (!string.IsNullOrEmpty(result))
-    {
-        // Put the score and hit counts on one line.
-        GUILayout.Label(result.Replace("\n", "    |    "), label);
-    }
-
-    GUILayout.EndVertical();
-    GUILayout.EndArea();
-}
 
     void OnDestroy()
     {

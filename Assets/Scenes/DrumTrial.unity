@@ -150,6 +150,9 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 381618237}
+  - {fileID: 207363766}
+  - {fileID: 1563840221}
+  - {fileID: 2064244207}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &38500506
@@ -165,10 +168,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BardDrummerVisual
   audition: {fileID: 900895870}
-  clapDetector: {fileID: 900895869}
   bard: {fileID: 1659778416}
   moveSpeed: 2
-  bounceHeight: 0.18
+  recruitedOffset: {x: 1.4, y: 0, z: 0}
 --- !u!1 &101920441
 GameObject:
   m_ObjectHideFlags: 0
@@ -382,10 +384,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1639373687}
-  - {fileID: 207363766}
-  - {fileID: 2064244207}
-  - {fileID: 1563840221}
   - {fileID: 403812312}
   - {fileID: 1901821872}
   - {fileID: 1813189353}
@@ -409,6 +407,7 @@ Transform:
   - {fileID: 1715666743}
   - {fileID: 1330841716}
   - {fileID: 1978457306}
+  - {fileID: 1639373687}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &207363764
@@ -422,7 +421,7 @@ GameObject:
   - component: {fileID: 207363766}
   - component: {fileID: 207363765}
   m_Layer: 0
-  m_Name: doc_idle_anim_f0_0
+  m_Name: NPC1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -497,11 +496,11 @@ Transform:
   m_GameObject: {fileID: 207363764}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.31304, y: -2.82377, z: 0}
+  m_LocalPosition: {x: 1, y: -1.7, z: 0}
   m_LocalScale: {x: 1.9, y: 1.9, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 149120050}
+  m_Father: {fileID: 38500505}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &381618236
 GameObject:
@@ -514,7 +513,7 @@ GameObject:
   - component: {fileID: 381618237}
   - component: {fileID: 381618238}
   m_Layer: 0
-  m_Name: dwarf_m_idle_anim_f0_0
+  m_Name: DrumGuide
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1447,6 +1446,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 443641157348e4d4e999d5052cf7ee50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BardClapDetector
+  audition: {fileID: 900895870}
   circleRenderer: {fileID: 865829941}
   hitThreshold: 0.025
   resetThreshold: 0.01
@@ -1468,7 +1468,20 @@ MonoBehaviour:
   timingTolerance: 0.35
   inputOffsetSeconds: 0.08
   passingScore: 60
+  leadDrummerPerformer: {fileID: 38500505}
+  animateLeadDrummer: 1
+  npc1Performer: {fileID: 207363766}
+  npc2Performer: {fileID: 1563840221}
+  npc3Performer: {fileID: 2064244207}
+  npc1Name: NPC 1
+  npc2Name: NPC 2
+  npc3Name: NPC 3
+  npcPulseSeconds: 0.15
+  npcPulseAmount: 0.08
   bardPerformer: {fileID: 1659778416}
+  acceptMicrophoneInput: 0
+  showRhythmHints: 0
+  returnSceneName: OverWorld
 --- !u!1 &1028300094
 GameObject:
   m_ObjectHideFlags: 0
@@ -2111,7 +2124,7 @@ GameObject:
   - component: {fileID: 1563840221}
   - component: {fileID: 1563840220}
   m_Layer: 0
-  m_Name: lizard_f_idle_anim_f0_0
+  m_Name: NPC2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2186,11 +2199,11 @@ Transform:
   m_GameObject: {fileID: 1563840219}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.68696, y: -3.12377, z: 0}
+  m_LocalPosition: {x: -7, y: -2, z: 0}
   m_LocalScale: {x: 1.9, y: 1.9, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 149120050}
+  m_Father: {fileID: 38500505}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1639373685
 GameObject:
@@ -2928,6 +2941,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 149120050}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1828473526
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1828473527}
+  m_Layer: 0
+  m_Name: BardController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1828473527
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1828473526}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.03416, y: 4.43351, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1830443798
 GameObject:
   m_ObjectHideFlags: 0
@@ -3399,7 +3443,7 @@ GameObject:
   - component: {fileID: 2064244207}
   - component: {fileID: 2064244206}
   m_Layer: 0
-  m_Name: knight_f_idle_anim_f0_0
+  m_Name: NPC3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3474,11 +3518,11 @@ Transform:
   m_GameObject: {fileID: 2064244205}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -5.18696, y: 1.17623, z: 0}
+  m_LocalPosition: {x: -7.5, y: 2.3, z: 0}
   m_LocalScale: {x: 1.7, y: 1.7, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 149120050}
+  m_Father: {fileID: 38500505}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2071897117
 GameObject:
@@ -3677,3 +3721,4 @@ SceneRoots:
   - {fileID: 38500505}
   - {fileID: 1110636022}
   - {fileID: 149120050}
+  - {fileID: 1828473527}
