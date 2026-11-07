@@ -40,7 +40,9 @@ public class PlayerMovement : MonoBehaviour
         movement = Vector2.zero;
 
         Keyboard keyboard = Keyboard.current;
+        Gamepad gamepad = Gamepad.current;
 
+        // Keyboard
         if (keyboard != null)
         {
             if (keyboard.wKey.isPressed)
@@ -56,12 +58,22 @@ public class PlayerMovement : MonoBehaviour
                 movement.x += 1;
         }
 
+        // Xbox Left Stick
+        if (gamepad != null)
+        {
+            Vector2 stickInput = gamepad.leftStick.ReadValue();
+
+            if (stickInput.magnitude > 0.1f)
+            {
+                movement = stickInput;
+            }
+        }
+
         movement = movement.normalized;
 
         if (animator != null)
             animator.SetBool(IsMoving, movement.sqrMagnitude > 0f);
 
-        // Remember the last horizontal facing direction.
         if (characterRenderer != null && movement.x != 0f)
         {
             bool movingRight = movement.x > 0f;

@@ -66,7 +66,21 @@ public class DialogueManager : MonoBehaviour
         if (!dialogueActive)
             return;
 
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        bool continuePressed = false;
+
+        if (Keyboard.current != null &&
+            Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+            continuePressed = true;
+        }
+
+        if (Gamepad.current != null &&
+            Gamepad.current.buttonSouth.wasPressedThisFrame)
+        {
+            continuePressed = true;
+        }
+
+        if (continuePressed)
         {
             IsLoadingScene = true;
 

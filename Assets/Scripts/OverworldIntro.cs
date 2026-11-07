@@ -7,15 +7,12 @@ public class OverworldIntro : MonoBehaviour
     private GameObject introPanel;
 
     private bool waitingForInput;
-
     private void Start()
     {
-        Debug.Log("Intro Start");
+        RhythmSaveData.IntroMessageShown = false;
 
         if (!RhythmSaveData.IntroMessageShown)
         {
-            Debug.Log("Showing Intro");
-
             introPanel.SetActive(true);
 
             RhythmSaveData.IntroMessageShown = true;
@@ -28,17 +25,25 @@ public class OverworldIntro : MonoBehaviour
 
     private void Update()
     {
+        Debug.Log("waitingForInput = " + waitingForInput);
         if (!waitingForInput)
             return;
 
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Keyboard.current != null &&
+            Keyboard.current.spaceKey.wasPressedThisFrame)
         {
-            Debug.Log("Space Pressed");
 
             introPanel.SetActive(false);
-
             Time.timeScale = 1f;
+            waitingForInput = false;
+        }
 
+        if (Gamepad.current != null &&
+            Gamepad.current.buttonSouth.wasPressedThisFrame)
+        {
+            Debug.Log("INTRO A DETECTED");
+            introPanel.SetActive(false);
+            Time.timeScale = 1f;
             waitingForInput = false;
         }
     }
