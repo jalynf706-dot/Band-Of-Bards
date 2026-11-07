@@ -25,7 +25,6 @@ public class OverworldIntro : MonoBehaviour
 
     private void Update()
     {
-        Debug.Log("waitingForInput = " + waitingForInput);
         if (!waitingForInput)
             return;
 
@@ -41,7 +40,6 @@ public class OverworldIntro : MonoBehaviour
         if (Gamepad.current != null &&
             Gamepad.current.buttonSouth.wasPressedThisFrame)
         {
-            Debug.Log("INTRO A DETECTED");
             introPanel.SetActive(false);
             Time.timeScale = 1f;
             waitingForInput = false;
