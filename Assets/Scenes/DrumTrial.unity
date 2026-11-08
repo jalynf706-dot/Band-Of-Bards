@@ -1513,10 +1513,10 @@ MonoBehaviour:
   npc1Drum: {fileID: 1648565505}
   npc2Drum: {fileID: 1901821873}
   npc3Drum: {fileID: 403812313}
-  npc1Name: Doctor
-  npc2Name: Gorb
-  npc3Name: Sir Knight
-  pauseBetweenTurns: 2
+  npc1Name: Doctor P.
+  npc2Name: Gorp
+  npc3Name: Ser Knight
+  pauseBetweenTurns: 1.5
   showRhythmHints: 0
   bardPerformer: {fileID: 1659778416}
   returnSceneName: OverWorld

@@ -6126,10 +6126,10 @@ TextureImporter:
       name: PavementTilemap_242
       rect:
         serializedVersion: 2
-        x: 251
+        x: 300
         y: 198
-        width: 186
-        height: 128
+        width: 137
+        height: 132
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
