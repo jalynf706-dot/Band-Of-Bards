@@ -88,7 +88,9 @@ public class BardMicVisualizer : MonoBehaviour
         float blend = 1f - Mathf.Exp(-smoothingSpeed * Time.deltaTime);
 
         targetCircle.localScale = Vector3.Lerp(
-            targetCircle.localScale, desiredScale, blend
+            targetCircle.localScale,
+            desiredScale,
+            blend
         );
     }
 

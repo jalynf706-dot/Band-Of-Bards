@@ -1,47 +1,48 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 
 public class FestivalConductor : MonoBehaviour
 {
     public FestivalFlute flute;
-    public FestivalDrum drums;
+    public FestivalDrum drum;
+
+    public TMP_Text instructionText;
 
     IEnumerator Start()
     {
-        if (
-            !RhythmSaveData
-            .SimonCompleted
-        )
-        {
-            Debug.LogError(
-                "Simon rhythm missing."
-            );
+        instructionText.text =
+            "Press ENTER To Start Performance";
 
-            yield break;
-        }
+        yield return new WaitUntil(
+            () =>
+            Input.GetKeyDown(
+                KeyCode.Return
+            )
+            ||
+            Input.GetKeyDown(
+                KeyCode.KeypadEnter
+            )
+        );
 
-        if (
-            !RhythmSaveData
-            .DrumCompleted
-        )
-        {
-            Debug.LogError(
-                "Drum rhythm missing."
-            );
+        float secondsPerBeat =
+            60f /
+            RhythmSaveData.FestivalBPM;
 
-            yield break;
-        }
+        instructionText.text =
+            "Performance";
 
-        Debug.Log(
-            "Festival Starting"
+        StartCoroutine(
+            flute.PlayRhythm(
+                secondsPerBeat
+            )
         );
 
         StartCoroutine(
-            flute.PlayRhythm()
-        );
-
-        StartCoroutine(
-            drums.PlayRhythm()
+            drum.PlayRhythm(
+                secondsPerBeat
+            )
         );
     }
+
 }

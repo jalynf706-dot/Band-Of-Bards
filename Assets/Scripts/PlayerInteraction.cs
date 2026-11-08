@@ -23,9 +23,24 @@ public class PlayerInteraction : MonoBehaviour
         if (currentChallenge == null)
             return;
 
-        if (Keyboard.current.eKey.wasPressedThisFrame)
+        bool interactPressed = false;
+
+        if (Keyboard.current != null &&
+            Keyboard.current.eKey.wasPressedThisFrame)
+        {
+            interactPressed = true;
+        }
+
+        if (Gamepad.current != null &&
+            Gamepad.current.buttonWest.wasPressedThisFrame)
+        {
+            interactPressed = true;
+        }
+
+        if (interactPressed)
         {
             Debug.Log("Dialogue Manager = " + dialogueManager);
+
             dialogueManager.StartDialogue(
                 currentChallenge.dialogue,
                 currentChallenge.instructions,

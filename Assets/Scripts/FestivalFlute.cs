@@ -1,34 +1,45 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class FestivalFlute : MonoBehaviour
 {
-    public RhythmAudio rhythmAudio;
+    public ChuckSubInstance chuck;
 
-    public float beatLength = 1f;
-
-    public IEnumerator PlayRhythm()
+    public IEnumerator PlayRhythm(
+        float secondsPerBeat
+    )
     {
-        List<int> rhythm =
-            RhythmSaveData.SimonRhythm;
-
-        for (
-            int beat = 0;
-            beat < rhythm.Count;
-            beat++
+        foreach (
+            int beat
+            in RhythmSaveData.SimonRhythm
         )
         {
-            if (
-                rhythm[beat] == 1
-            )
+            if (beat == 1)
             {
-                rhythmAudio.PlayClick();
+                PlayFlute();
             }
 
             yield return new WaitForSeconds(
-                beatLength
+                secondsPerBeat
             );
         }
+    }
+
+    void PlayFlute()
+    {
+
+        chuck.RunCode(@"
+            Flute f => JCRev r => dac;
+
+            0.2 => f.gain;
+            0.15 => r.mix;
+
+            Std.mtof(72) => f.freq;
+
+            250::ms => now;
+
+            f =< r;
+            r =< dac;
+        ");
     }
 }

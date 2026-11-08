@@ -118,29 +118,26 @@ public class BardClapDetector : MonoBehaviour
         if (!running)
             return;
 
-        // Allows adjustment in the Inspector while testing.
+        // Keep Inspector sensitivity adjustments working.
         SendSettings();
-
-        circleRenderer.color = Time.unscaledTime < flashUntil
-            ? Color.yellow
-            : originalColor;
     }
 
     void OnClap()
-{
-    if (!isActiveAndEnabled)
-        return;
-
-    hitCount++;
-    flashUntil = Time.unscaledTime + 0.12f;
-    Debug.Log("Drum hit! Total: " + hitCount);
-
-    ClapDetected?.Invoke();
-}
-
-    void OnDestroy()
     {
-        if (hitListener != null)
-            hitListener.StopListening();
+        if (!isActiveAndEnabled)
+            return;
+
+        BardAudition audition = GetComponent<BardAudition>();
+
+        // Ignore detections during demonstrations and count-ins.
+        if (audition == null || !audition.IsPlayerTurn)
+            return;
+
+        hitCount++;
+        flashUntil = Time.unscaledTime + 0.12f;
+
+        Debug.Log("Drum hit! Total: " + hitCount);
+
+        ClapDetected?.Invoke();
     }
 }

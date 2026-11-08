@@ -1,9 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading;                      // MIDI
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
+using Melanchall.DryWetMidi.Core;            // MIDI
+using Melanchall.DryWetMidi.Multimedia;
 
 public class RhythmGame : MonoBehaviour
 {
@@ -13,20 +16,107 @@ public class RhythmGame : MonoBehaviour
     public Image[] beatLights;
 
     const int BEATS_PER_MEASURE = 4;
-    const float BEAT_LENGTH = 1f;
+    const float BPM = 70f;
+    const float BEAT_LENGTH = 60f / BPM;
     const float PASS_PERCENT = 70f;
+    const int TARGET_MIDI_NOTE = 41;
 
     List<int> fullRhythm = new();
 
+    //--------------------------------------------------
+    // MIDI
+    //--------------------------------------------------
+
+    InputDevice midiDevice;                  // MIDI
+    int pendingMidiHits = 0;                 // MIDI: written by MIDI thread
+    bool midiHitThisFrame = false;           // MIDI: read by game code
+
+    // Leave true to keep SPACE working for testing without the pad
+    public bool allowSpaceFallback = true;   // MIDI
+
+    // MIDI: the first device whose name contains this text is used (case-insensitive)
+    public string midiDeviceNameContains = "Simmons";
+
+    // Replaces Input.GetKeyDown(KeyCode.Space) everywhere
+    bool HitPressed =>                       // MIDI
+        midiHitThisFrame ||
+        (allowSpaceFallback && Input.GetKeyDown(KeyCode.Space));
+
+    void InitMidi()                          // MIDI
+    {
+        try
+        {
+            if (InputDevice.GetDevicesCount() == 0)
+            {
+                Debug.LogWarning("No MIDI input devices found.");
+                return;
+            }
+
+            // Pick the device whose name contains midiDeviceNameContains
+            foreach (var d in InputDevice.GetAll())
+            {
+                if (d.Name.IndexOf(midiDeviceNameContains,
+                        System.StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    midiDevice = d;
+                    break;
+                }
+                d.Dispose();
+            }
+
+            if (midiDevice == null)
+            {
+                Debug.LogWarning("No MIDI device matching '" + midiDeviceNameContains + "' found.");
+                return;
+            }
+
+            midiDevice.EventReceived += OnMidiEvent;
+            midiDevice.StartEventsListening();
+        }
+        catch (System.Exception ex)
+        {
+            // e.g. device is already open in another program
+            Debug.LogWarning("Could not open MIDI device: " + ex.Message);
+            midiDevice = null;
+        }
+    }
+
+    void OnMidiEvent(object sender, MidiEventReceivedEventArgs e)   // MIDI
+    {
+        // Runs on a background thread: NO Unity API calls here
+        if (e.Event is NoteOnEvent noteOn &&
+            noteOn.NoteNumber == TARGET_MIDI_NOTE &&
+            noteOn.Velocity > 0)
+        {
+            Interlocked.Increment(ref pendingMidiHits);
+        }
+    }
+
+    void OnDestroy()                         // MIDI
+    {
+        if (midiDevice != null)
+        {
+            midiDevice.EventReceived -= OnMidiEvent;
+            midiDevice.Dispose();            // keeps the device from staying locked after scene reload
+            midiDevice = null;
+        }
+    }
+
+    //--------------------------------------------------
+    // START
+    //--------------------------------------------------
+
     IEnumerator Start()
     {
+        InitMidi();                          // MIDI
+
         while (!rhythmAudio.IsReady)
         {
             yield return null;
         }
 
         yield return new WaitUntil(
-            () => Input.GetKeyDown(KeyCode.Space)
+            () => HitPressed
         );
 
         yield return null;
@@ -34,6 +124,7 @@ public class RhythmGame : MonoBehaviour
         StartCoroutine(
             GameFlow()
         );
+
     }
 
     IEnumerator GameFlow()
@@ -68,7 +159,7 @@ public class RhythmGame : MonoBehaviour
 
         yield return StartCoroutine(
             WaitForEnter(
-                "Press ENTER To Start Rhythm Check\nPress SPACE to enter rhythm in time"
+                "Press ENTER To Start Rhythm Check\nHit the pad to enter rhythm in time"   // MIDI text
             )
         );
 
@@ -111,7 +202,7 @@ public class RhythmGame : MonoBehaviour
 
         yield return StartCoroutine(
             WaitForEnter(
-                "Press ENTER To Start Rhythm Check\nPress SPACE to enter rhythm in time"
+                "Press ENTER To Start Rhythm Check\nHit the pad to enter rhythm in time"   // MIDI text
             )
         );
 
@@ -149,7 +240,7 @@ public class RhythmGame : MonoBehaviour
 
         yield return StartCoroutine(
             WaitForEnter(
-                "Press ENTER To Start Rhythm Check\nPress SPACE to enter rhythm in time"
+                "Press ENTER To Start Rhythm Check\nHit the pad to enter rhythm in time"   // MIDI text
             )
         );
 
@@ -192,7 +283,7 @@ public class RhythmGame : MonoBehaviour
 
         yield return StartCoroutine(
             WaitForEnter(
-                "Press ENTER To Start Rhythm Check\nPress SPACE to enter rhythm in time"
+                "Press ENTER To Start Rhythm Check\nHit the pad to enter rhythm in time"   // MIDI text
             )
         );
 
@@ -215,7 +306,7 @@ public class RhythmGame : MonoBehaviour
         SetInstruction(
             "Create Measure "
             + measureNumber
-            + " by pressing SPACE in time with the beat"
+            + " by hitting the pad in time with the beat"      // MIDI text
         );
 
         ClearBoard();
@@ -246,16 +337,12 @@ public class RhythmGame : MonoBehaviour
                 timer < BEAT_LENGTH
             )
             {
-                if (
-                    Input.GetKeyDown(
-                        KeyCode.Space
-                    )
-                )
+                if (HitPressed)              // MIDI (was Input.GetKeyDown(KeyCode.Space))
                 {
                     hit = true;
 
                     rhythmAudio
-                        .PlayClick();
+                        .PlayFlute();
                 }
 
                 timer +=
@@ -325,7 +412,7 @@ public class RhythmGame : MonoBehaviour
             )
             {
                 rhythmAudio
-                    .PlayClick();
+                    .PlayFlute();
             }
 
             yield return new WaitForSeconds(
@@ -358,7 +445,7 @@ public class RhythmGame : MonoBehaviour
         );
 
         SetInstruction(
-            "Your Turn, Use SPACE To Add Beats"
+            "Your Turn, Hit The Pad To Add Beats"     // MIDI text
         );
 
         for (
@@ -379,16 +466,12 @@ public class RhythmGame : MonoBehaviour
                 timer < BEAT_LENGTH
             )
             {
-                if (
-                    Input.GetKeyDown(
-                        KeyCode.Space
-                    )
-                )
+                if (HitPressed)              // MIDI (was Input.GetKeyDown(KeyCode.Space))
                 {
                     hit = true;
 
                     rhythmAudio
-                        .PlayClick();
+                        .PlayFlute();
                 }
 
                 timer +=
@@ -498,6 +581,8 @@ public class RhythmGame : MonoBehaviour
         {
             RhythmSaveData.SimonRhythm = new List<int>(fullRhythm);
 
+            RhythmSaveData.FestivalBPM = BPM;
+
             RhythmSaveData.SimonCompleted =
                 true;
 
@@ -518,7 +603,6 @@ public class RhythmGame : MonoBehaviour
         else
         {
             RhythmSaveData.SimonRhythm.Clear();
-
             RhythmSaveData.SimonCompleted =
                 false;
             SetInstruction(
@@ -548,8 +632,11 @@ public class RhythmGame : MonoBehaviour
     {
         SetInstruction(message);
 
+        // MIDI: the pad can also advance the menus
         yield return new WaitUntil(
-            () => Input.GetKeyDown(
+            () => HitPressed
+            ||
+            Input.GetKeyDown(
                 KeyCode.Return
             )
             ||
@@ -557,6 +644,9 @@ public class RhythmGame : MonoBehaviour
                 KeyCode.KeypadEnter
             )
         );
+
+        // MIDI: skip a frame so the same hit isn't seen by the next step
+        yield return null;
     }
     void DrawRhythm(
         List<int> rhythm
@@ -742,4 +832,20 @@ public class RhythmGame : MonoBehaviour
             ) +
             "]";
     }
+    void Update()
+    {
+        // MIDI: latch pad hits into a one-frame flag (acts like GetKeyDown)
+        midiHitThisFrame = Interlocked.Exchange(ref pendingMidiHits, 0) > 0;
+
+        if (Input.GetKeyDown(KeyCode.F))
+        {
+            rhythmAudio.PlayFlute();
+        }
+
+        if (Input.GetKeyDown(KeyCode.C))
+        {
+            rhythmAudio.PlayClick();
+        }
+    }
+
 }

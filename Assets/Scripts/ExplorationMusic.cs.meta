@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: 4645b1787e91c4e8e999ad9118b0d7a7
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - explorationSong: {fileID: 8300000, guid: 4c42f94c8cfe84e54b0a07a2fb76d1f0, type: 3}
+  - festivalIntroSong: {fileID: 8300000, guid: a7b5f153dd79d45c58c35ebf9d0e758c, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -28,7 +28,6 @@ public class BardDrummerVisual : MonoBehaviour
         startingPosition = transform.position;
         groundPosition = startingPosition;
 
-        clapDetector.ClapDetected += ReactToClap;
     }
 
     void ReactToClap()
