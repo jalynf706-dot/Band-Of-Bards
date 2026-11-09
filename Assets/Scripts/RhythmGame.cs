@@ -38,9 +38,19 @@ public class RhythmGame : MonoBehaviour
     public string midiDeviceNameContains = "Simmons";
 
     // Replaces Input.GetKeyDown(KeyCode.Space) everywhere
-    bool HitPressed =>                       // MIDI
+    bool HitPressed =>
         midiHitThisFrame ||
-        (allowSpaceFallback && Input.GetKeyDown(KeyCode.Space));
+
+        (allowSpaceFallback &&
+            (
+                Input.GetKeyDown(KeyCode.Space)
+
+                ||
+
+                (UnityEngine.InputSystem.Gamepad.current != null &&
+                 UnityEngine.InputSystem.Gamepad.current.buttonSouth.wasPressedThisFrame)
+            )
+        );
 
     void InitMidi()                          // MIDI
     {
@@ -643,6 +653,9 @@ public class RhythmGame : MonoBehaviour
             Input.GetKeyDown(
                 KeyCode.KeypadEnter
             )
+            ||
+            (UnityEngine.InputSystem.Gamepad.current != null &&
+            UnityEngine.InputSystem.Gamepad.current.buttonWest.wasPressedThisFrame)
         );
 
         // MIDI: skip a frame so the same hit isn't seen by the next step

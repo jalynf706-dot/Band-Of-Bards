@@ -24,6 +24,7 @@ public class BardDrummerVisual : MonoBehaviour
             enabled = false;
             return;
         }
+        audition.PlayerDrumHit += ReactToClap;
 
         startingPosition = transform.position;
         groundPosition = startingPosition;
@@ -32,6 +33,7 @@ public class BardDrummerVisual : MonoBehaviour
 
     void ReactToClap()
     {
+        Debug.Log("Visual Bounce");
         if (isActiveAndEnabled)
             bounce = bounceHeight;
     }
@@ -62,7 +64,7 @@ public class BardDrummerVisual : MonoBehaviour
 
     void OnDestroy()
     {
-        if (clapDetector != null)
-            clapDetector.ClapDetected -= ReactToClap;
+        if (audition != null)
+            audition.PlayerDrumHit -= ReactToClap;
     }
 }

@@ -9,7 +9,7 @@ using UnityEngine.InputSystem;
 #endif
 
 [RequireComponent(typeof(ChuckSubInstance))]
-[RequireComponent(typeof(BardClapDetector))]
+//[RequireComponent(typeof(BardClapDetector))]
 public class BardAudition : MonoBehaviour
 {
     [Header("Audition settings")]
@@ -72,6 +72,7 @@ public class BardAudition : MonoBehaviour
         new float[] { 0f, 1f, 1.5f, 2f, 3f },
         new float[] { 0f, 0.5f, 1f, 2f, 3f, 3.5f }
     };
+    private Texture2D panelTexture;
 
     private readonly string[] rhythmHints =
     {
@@ -108,41 +109,84 @@ public class BardAudition : MonoBehaviour
 
     private string feedback =
         "Only one NPC copies the rhythm correctly. "
-        + "On your turn, clap the GUIDE'S original rhythm.";
+        + "On your turn, hit the GUIDE'S original rhythm on the drum.";
 
     private string result = "";
 
     void Start()
     {
         chuck = GetComponent<ChuckSubInstance>();
-        detector = GetComponent<BardClapDetector>();
+        //detector = GetComponent<BardClapDetector>();
 
-        detector.ClapDetected += HandleClap;
+        //detector.ClapDetected += HandleClap;
     }
 
     void Update()
     {
-        if (busy || chuck == null)
+        if (chuck == null)
+        {
+            Debug.Log("UPDATE BLOCKED");
             return;
+        }
 
         bool confirmPressed = false;
 
 #if ENABLE_INPUT_SYSTEM
-        Keyboard keyboard = Keyboard.current;
 
-        if (keyboard != null)
-        {
-            confirmPressed =
-                keyboard.enterKey.wasPressedThisFrame
-                || keyboard.numpadEnterKey.wasPressedThisFrame;
-        }
-#elif ENABLE_LEGACY_INPUT_MANAGER
+    Keyboard keyboard = Keyboard.current;
+
+    if (keyboard != null)
+    {
         confirmPressed =
-            Input.GetKeyDown(KeyCode.Return)
-            || Input.GetKeyDown(KeyCode.KeypadEnter);
+            keyboard.enterKey.wasPressedThisFrame
+            || keyboard.numpadEnterKey.wasPressedThisFrame;
+    }
+
+    if (Gamepad.current != null &&
+        Gamepad.current.buttonWest.wasPressedThisFrame)
+    {
+        confirmPressed = true;
+    }
+
+    if (listening)
+    {
+        bool drumPressed = false;
+
+if (keyboard != null &&
+    keyboard.spaceKey.wasPressedThisFrame)
+{
+    Debug.Log("SPACE PRESSED");
+    drumPressed = true;
+}
+
+        if (Gamepad.current != null &&
+            Gamepad.current.buttonSouth.wasPressedThisFrame)
+        {
+            drumPressed = true;
+        }
+
+        if (drumPressed)
+        {
+        Debug.Log("HandleClap");
+            HandleClap();
+        }
+    }
+
+#elif ENABLE_LEGACY_INPUT_MANAGER
+
+    confirmPressed =
+        Input.GetKeyDown(KeyCode.Return)
+        || Input.GetKeyDown(KeyCode.KeypadEnter);
+
+    if (listening &&
+        Input.GetKeyDown(KeyCode.Space))
+    {
+        HandleClap();
+    }
+
 #endif
 
-        if (confirmPressed)
+        if (confirmPressed && !busy)
             StartOrRetryRound();
     }
 
@@ -291,7 +335,7 @@ public class BardAudition : MonoBehaviour
         }
 
         instruction = "YOU'RE NEXT";
-        feedback = "Clap the GUIDE'S original rhythm.";
+        feedback = "Hit the GUIDE'S original rhythm on the drum.";
 
         yield return new WaitForSecondsRealtime(
             Mathf.Max(0f, pauseBetweenTurns)
@@ -438,7 +482,7 @@ public class BardAudition : MonoBehaviour
                 GuideDrumHit?.Invoke();
             else if (npcDrum != null)
                 npcDrum.PlayHit();
-
+            
             PlayHandDrum(
                 DrumPitchForBeat(pattern[i]),
                 DrumStrengthForBeat(pattern[i])
@@ -481,8 +525,13 @@ public class BardAudition : MonoBehaviour
 
     void HandleClap()
     {
+        Debug.Log("Drum Input Detected!");
         if (!listening)
+        {
+            Debug.Log("Ignoring input");
             return;
+        }
+        Debug.Log("Processing drum hit");
 
         PlayerDrumHit?.Invoke();
 
@@ -804,36 +853,48 @@ public class BardAudition : MonoBehaviour
     {
         GUIStyle label = new GUIStyle(GUI.skin.label)
         {
-            fontSize = 18,
+            fontSize = 45,
             wordWrap = true
         };
 
         GUIStyle title = new GUIStyle(label)
         {
-            fontSize = 21,
+            fontSize = 50,
             fontStyle = FontStyle.Bold
         };
 
         GUIStyle button = new GUIStyle(GUI.skin.button)
         {
-            fontSize = 17
+            fontSize = 35
         };
 
         GUIStyle panel = new GUIStyle(GUI.skin.box)
         {
-            padding = new RectOffset(16, 16, 10, 10)
+            padding = new RectOffset(30, 30, 20, 20)
         };
+        if (panelTexture == null)
+        {
+            panelTexture = new Texture2D(1, 1);
+            panelTexture.SetPixel(
+                0,
+                0,
+                new Color(0.05f, 0.05f, 0.05f, 0.80f)
+            );
+            panelTexture.Apply();
+        }
 
-        float width = Mathf.Min(960f, Screen.width - 20f);
+        panel.normal.background = panelTexture;
+
+        float width = Mathf.Min(1400f, Screen.width - 20f);
         float left = (Screen.width - width) / 2f;
 
         GUILayout.BeginArea(
-            new Rect(left, 10f, width, Screen.height - 20f)
+            new Rect(left, 0f, width, Screen.height - 20f)
         );
 
         Color previousBackground = GUI.backgroundColor;
 
-        GUI.backgroundColor = new Color(0.45f, 0.45f, 0.45f, 1f);
+        GUI.backgroundColor = new Color(0.1f, 0.1f, 0.1f, .95f);
         GUILayout.BeginVertical(panel);
         GUI.backgroundColor = previousBackground;
 
@@ -863,14 +924,14 @@ public class BardAudition : MonoBehaviour
         bool clicked = GUILayout.Button(
             buttonText,
             button,
-            GUILayout.Width(170f),
-            GUILayout.Height(32f)
+            GUILayout.Width(225f),
+            GUILayout.Height(50f)
         );
 
         GUI.enabled = previousEnabled;
 
         GUILayout.EndHorizontal();
-        GUILayout.Space(4);
+        GUILayout.Space(40);
 
         GUILayout.Label(instruction, label);
 
@@ -887,12 +948,11 @@ public class BardAudition : MonoBehaviour
         {
             GUILayout.Label(
                 recruited
-                    ? "Press ENTER or click Exit Game to return."
-                    : "Press ENTER or click the button.",
+                    ? "Press A or hit the drum to exit the game."
+                    : "Press A or hit the drum to start the round.",
                 label
             );
         }
-
         GUILayout.EndVertical();
         GUILayout.EndArea();
 
@@ -903,9 +963,10 @@ public class BardAudition : MonoBehaviour
 
     void OnDestroy()
     {
-        if (detector != null)
+        /*if (detector != null)
             detector.ClapDetected -= HandleClap;
 
         RestoreBardScale();
+        */
     }
 }

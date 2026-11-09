@@ -10,7 +10,15 @@ public class FestivalLute : MonoBehaviour
     {
         // LIVE JAM (Placeholder Spacebar Input)
         // Can be mapped to the Xbox controller or MIDI kit later
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        if (
+            (Keyboard.current != null &&
+             Keyboard.current.spaceKey.wasPressedThisFrame)
+
+            ||
+
+            (Gamepad.current != null &&
+             Gamepad.current.buttonSouth.wasPressedThisFrame)
+           )
         {
             PlayLiveLute();
         }
