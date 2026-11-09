@@ -157,7 +157,7 @@ public class RhythmGame : MonoBehaviour
 
         yield return StartCoroutine(
             WaitForEnter(
-                "Press ENTER To Hear The Rhythm"
+                "Press A/Drum Hit To Hear The Rhythm"
             )
         );
 
@@ -169,7 +169,7 @@ public class RhythmGame : MonoBehaviour
 
         yield return StartCoroutine(
             WaitForEnter(
-                "Press ENTER To Start Rhythm Check\nHit the pad to enter rhythm in time"   // MIDI text
+                "Press A/Drum Hit To Start Rhythm Check\nHit the pad to enter rhythm in time"   // MIDI text
             )
         );
 
@@ -188,7 +188,7 @@ public class RhythmGame : MonoBehaviour
 
         yield return StartCoroutine(
             WaitForEnter(
-                "Press ENTER To Create Measure 2"
+                "Press A/Drum Hit To Create Measure 2"
             )
         );
 
@@ -200,7 +200,7 @@ public class RhythmGame : MonoBehaviour
 
         yield return StartCoroutine(
             WaitForEnter(
-                "Press ENTER To Hear The Rhythm"
+                "Press A/Drum Hit To Hear The Rhythm"
             )
         );
 
@@ -212,7 +212,7 @@ public class RhythmGame : MonoBehaviour
 
         yield return StartCoroutine(
             WaitForEnter(
-                "Press ENTER To Start Rhythm Check\nHit the pad to enter rhythm in time"   // MIDI text
+                "Press A/Drum Hit To Start Rhythm Check\nHit the pad to enter rhythm in time"   // MIDI text
             )
         );
 
@@ -238,7 +238,7 @@ public class RhythmGame : MonoBehaviour
 
         yield return StartCoroutine(
             WaitForEnter(
-                "Press ENTER To Hear The Rhythm"
+                "Press A/Drum Hit To Hear The Rhythm"
             )
         );
 
@@ -250,7 +250,7 @@ public class RhythmGame : MonoBehaviour
 
         yield return StartCoroutine(
             WaitForEnter(
-                "Press ENTER To Start Rhythm Check\nHit the pad to enter rhythm in time"   // MIDI text
+                "Press A/Drum Hit To Start Rhythm Check\nHit the pad to enter rhythm in time"   // MIDI text
             )
         );
 
@@ -269,7 +269,7 @@ public class RhythmGame : MonoBehaviour
 
         yield return StartCoroutine(
             WaitForEnter(
-                "Press ENTER To Create Measure 4"
+                "Press A/Drum Hit To Create Measure 4"
             )
         );
 
@@ -281,7 +281,7 @@ public class RhythmGame : MonoBehaviour
 
         yield return StartCoroutine(
             WaitForEnter(
-                "Press ENTER To Hear The Rhythm"
+                "Press A/Drum Hit To Hear The Rhythm"
             )
         );
 
@@ -293,7 +293,7 @@ public class RhythmGame : MonoBehaviour
 
         yield return StartCoroutine(
             WaitForEnter(
-                "Press ENTER To Start Rhythm Check\nHit the pad to enter rhythm in time"   // MIDI text
+                "Press A/Drum Hit To Start Rhythm Check\nHit the pad to enter rhythm in time"   // MIDI text
             )
         );
 

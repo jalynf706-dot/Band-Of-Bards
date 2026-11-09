@@ -335,7 +335,7 @@ if (keyboard != null &&
         }
 
         instruction = "YOU'RE NEXT";
-        feedback = "Hit the GUIDE'S original rhythm on the drum.";
+        feedback = "Hit the GUIDE'S original rhythm on the drum by pressing A/Drum Hit.";
 
         yield return new WaitForSecondsRealtime(
             Mathf.Max(0f, pauseBetweenTurns)
@@ -948,8 +948,8 @@ if (keyboard != null &&
         {
             GUILayout.Label(
                 recruited
-                    ? "Press A or hit the drum to exit the game."
-                    : "Press A or hit the drum to start the round.",
+                    ? "Press X or hit the drum to exit the game."
+                    : "Press X or hit the drum to start the round.",
                 label
             );
         }
