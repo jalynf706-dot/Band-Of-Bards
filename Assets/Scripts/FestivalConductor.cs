@@ -16,7 +16,7 @@ public class FestivalConductor : MonoBehaviour
     IEnumerator Start()
     {
         // 1. Initial Prompt
-        instructionText.text = "We've made it to the festival! Good work with your musical talent! Now let's hear the results!\n\nPress ENTER or (X) To Start Performance";
+        instructionText.text = "We've made it to the festival! Good work with your musical talent! Now let's hear the results!\nPress X To Start Performance";
         if (backdropPanel != null) backdropPanel.SetActive(true);
 
         // 2. Wait for Start Input
@@ -41,7 +41,7 @@ public class FestivalConductor : MonoBehaviour
 
         // 5. The End Prompt (Allows the player to keep jamming until they decide to stop)
         if (backdropPanel != null) backdropPanel.SetActive(true);
-        instructionText.text = "Encore! Great jamming!\n\nPress (B) or BACKSPACE to end the game.";
+        instructionText.text = "Encore! Great jamming!\n\nPress B to end the game.";
 
         // 6. Wait for End Input
         yield return new WaitUntil(() =>

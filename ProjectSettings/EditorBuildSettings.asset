@@ -26,5 +26,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TavernInterior.unity
     guid: 10b33c5fe0c8a4dbdb43311d8fc37c9b
+  - enabled: 1
+    path: Assets/Scenes/EndCredits.unity
+    guid: 8cba83a2dccf5cc4095197c041ee9009
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: c303db6db39e8244d848c0486b26b9d0, type: 3}
