@@ -171,7 +171,7 @@ public class BardAudition : MonoBehaviour
             }
 
             midiInput = string.IsNullOrWhiteSpace(midiDeviceName)
-                ? MidiInputDevice.GetByIndex(0)
+                ? MidiInputDevice.GetByIndex(1)
                 : MidiInputDevice.GetByName(midiDeviceName);
 
             midiInput.EventReceived += OnMidiEventReceived;
