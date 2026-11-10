@@ -1,24 +1,41 @@
 using System.Collections;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
 using UnityEngine.SceneManagement;
+using Melanchall.DryWetMidi.Core;
+using Melanchall.DryWetMidi.Multimedia;
 
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
 
+// UnityEngine.InputSystem also defines InputDevice, so the MIDI one is
+// aliased to avoid an "ambiguous reference" compile error.
+using MidiInputDevice = Melanchall.DryWetMidi.Multimedia.InputDevice;
+
 [RequireComponent(typeof(ChuckSubInstance))]
-//[RequireComponent(typeof(BardClapDetector))]
 public class BardAudition : MonoBehaviour
 {
     [Header("Audition settings")]
     public float beatsPerMinute = 70f;
     public float timingTolerance = 0.35f;
-    public float inputOffsetSeconds = 0.08f;
+
+    [Tooltip("Compensation for input latency. MIDI is near-instant, so keep this small (0 to 0.02).")]
+    public float inputOffsetSeconds = 0.02f;
 
     [Range(0, 100)]
     public int passingScore = 60;
+
+    [Header("MIDI input")]
+    [Tooltip("Leave empty to use the first available MIDI input device.")]
+    public string midiDeviceName = "";
+
+    [Tooltip("MIDI note number that counts as a drum hit. 41 = F2 (Low Floor Tom in General MIDI).")]
+    public int target_midi_note = 41;
 
     [Header("NPC drums - in performance order")]
     public DrumHitVisual npc1Drum;
@@ -82,7 +99,14 @@ public class BardAudition : MonoBehaviour
     };
 
     private ChuckSubInstance chuck;
-    private BardClapDetector detector;
+
+    // MIDI input. Events arrive on a background thread, so hits are queued
+    // with a high-resolution timestamp and processed on the main thread.
+    private MidiInputDevice midiInput;
+    private readonly ConcurrentQueue<long> midiHits =
+        new ConcurrentQueue<long>();
+    private readonly System.Diagnostics.Stopwatch midiClock =
+        System.Diagnostics.Stopwatch.StartNew();
 
     private int round;
     private int correctHits;
@@ -116,75 +140,152 @@ public class BardAudition : MonoBehaviour
     void Start()
     {
         chuck = GetComponent<ChuckSubInstance>();
-        //detector = GetComponent<BardClapDetector>();
-
-        //detector.ClapDetected += HandleClap;
+        OpenMidiInput();
     }
+
+    // ---------------------------------------------------------------
+    // MIDI
+    // ---------------------------------------------------------------
+
+    void OpenMidiInput()
+    {
+        try
+        {
+            int count = MidiInputDevice.GetDevicesCount();
+
+            if (count == 0)
+            {
+                Debug.LogWarning(
+                    "No MIDI input devices found. Keyboard/gamepad still work.",
+                    this
+                );
+                return;
+            }
+
+            for (int i = 0; i < count; i++)
+            {
+                Debug.Log(
+                    "MIDI device " + i + ": "
+                    + MidiInputDevice.GetByIndex(i).Name
+                );
+            }
+
+            midiInput = string.IsNullOrWhiteSpace(midiDeviceName)
+                ? MidiInputDevice.GetByIndex(0)
+                : MidiInputDevice.GetByName(midiDeviceName);
+
+            midiInput.EventReceived += OnMidiEventReceived;
+            midiInput.StartEventsListening();
+
+            Debug.Log(
+                "Listening for MIDI note " + target_midi_note
+                + " on " + midiInput.Name,
+                this
+            );
+        }
+        catch (System.Exception ex)
+        {
+            Debug.LogError(
+                "Could not open MIDI input: " + ex.Message,
+                this
+            );
+        }
+    }
+
+    // Runs on a background thread: no Unity API calls in here.
+    void OnMidiEventReceived(object sender, MidiEventReceivedEventArgs e)
+    {
+        if (e.Event is NoteOnEvent noteOn
+            && (byte)noteOn.Velocity > 0
+            && (byte)noteOn.NoteNumber == target_midi_note)
+        {
+            midiHits.Enqueue(midiClock.ElapsedTicks);
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // Update
+    // ---------------------------------------------------------------
 
     void Update()
     {
         if (chuck == null)
-        {
-            Debug.Log("UPDATE BLOCKED");
             return;
-        }
 
         bool confirmPressed = false;
 
 #if ENABLE_INPUT_SYSTEM
 
-    Keyboard keyboard = Keyboard.current;
+        Keyboard keyboard = Keyboard.current;
 
-    if (keyboard != null)
-    {
-        confirmPressed =
-            keyboard.enterKey.wasPressedThisFrame
-            || keyboard.numpadEnterKey.wasPressedThisFrame;
-    }
-
-    if (Gamepad.current != null &&
-        Gamepad.current.buttonWest.wasPressedThisFrame)
-    {
-        confirmPressed = true;
-    }
-
-    if (listening)
-    {
-        bool drumPressed = false;
-
-if (keyboard != null &&
-    keyboard.spaceKey.wasPressedThisFrame)
-{
-    Debug.Log("SPACE PRESSED");
-    drumPressed = true;
-}
+        if (keyboard != null)
+        {
+            confirmPressed =
+                keyboard.enterKey.wasPressedThisFrame
+                || keyboard.numpadEnterKey.wasPressedThisFrame;
+        }
 
         if (Gamepad.current != null &&
-            Gamepad.current.buttonSouth.wasPressedThisFrame)
+            Gamepad.current.buttonWest.wasPressedThisFrame)
         {
-            drumPressed = true;
+            confirmPressed = true;
         }
 
-        if (drumPressed)
+        if (listening)
         {
-        Debug.Log("HandleClap");
-            HandleClap();
+            bool drumPressed = false;
+
+            if (keyboard != null &&
+                keyboard.spaceKey.wasPressedThisFrame)
+            {
+                drumPressed = true;
+            }
+
+            if (Gamepad.current != null &&
+                Gamepad.current.buttonSouth.wasPressedThisFrame)
+            {
+                drumPressed = true;
+            }
+
+            if (drumPressed)
+                HandleClap();
         }
-    }
 
 #elif ENABLE_LEGACY_INPUT_MANAGER
 
-    confirmPressed =
-        Input.GetKeyDown(KeyCode.Return)
-        || Input.GetKeyDown(KeyCode.KeypadEnter);
+        confirmPressed =
+            Input.GetKeyDown(KeyCode.Return)
+            || Input.GetKeyDown(KeyCode.KeypadEnter);
 
-    if (listening &&
-        Input.GetKeyDown(KeyCode.Space))
-    {
-        HandleClap();
-    }
+        if (listening &&
+            Input.GetKeyDown(KeyCode.Space))
+        {
+            HandleClap();
+        }
 
 #endif
+
+        // Drain MIDI hits after the keyboard/gamepad blocks so they can't
+        // overwrite confirmPressed.
+        while (midiHits.TryDequeue(out long hitTicks))
+        {
+            if (listening)
+            {
+                // How long ago the hit physically happened (usually a few ms).
+                float age = (float)(
+                    (midiClock.ElapsedTicks - hitTicks)
+                    / (double)System.Diagnostics.Stopwatch.Frequency
+                );
+
+                HandleClap(age);
+            }
+            else if (!busy)
+            {
+                // A drum hit starts/retries the round, as the on-screen
+                // text promises.
+                confirmPressed = true;
+            }
+        }
 
         if (confirmPressed && !busy)
             StartOrRetryRound();
@@ -264,6 +365,9 @@ if (keyboard != null &&
         listening = false;
         passed = false;
 
+        // Discard any hits made before the round began.
+        while (midiHits.TryDequeue(out _)) { }
+
         correctHits = 0;
         extraHits = 0;
         result = "";
@@ -307,7 +411,6 @@ if (keyboard != null &&
             GetNpcName(npc3Name, 3)
         };
 
-        // Match the original design:
         // NPC 1 is correct in round 1, NPC 2 in round 2, etc.
         int correctNpcIndex = round % npcDrums.Length;
         int wrongVariation = 0;
@@ -335,7 +438,7 @@ if (keyboard != null &&
         }
 
         instruction = "YOU'RE NEXT";
-        feedback = "Hit the GUIDE'S original rhythm on the drum by pressing A/Drum Hit.";
+        feedback = "Hit the GUIDE'S original rhythm on the drum.";
 
         yield return new WaitForSecondsRealtime(
             Mathf.Max(0f, pauseBetweenTurns)
@@ -361,6 +464,8 @@ if (keyboard != null &&
         while (Time.unscaledTime < playerStart - tolerance)
             yield return null;
 
+        // Drop anything hit during the count-in, then start listening.
+        while (midiHits.TryDequeue(out _)) { }
         listening = true;
 
         while (Time.unscaledTime < playerStart)
@@ -377,7 +482,6 @@ if (keyboard != null &&
             lastTarget + inputOffset + tolerance
         );
 
-        // No drum audio during microphone input.
         while (Time.unscaledTime < finishTime)
         {
             int beat = Mathf.Clamp(
@@ -441,6 +545,9 @@ if (keyboard != null &&
                 + "not the other drummers' changes.\"";
         }
 
+        // Ignore hits made while the result was being computed.
+        while (midiHits.TryDequeue(out _)) { }
+
         busy = false;
     }
 
@@ -482,7 +589,7 @@ if (keyboard != null &&
                 GuideDrumHit?.Invoke();
             else if (npcDrum != null)
                 npcDrum.PlayHit();
-            
+
             PlayHandDrum(
                 DrumPitchForBeat(pattern[i]),
                 DrumStrengthForBeat(pattern[i])
@@ -505,8 +612,6 @@ if (keyboard != null &&
         else
         {
             // Second incorrect NPC adds an unused eighth-note slot.
-            // Unlike the old code, this also works when 1.5
-            // is already present in the correct rhythm.
             for (int slot = 1; slot < 8; slot += 2)
             {
                 float extraBeat = slot * 0.5f;
@@ -523,20 +628,17 @@ if (keyboard != null &&
         return altered.ToArray();
     }
 
-    void HandleClap()
+    // latency = seconds since the hit physically happened (0 for
+    // keyboard/gamepad input, which is processed the frame it occurs).
+    void HandleClap(float latency = 0f)
     {
-        Debug.Log("Drum Input Detected!");
         if (!listening)
-        {
-            Debug.Log("Ignoring input");
             return;
-        }
-        Debug.Log("Processing drum hit");
 
         PlayerDrumHit?.Invoke();
 
         float clapTime =
-            Time.unscaledTime - playerStart - inputOffset;
+            Time.unscaledTime - latency - playerStart - inputOffset;
 
         int closest = -1;
         float smallestDifference = float.MaxValue;
@@ -576,7 +678,7 @@ if (keyboard != null &&
         else
         {
             extraHits++;
-            feedback = "Extra or off-time clap";
+            feedback = "Extra or off-time hit";
         }
     }
 
@@ -604,7 +706,7 @@ if (keyboard != null &&
         FestivalDrumBPM = 60f / secondsPerBeat;
         FestivalDrumLengthBeats = 16f;
 
-        // Preserve the save interface from your original script.
+        // Preserve the save interface from the original script.
         RhythmSaveData.DrumRhythm = new List<float>(beats);
         RhythmSaveData.FestivalBPM = FestivalDrumBPM;
         RhythmSaveData.DrumCompleted = true;
@@ -872,6 +974,7 @@ if (keyboard != null &&
         {
             padding = new RectOffset(30, 30, 20, 20)
         };
+
         if (panelTexture == null)
         {
             panelTexture = new Texture2D(1, 1);
@@ -953,6 +1056,7 @@ if (keyboard != null &&
                 label
             );
         }
+
         GUILayout.EndVertical();
         GUILayout.EndArea();
 
@@ -963,10 +1067,13 @@ if (keyboard != null &&
 
     void OnDestroy()
     {
-        /*if (detector != null)
-            detector.ClapDetected -= HandleClap;
+        if (midiInput != null)
+        {
+            midiInput.EventReceived -= OnMidiEventReceived;
+            midiInput.Dispose();
+            midiInput = null;
+        }
 
         RestoreBardScale();
-        */
     }
 }
