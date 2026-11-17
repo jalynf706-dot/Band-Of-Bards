@@ -171,7 +171,7 @@ public class BardAudition : MonoBehaviour
             }
 
             midiInput = string.IsNullOrWhiteSpace(midiDeviceName)
-                ? MidiInputDevice.GetByIndex(1)
+                ? MidiInputDevice.GetByIndex(1) //This needs to be changed to seek out the "Simmons" name
                 : MidiInputDevice.GetByName(midiDeviceName);
 
             midiInput.EventReceived += OnMidiEventReceived;
