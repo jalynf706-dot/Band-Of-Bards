@@ -25,7 +25,7 @@ public class FestivalConductor : MonoBehaviour
             (Gamepad.current != null && Gamepad.current.buttonWest.wasPressedThisFrame)
         );
 
-        float secondsPerBeat = 60f / RhythmSaveData.FestivalBPM;
+        float secondsPerBeat = 60f / RhythmSaveData.BPM;
 
         // 3. Clear UI for the Performance
         instructionText.text = "";

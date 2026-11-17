@@ -9,6 +9,7 @@ using UnityEngine.SceneManagement;
 using Melanchall.DryWetMidi.Core;
 using Melanchall.DryWetMidi.Multimedia;
 
+
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -21,7 +22,7 @@ using MidiInputDevice = Melanchall.DryWetMidi.Multimedia.InputDevice;
 public class BardAudition : MonoBehaviour
 {
     [Header("Audition settings")]
-    public float beatsPerMinute = 70f;
+    public float beatsPerMinute = RhythmSaveData.BPM;
     public float timingTolerance = 0.35f;
 
     [Tooltip("Compensation for input latency. MIDI is near-instant, so keep this small (0 to 0.02).")]
@@ -708,7 +709,6 @@ public class BardAudition : MonoBehaviour
 
         // Preserve the save interface from the original script.
         RhythmSaveData.DrumRhythm = new List<float>(beats);
-        RhythmSaveData.FestivalBPM = FestivalDrumBPM;
         RhythmSaveData.DrumCompleted = true;
     }
 

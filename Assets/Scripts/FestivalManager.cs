@@ -13,7 +13,7 @@ public class FestivalManager : MonoBehaviour
     void Start()
     {
         // 1. Calculate the speed based on the saved BPM from the Simon Says level
-        float secondsPerBeat = 60f / RhythmSaveData.FestivalBPM;
+        float secondsPerBeat = 60f / RhythmSaveData.BPM;
 
         // 2. Trigger both background sequences to play simultaneously
         if (fluteScript != null && RhythmSaveData.SimonCompleted)

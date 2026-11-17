@@ -9,8 +9,6 @@ public class OverworldIntro : MonoBehaviour
     private bool waitingForInput;
     private void Start()
     {
-        RhythmSaveData.IntroMessageShown = false;
-
         if (!RhythmSaveData.IntroMessageShown)
         {
             introPanel.SetActive(true);
