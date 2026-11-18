@@ -3,19 +3,14 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
 using UnityEngine.SceneManagement;
 using Melanchall.DryWetMidi.Core;
 using Melanchall.DryWetMidi.Multimedia;
-
 
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
 
-// UnityEngine.InputSystem also defines InputDevice, so the MIDI one is
-// aliased to avoid an "ambiguous reference" compile error.
 using MidiInputDevice = Melanchall.DryWetMidi.Multimedia.InputDevice;
 
 [RequireComponent(typeof(ChuckSubInstance))]
@@ -25,18 +20,32 @@ public class BardAudition : MonoBehaviour
     public float beatsPerMinute = RhythmSaveData.BPM;
     public float timingTolerance = 0.35f;
 
-    [Tooltip("Compensation for input latency. MIDI is near-instant, so keep this small (0 to 0.02).")]
+    [Tooltip("Input latency compensation. Start at 0 to 0.02 for MIDI.")]
     public float inputOffsetSeconds = 0.02f;
 
     [Range(0, 100)]
     public int passingScore = 60;
 
     [Header("MIDI input")]
-    [Tooltip("Leave empty to use the first available MIDI input device.")]
+    [Tooltip("Leave empty to prefer a Simmons device, otherwise use the first available device.")]
     public string midiDeviceName = "";
 
-    [Tooltip("MIDI note number that counts as a drum hit. 41 = F2 (Low Floor Tom in General MIDI).")]
+    [Tooltip("The MIDI note number that counts as a drum hit.")]
     public int target_midi_note = 41;
+
+    [Header("MIDI hit filtering")]
+    [Range(1, 127)]
+    public int minimumMidiVelocity = 25;
+
+    [Tooltip("Ignore another MIDI hit this soon after an accepted hit.")]
+    [Range(0f, 0.25f)]
+    public float midiRetriggerSeconds = 0.10f;
+
+    [Header("MIDI diagnostics")]
+    public int lastMidiVelocity;
+    public int acceptedMidiHits;
+    public int ignoredSoftMidiHits;
+    public int ignoredDuplicateMidiHits;
 
     [Header("NPC drums - in performance order")]
     public DrumHitVisual npc1Drum;
@@ -67,7 +76,6 @@ public class BardAudition : MonoBehaviour
     public event System.Action GuideDrumHit;
     public event System.Action PlayerDrumHit;
 
-    // Available to other scenes during this play session.
     public static float[] FestivalDrumBeats { get; private set; }
         = new float[0];
 
@@ -83,14 +91,13 @@ public class BardAudition : MonoBehaviour
         FestivalDrumBeats.Length > 0;
 
     // Zero-based beat positions:
-    // 0 = beat 1, 0.5 = the AND after beat 1.
+    // 0 = beat 1; 0.5 = the AND after beat 1.
     private readonly float[][] patterns =
     {
         new float[] { 0f, 1f, 2f, 3f },
         new float[] { 0f, 1f, 1.5f, 2f, 3f },
         new float[] { 0f, 0.5f, 1f, 2f, 3f, 3.5f }
     };
-    private Texture2D panelTexture;
 
     private readonly string[] rhythmHints =
     {
@@ -99,15 +106,24 @@ public class BardAudition : MonoBehaviour
         "Correct rhythm: 1, AND after 1, 2, 3, 4, AND after 4"
     };
 
+    private Texture2D panelTexture;
     private ChuckSubInstance chuck;
-
-    // MIDI input. Events arrive on a background thread, so hits are queued
-    // with a high-resolution timestamp and processed on the main thread.
     private MidiInputDevice midiInput;
-    private readonly ConcurrentQueue<long> midiHits =
-        new ConcurrentQueue<long>();
+
+    private struct MidiHit
+    {
+        public long ticks;
+        public int note;
+        public int velocity;
+    }
+
+    private readonly ConcurrentQueue<MidiHit> midiHits =
+        new ConcurrentQueue<MidiHit>();
+
     private readonly System.Diagnostics.Stopwatch midiClock =
         System.Diagnostics.Stopwatch.StartNew();
+
+    private double lastAcceptedMidiTime = double.NegativeInfinity;
 
     private int round;
     private int correctHits;
@@ -163,17 +179,41 @@ public class BardAudition : MonoBehaviour
                 return;
             }
 
-            for (int i = 0; i < count; i++)
+            if (!string.IsNullOrWhiteSpace(midiDeviceName))
             {
-                Debug.Log(
-                    "MIDI device " + i + ": "
-                    + MidiInputDevice.GetByIndex(i).Name
-                );
+                midiInput = MidiInputDevice.GetByName(midiDeviceName);
             }
+            else
+            {
+                // Prefer the Simmons kit instead of assuming it is
+                // always device number 1.
+                int selectedIndex = 0;
+                bool foundSimmons = false;
 
-            midiInput = string.IsNullOrWhiteSpace(midiDeviceName)
-                ? MidiInputDevice.GetByIndex(1) //This needs to be changed to seek out the "Simmons" name
-                : MidiInputDevice.GetByName(midiDeviceName);
+                for (int i = 0; i < count; i++)
+                {
+                    using (MidiInputDevice device =
+                        MidiInputDevice.GetByIndex(i))
+                    {
+                        Debug.Log(
+                            "MIDI device " + i + ": " + device.Name,
+                            this
+                        );
+
+                        if (!foundSimmons &&
+                            device.Name.IndexOf(
+                                "Simmons",
+                                System.StringComparison.OrdinalIgnoreCase
+                            ) >= 0)
+                        {
+                            selectedIndex = i;
+                            foundSimmons = true;
+                        }
+                    }
+                }
+
+                midiInput = MidiInputDevice.GetByIndex(selectedIndex);
+            }
 
             midiInput.EventReceived += OnMidiEventReceived;
             midiInput.StartEventsListening();
@@ -186,6 +226,8 @@ public class BardAudition : MonoBehaviour
         }
         catch (System.Exception ex)
         {
+            CloseMidiInput();
+
             Debug.LogError(
                 "Could not open MIDI input: " + ex.Message,
                 this
@@ -193,19 +235,34 @@ public class BardAudition : MonoBehaviour
         }
     }
 
-    // Runs on a background thread: no Unity API calls in here.
+    // MIDI callbacks run on a background thread.
+    // Only queue data here; Unity-side filtering happens in Update.
     void OnMidiEventReceived(object sender, MidiEventReceivedEventArgs e)
     {
         if (e.Event is NoteOnEvent noteOn
-            && (byte)noteOn.Velocity > 0
-            && (byte)noteOn.NoteNumber == target_midi_note)
+            && (byte)noteOn.Velocity > 0)
         {
-            midiHits.Enqueue(midiClock.ElapsedTicks);
+            midiHits.Enqueue(new MidiHit
+            {
+                ticks = midiClock.ElapsedTicks,
+                note = (byte)noteOn.NoteNumber,
+                velocity = (byte)noteOn.Velocity
+            });
         }
     }
 
+    void CloseMidiInput()
+    {
+        if (midiInput == null)
+            return;
+
+        midiInput.EventReceived -= OnMidiEventReceived;
+        midiInput.Dispose();
+        midiInput = null;
+    }
+
     // ---------------------------------------------------------------
-    // Update
+    // INPUT
     // ---------------------------------------------------------------
 
     void Update()
@@ -216,7 +273,6 @@ public class BardAudition : MonoBehaviour
         bool confirmPressed = false;
 
 #if ENABLE_INPUT_SYSTEM
-
         Keyboard keyboard = Keyboard.current;
 
         if (keyboard != null)
@@ -253,28 +309,53 @@ public class BardAudition : MonoBehaviour
         }
 
 #elif ENABLE_LEGACY_INPUT_MANAGER
-
         confirmPressed =
             Input.GetKeyDown(KeyCode.Return)
             || Input.GetKeyDown(KeyCode.KeypadEnter);
 
-        if (listening &&
-            Input.GetKeyDown(KeyCode.Space))
-        {
+        if (listening && Input.GetKeyDown(KeyCode.Space))
             HandleClap();
-        }
-
 #endif
 
-        // Drain MIDI hits after the keyboard/gamepad blocks so they can't
-        // overwrite confirmPressed.
-        while (midiHits.TryDequeue(out long hitTicks))
+        while (midiHits.TryDequeue(out MidiHit hit))
         {
+            if (hit.note != target_midi_note)
+                continue;
+
+            lastMidiVelocity = hit.velocity;
+
+            // Ignore light rebounds or accidental soft triggers.
+            if (hit.velocity < Mathf.Clamp(minimumMidiVelocity, 1, 127))
+            {
+                ignoredSoftMidiHits++;
+                continue;
+            }
+
+            // Compare event arrival times rather than frame times.
+            double hitTime =
+                hit.ticks
+                / (double)System.Diagnostics.Stopwatch.Frequency;
+
+            double minimumGap = Mathf.Clamp(
+                midiRetriggerSeconds,
+                0f,
+                0.25f
+            );
+
+            if (hitTime - lastAcceptedMidiTime < minimumGap)
+            {
+                ignoredDuplicateMidiHits++;
+                continue;
+            }
+
+            // Rejected hits do not extend the lockout.
+            lastAcceptedMidiTime = hitTime;
+            acceptedMidiHits++;
+
             if (listening)
             {
-                // How long ago the hit physically happened (usually a few ms).
                 float age = (float)(
-                    (midiClock.ElapsedTicks - hitTicks)
+                    (midiClock.ElapsedTicks - hit.ticks)
                     / (double)System.Diagnostics.Stopwatch.Frequency
                 );
 
@@ -282,8 +363,6 @@ public class BardAudition : MonoBehaviour
             }
             else if (!busy)
             {
-                // A drum hit starts/retries the round, as the on-screen
-                // text promises.
                 confirmPressed = true;
             }
         }
@@ -360,13 +439,16 @@ public class BardAudition : MonoBehaviour
             && npc3Drum.isActiveAndEnabled;
     }
 
+    // ---------------------------------------------------------------
+    // ROUND FLOW
+    // ---------------------------------------------------------------
+
     IEnumerator RunRound()
     {
         busy = true;
         listening = false;
         passed = false;
 
-        // Discard any hits made before the round began.
         while (midiHits.TryDequeue(out _)) { }
 
         correctHits = 0;
@@ -380,8 +462,7 @@ public class BardAudition : MonoBehaviour
         secondsPerBeat =
             60f / Mathf.Clamp(beatsPerMinute, 40f, 100f);
 
-        // Use a forgiving timing window for both quarters and eighths.
-        // HandleClap chooses the nearest unmatched note.
+        // Forgiving timing for both quarters and eighths.
         tolerance = Mathf.Clamp(
             timingTolerance,
             0.05f,
@@ -390,7 +471,6 @@ public class BardAudition : MonoBehaviour
 
         inputOffset = Mathf.Clamp(inputOffsetSeconds, 0f, 0.5f);
 
-        // The guide always demonstrates the correct rhythm.
         yield return PlayPattern(
             currentPattern,
             "GUIDE'S TURN",
@@ -412,7 +492,6 @@ public class BardAudition : MonoBehaviour
             GetNpcName(npc3Name, 3)
         };
 
-        // NPC 1 is correct in round 1, NPC 2 in round 2, etc.
         int correctNpcIndex = round % npcDrums.Length;
         int wrongVariation = 0;
 
@@ -465,8 +544,8 @@ public class BardAudition : MonoBehaviour
         while (Time.unscaledTime < playerStart - tolerance)
             yield return null;
 
-        // Drop anything hit during the count-in, then start listening.
         while (midiHits.TryDequeue(out _)) { }
+
         listening = true;
 
         while (Time.unscaledTime < playerStart)
@@ -517,7 +596,6 @@ public class BardAudition : MonoBehaviour
 
         if (passed && round == patterns.Length - 1)
         {
-            // All rounds have been passed to reach this point.
             BuildFestivalDrumPart();
 
             instruction = "AUDITION PASSED!";
@@ -546,7 +624,6 @@ public class BardAudition : MonoBehaviour
                 + "not the other drummers' changes.\"";
         }
 
-        // Ignore hits made while the result was being computed.
         while (midiHits.TryDequeue(out _)) { }
 
         busy = false;
@@ -585,7 +662,6 @@ public class BardAudition : MonoBehaviour
             while (Time.unscaledTime < target)
                 yield return null;
 
-            // Only animate the current performer.
             if (isGuide)
                 GuideDrumHit?.Invoke();
             else if (npcDrum != null)
@@ -607,12 +683,10 @@ public class BardAudition : MonoBehaviour
 
         if (variationIndex == 0)
         {
-            // First incorrect NPC misses a hit.
             altered.RemoveAt(1);
         }
         else
         {
-            // Second incorrect NPC adds an unused eighth-note slot.
             for (int slot = 1; slot < 8; slot += 2)
             {
                 float extraBeat = slot * 0.5f;
@@ -629,8 +703,11 @@ public class BardAudition : MonoBehaviour
         return altered.ToArray();
     }
 
-    // latency = seconds since the hit physically happened (0 for
-    // keyboard/gamepad input, which is processed the frame it occurs).
+    // ---------------------------------------------------------------
+    // SCORING
+    // ---------------------------------------------------------------
+
+    // latency compensates for time spent waiting in the MIDI queue.
     void HandleClap(float latency = 0f)
     {
         if (!listening)
@@ -683,12 +760,15 @@ public class BardAudition : MonoBehaviour
         }
     }
 
+    // ---------------------------------------------------------------
+    // FESTIVAL DATA
+    // ---------------------------------------------------------------
+
     void BuildFestivalDrumPart()
     {
         List<float> beats = new List<float>();
         List<float> strengths = new List<float>();
 
-        // Four bars: the three learned rhythms, then the first again.
         int[] barOrder = { 0, 1, 2, 0 };
 
         for (int bar = 0; bar < barOrder.Length; bar++)
@@ -707,7 +787,6 @@ public class BardAudition : MonoBehaviour
         FestivalDrumBPM = 60f / secondsPerBeat;
         FestivalDrumLengthBeats = 16f;
 
-        // Preserve the save interface from the original script.
         RhythmSaveData.DrumRhythm = new List<float>(beats);
         RhythmSaveData.DrumCompleted = true;
     }
@@ -742,7 +821,10 @@ public class BardAudition : MonoBehaviour
 
     string Number(float value)
     {
-        return value.ToString("0.0######", CultureInfo.InvariantCulture);
+        return value.ToString(
+            "0.0######",
+            CultureInfo.InvariantCulture
+        );
     }
 
     string ChuckArray(float[] values)
@@ -754,6 +836,10 @@ public class BardAudition : MonoBehaviour
 
         return "[" + string.Join(", ", entries) + "]";
     }
+
+    // ---------------------------------------------------------------
+    // SOUND
+    // ---------------------------------------------------------------
 
     string HandDrumCode()
     {
@@ -812,8 +898,6 @@ public class BardAudition : MonoBehaviour
 
     void PlayHandDrum(float pitch, float strength)
     {
-        // Visual events are deliberately handled by the caller,
-        // so NPC hits do not also animate the guide.
         bool started = chuck.RunCode(
             HandDrumCode()
             + "tavernHit("
@@ -850,13 +934,11 @@ public class BardAudition : MonoBehaviour
             yield break;
 
         float beatDuration = 60f / FestivalDrumBPM;
-
         float[] pitches = new float[FestivalDrumBeats.Length];
 
         for (int i = 0; i < pitches.Length; i++)
             pitches[i] = DrumPitchForBeat(FestivalDrumBeats[i]);
 
-        // Schedule the complete performance inside ChucK.
         string code =
             HandDrumCode()
             + ChuckArray(FestivalDrumBeats)
@@ -887,7 +969,6 @@ public class BardAudition : MonoBehaviour
                 "ChucK could not start the victory performance.",
                 this
             );
-
             yield break;
         }
 
@@ -951,6 +1032,10 @@ public class BardAudition : MonoBehaviour
         animatingBard = false;
     }
 
+    // ---------------------------------------------------------------
+    // INTERFACE
+    // ---------------------------------------------------------------
+
     void OnGUI()
     {
         GUIStyle label = new GUIStyle(GUI.skin.label)
@@ -997,7 +1082,7 @@ public class BardAudition : MonoBehaviour
 
         Color previousBackground = GUI.backgroundColor;
 
-        GUI.backgroundColor = new Color(0.1f, 0.1f, 0.1f, .95f);
+        GUI.backgroundColor = new Color(0.1f, 0.1f, 0.1f, 0.95f);
         GUILayout.BeginVertical(panel);
         GUI.backgroundColor = previousBackground;
 
@@ -1051,8 +1136,8 @@ public class BardAudition : MonoBehaviour
         {
             GUILayout.Label(
                 recruited
-                    ? "Press X or hit the drum to exit the game."
-                    : "Press X or hit the drum to start the round.",
+                    ? "Press ENTER, controller X, or hit the drum to exit."
+                    : "Press ENTER, controller X, or hit the drum to start.",
                 label
             );
         }
@@ -1060,20 +1145,16 @@ public class BardAudition : MonoBehaviour
         GUILayout.EndVertical();
         GUILayout.EndArea();
 
-        // Finish drawing before starting a round or changing scenes.
         if (clicked)
             StartOrRetryRound();
     }
 
     void OnDestroy()
     {
-        if (midiInput != null)
-        {
-            midiInput.EventReceived -= OnMidiEventReceived;
-            midiInput.Dispose();
-            midiInput = null;
-        }
-
+        CloseMidiInput();
         RestoreBardScale();
+
+        if (panelTexture != null)
+            Destroy(panelTexture);
     }
 }
