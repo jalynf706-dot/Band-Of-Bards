@@ -16,6 +16,19 @@ using MidiInputDevice = Melanchall.DryWetMidi.Multimedia.InputDevice;
 [RequireComponent(typeof(ChuckSubInstance))]
 public class BardAudition : MonoBehaviour
 {
+    public enum TrialInputMode
+    {
+        KeyboardAndMicrophone,
+        ControllerAndMidi
+    }
+
+    [Header("Input mode")]
+    public TrialInputMode inputMode =
+        TrialInputMode.KeyboardAndMicrophone;
+
+    [Tooltip("Allow clapping in Keyboard + Mic mode. Turn off for keyboard-only testing.")]
+    public bool enableMicrophoneClaps = true;
+
     [Header("Audition settings")]
     public float beatsPerMinute = RhythmSaveData.BPM;
     public float timingTolerance = 0.35f;
@@ -27,17 +40,15 @@ public class BardAudition : MonoBehaviour
     public int passingScore = 60;
 
     [Header("MIDI input")]
-    [Tooltip("Leave empty to prefer a Simmons device, otherwise use the first available device.")]
+    [Tooltip("Leave empty to prefer Simmons, otherwise use the first available device.")]
     public string midiDeviceName = "";
 
-    [Tooltip("The MIDI note number that counts as a drum hit.")]
     public int target_midi_note = 41;
 
     [Header("MIDI hit filtering")]
     [Range(1, 127)]
     public int minimumMidiVelocity = 25;
 
-    [Tooltip("Ignore another MIDI hit this soon after an accepted hit.")]
     [Range(0f, 0.25f)]
     public float midiRetriggerSeconds = 0.10f;
 
@@ -63,6 +74,10 @@ public class BardAudition : MonoBehaviour
 
     [Header("Help")]
     public bool showRhythmHints = false;
+
+    [Header("Bardic Inspiration")]
+    [Range(0f, 0.02f)]
+    public float inspirationSecondsPerPoint = 0.01f;
 
     [Header("Victory performance")]
     public Transform bardPerformer;
@@ -90,8 +105,6 @@ public class BardAudition : MonoBehaviour
     public static bool HasFestivalDrumPart =>
         FestivalDrumBeats.Length > 0;
 
-    // Zero-based beat positions:
-    // 0 = beat 1; 0.5 = the AND after beat 1.
     private readonly float[][] patterns =
     {
         new float[] { 0f, 1f, 2f, 3f },
@@ -106,9 +119,10 @@ public class BardAudition : MonoBehaviour
         "Correct rhythm: 1, AND after 1, 2, 3, 4, AND after 4"
     };
 
-    private Texture2D panelTexture;
     private ChuckSubInstance chuck;
+    private BardClapDetector clapDetector;
     private MidiInputDevice midiInput;
+    private Texture2D panelTexture;
 
     private struct MidiHit
     {
@@ -124,6 +138,9 @@ public class BardAudition : MonoBehaviour
         System.Diagnostics.Stopwatch.StartNew();
 
     private double lastAcceptedMidiTime = double.NegativeInfinity;
+    private float lastLocalHitTime = float.NegativeInfinity;
+
+    private TrialInputMode connectedMode;
 
     private int round;
     private int correctHits;
@@ -145,19 +162,96 @@ public class BardAudition : MonoBehaviour
     private Vector3 bardStartingScale;
     private bool animatingBard;
 
+    private bool inspirationUsed;
+    private bool rollingInspiration;
+    private int inspirationRoll;
+    private float pendingInspirationBonus;
+    private float activeInspirationBonus;
+
     private string instruction =
         "Listen to the guide, then watch the other drummers.";
 
     private string feedback =
         "Only one NPC copies the rhythm correctly. "
-        + "On your turn, hit the GUIDE'S original rhythm on the drum.";
+        + "On your turn, repeat the GUIDE'S original rhythm.";
 
     private string result = "";
+
+    private string inspirationMessage =
+        "One Inspiration d6 available. Roll before an attempt for easier timing.";
+
+    private string midiStatus = "MIDI not selected.";
 
     void Start()
     {
         chuck = GetComponent<ChuckSubInstance>();
-        OpenMidiInput();
+        clapDetector = GetComponent<BardClapDetector>();
+
+        if (clapDetector != null)
+            clapDetector.ClapDetected += HandleMicrophoneClap;
+
+        ApplyInputMode();
+    }
+
+    // ---------------------------------------------------------------
+    // INPUT MODES
+    // ---------------------------------------------------------------
+
+    void ApplyInputMode()
+    {
+        CloseMidiInput();
+        ClearMidiQueue();
+
+        connectedMode = inputMode;
+        lastAcceptedMidiTime = double.NegativeInfinity;
+        lastLocalHitTime = float.NegativeInfinity;
+
+        if (inputMode == TrialInputMode.ControllerAndMidi)
+            OpenMidiInput();
+        else
+            midiStatus = "MIDI not selected.";
+    }
+
+    void ToggleInputMode()
+    {
+        if (busy || rollingInspiration)
+            return;
+
+        inputMode =
+            inputMode == TrialInputMode.KeyboardAndMicrophone
+            ? TrialInputMode.ControllerAndMidi
+            : TrialInputMode.KeyboardAndMicrophone;
+
+        ApplyInputMode();
+    }
+
+    void HandleMicrophoneClap()
+    {
+        if (!isActiveAndEnabled
+            || inputMode != TrialInputMode.KeyboardAndMicrophone
+            || !enableMicrophoneClaps
+            || !listening)
+        {
+            return;
+        }
+
+        HandleLocalHit();
+    }
+
+    void HandleLocalHit()
+    {
+        if (!listening)
+            return;
+
+        // Helps prevent a key tap and its microphone sound
+        // from immediately counting as two separate hits.
+        float now = Time.unscaledTime;
+
+        if (now - lastLocalHitTime < 0.10f)
+            return;
+
+        lastLocalHitTime = now;
+        HandleClap();
     }
 
     // ---------------------------------------------------------------
@@ -172,10 +266,8 @@ public class BardAudition : MonoBehaviour
 
             if (count == 0)
             {
-                Debug.LogWarning(
-                    "No MIDI input devices found. Keyboard/gamepad still work.",
-                    this
-                );
+                midiStatus = "No MIDI device found. Gamepad still works.";
+                Debug.LogWarning(midiStatus, this);
                 return;
             }
 
@@ -185,8 +277,6 @@ public class BardAudition : MonoBehaviour
             }
             else
             {
-                // Prefer the Simmons kit instead of assuming it is
-                // always device number 1.
                 int selectedIndex = 0;
                 bool foundSimmons = false;
 
@@ -218,16 +308,16 @@ public class BardAudition : MonoBehaviour
             midiInput.EventReceived += OnMidiEventReceived;
             midiInput.StartEventsListening();
 
-            Debug.Log(
-                "Listening for MIDI note " + target_midi_note
-                + " on " + midiInput.Name,
-                this
-            );
+            midiStatus =
+                "MIDI: " + midiInput.Name
+                + " | Drum note: " + target_midi_note;
+
+            Debug.Log(midiStatus, this);
         }
         catch (System.Exception ex)
         {
             CloseMidiInput();
-
+            midiStatus = "MIDI connection failed. Gamepad still works.";
             Debug.LogError(
                 "Could not open MIDI input: " + ex.Message,
                 this
@@ -235,8 +325,7 @@ public class BardAudition : MonoBehaviour
         }
     }
 
-    // MIDI callbacks run on a background thread.
-    // Only queue data here; Unity-side filtering happens in Update.
+    // Background thread: collect data only.
     void OnMidiEventReceived(object sender, MidiEventReceivedEventArgs e)
     {
         if (e.Event is NoteOnEvent noteOn
@@ -261,8 +350,13 @@ public class BardAudition : MonoBehaviour
         midiInput = null;
     }
 
+    void ClearMidiQueue()
+    {
+        while (midiHits.TryDequeue(out _)) { }
+    }
+
     // ---------------------------------------------------------------
-    // INPUT
+    // INPUT PROCESSING
     // ---------------------------------------------------------------
 
     void Update()
@@ -270,77 +364,96 @@ public class BardAudition : MonoBehaviour
         if (chuck == null)
             return;
 
+        // Also support changing the mode in the Inspector while idle.
+        if (inputMode != connectedMode)
+        {
+            if (busy || rollingInspiration)
+                inputMode = connectedMode;
+            else
+                ApplyInputMode();
+        }
+
         bool confirmPressed = false;
+        bool inspirationPressed = false;
+        bool drumPressed = false;
 
 #if ENABLE_INPUT_SYSTEM
-        Keyboard keyboard = Keyboard.current;
+        if (inputMode == TrialInputMode.KeyboardAndMicrophone)
+        {
+            Keyboard keyboard = Keyboard.current;
 
-        if (keyboard != null)
+            if (keyboard != null)
+            {
+                confirmPressed =
+                    keyboard.enterKey.wasPressedThisFrame
+                    || keyboard.numpadEnterKey.wasPressedThisFrame;
+
+                inspirationPressed =
+                    keyboard.iKey.wasPressedThisFrame;
+
+                drumPressed =
+                    keyboard.spaceKey.wasPressedThisFrame;
+            }
+        }
+        else
+        {
+            Gamepad pad = Gamepad.current;
+
+            if (pad != null)
+            {
+                confirmPressed = pad.buttonWest.wasPressedThisFrame;
+                inspirationPressed = pad.buttonNorth.wasPressedThisFrame;
+                drumPressed = pad.buttonSouth.wasPressedThisFrame;
+            }
+        }
+#elif ENABLE_LEGACY_INPUT_MANAGER
+        if (inputMode == TrialInputMode.KeyboardAndMicrophone)
         {
             confirmPressed =
-                keyboard.enterKey.wasPressedThisFrame
-                || keyboard.numpadEnterKey.wasPressedThisFrame;
+                Input.GetKeyDown(KeyCode.Return)
+                || Input.GetKeyDown(KeyCode.KeypadEnter);
+
+            inspirationPressed = Input.GetKeyDown(KeyCode.I);
+            drumPressed = Input.GetKeyDown(KeyCode.Space);
         }
-
-        if (Gamepad.current != null &&
-            Gamepad.current.buttonWest.wasPressedThisFrame)
-        {
-            confirmPressed = true;
-        }
-
-        if (listening)
-        {
-            bool drumPressed = false;
-
-            if (keyboard != null &&
-                keyboard.spaceKey.wasPressedThisFrame)
-            {
-                drumPressed = true;
-            }
-
-            if (Gamepad.current != null &&
-                Gamepad.current.buttonSouth.wasPressedThisFrame)
-            {
-                drumPressed = true;
-            }
-
-            if (drumPressed)
-                HandleClap();
-        }
-
-#elif ENABLE_LEGACY_INPUT_MANAGER
-        confirmPressed =
-            Input.GetKeyDown(KeyCode.Return)
-            || Input.GetKeyDown(KeyCode.KeypadEnter);
-
-        if (listening && Input.GetKeyDown(KeyCode.Space))
-            HandleClap();
 #endif
+
+        if (inspirationPressed
+            && !busy
+            && !rollingInspiration
+            && !inspirationUsed
+            && !recruited)
+        {
+            ClearMidiQueue();
+            StartCoroutine(RollBardicInspiration());
+            return;
+        }
+
+        if (listening && drumPressed)
+            HandleLocalHit();
 
         while (midiHits.TryDequeue(out MidiHit hit))
         {
+            if (inputMode != TrialInputMode.ControllerAndMidi)
+                continue;
+
             if (hit.note != target_midi_note)
                 continue;
 
             lastMidiVelocity = hit.velocity;
 
-            // Ignore light rebounds or accidental soft triggers.
             if (hit.velocity < Mathf.Clamp(minimumMidiVelocity, 1, 127))
             {
                 ignoredSoftMidiHits++;
                 continue;
             }
 
-            // Compare event arrival times rather than frame times.
             double hitTime =
                 hit.ticks
                 / (double)System.Diagnostics.Stopwatch.Frequency;
 
-            double minimumGap = Mathf.Clamp(
-                midiRetriggerSeconds,
-                0f,
-                0.25f
-            );
+            double minimumGap =
+                Mathf.Clamp(midiRetriggerSeconds, 0f, 0.25f);
 
             if (hitTime - lastAcceptedMidiTime < minimumGap)
             {
@@ -348,7 +461,6 @@ public class BardAudition : MonoBehaviour
                 continue;
             }
 
-            // Rejected hits do not extend the lockout.
             lastAcceptedMidiTime = hitTime;
             acceptedMidiHits++;
 
@@ -361,20 +473,68 @@ public class BardAudition : MonoBehaviour
 
                 HandleClap(age);
             }
-            else if (!busy)
+            else if (!busy && !rollingInspiration)
             {
                 confirmPressed = true;
             }
         }
 
-        if (confirmPressed && !busy)
+        if (confirmPressed && !busy && !rollingInspiration)
             StartOrRetryRound();
     }
 
+    // ---------------------------------------------------------------
+    // INSPIRATION
+    // ---------------------------------------------------------------
+
+    IEnumerator RollBardicInspiration()
+    {
+        if (busy || recruited || inspirationUsed
+            || rollingInspiration || chuck == null)
+        {
+            yield break;
+        }
+
+        inspirationUsed = true;
+        rollingInspiration = true;
+
+        int finalRoll = Random.Range(1, 7);
+
+        for (int i = 0; i < 12; i++)
+        {
+            inspirationRoll = Random.Range(1, 7);
+            inspirationMessage =
+                "Rolling Inspiration... [" + inspirationRoll + "]";
+
+            yield return new WaitForSecondsRealtime(0.07f);
+        }
+
+        inspirationRoll = finalRoll;
+
+        pendingInspirationBonus =
+            inspirationRoll
+            * Mathf.Clamp(inspirationSecondsPerPoint, 0f, 0.02f);
+
+        inspirationMessage =
+            "Rolled " + inspirationRoll + "! +"
+            + Mathf.RoundToInt(pendingInspirationBonus * 1000f)
+            + " ms timing allowance for your next attempt.";
+
+        ClearMidiQueue();
+        rollingInspiration = false;
+    }
+
+    // ---------------------------------------------------------------
+    // ROUND CONTROLS
+    // ---------------------------------------------------------------
+
     public void StartOrRetryRound()
     {
-        if (!isActiveAndEnabled || busy || chuck == null)
+        if (!isActiveAndEnabled || busy
+            || rollingInspiration || chuck == null)
+        {
             return;
+        }
 
         if (recruited)
         {
@@ -385,12 +545,9 @@ public class BardAudition : MonoBehaviour
         if (!NpcReferencesAreValid())
         {
             instruction = "CHECK THE THREE NPC DRUM REFERENCES";
-
             feedback =
-                "On DrumAudio, assign three different NPC drums. "
-                + "Each must have an enabled Drum Hit Visual "
-                + "with Owner set to Manual.";
-
+                "Assign three different NPC drums on DrumAudio. "
+                + "Each needs an enabled Drum Hit Visual set to Manual.";
             return;
         }
 
@@ -398,7 +555,6 @@ public class BardAudition : MonoBehaviour
             round++;
 
         round = Mathf.Clamp(round, 0, patterns.Length - 1);
-
         StartCoroutine(RunRound());
     }
 
@@ -408,10 +564,8 @@ public class BardAudition : MonoBehaviour
             || !Application.CanStreamedLevelBeLoaded(returnSceneName))
         {
             instruction = "RETURN SCENE NOT AVAILABLE";
-
             feedback =
-                "Check Return Scene Name and add that scene "
-                + "to your active Build Profiles scene list.";
+                "Check Return Scene Name and the Build Profiles scene list.";
 
             Debug.LogError(feedback, this);
             return;
@@ -428,7 +582,9 @@ public class BardAudition : MonoBehaviour
         if (npc1Drum == npc2Drum
             || npc1Drum == npc3Drum
             || npc2Drum == npc3Drum)
+        {
             return false;
+        }
 
         return
             npc1Drum.owner == DrumHitVisual.DrumOwner.Manual
@@ -439,17 +595,13 @@ public class BardAudition : MonoBehaviour
             && npc3Drum.isActiveAndEnabled;
     }
 
-    // ---------------------------------------------------------------
-    // ROUND FLOW
-    // ---------------------------------------------------------------
-
     IEnumerator RunRound()
     {
         busy = true;
         listening = false;
         passed = false;
 
-        while (midiHits.TryDequeue(out _)) { }
+        ClearMidiQueue();
 
         correctHits = 0;
         extraHits = 0;
@@ -462,28 +614,33 @@ public class BardAudition : MonoBehaviour
         secondsPerBeat =
             60f / Mathf.Clamp(beatsPerMinute, 40f, 100f);
 
-        // Forgiving timing for both quarters and eighths.
-        tolerance = Mathf.Clamp(
-            timingTolerance,
-            0.05f,
-            secondsPerBeat * 0.45f
+        float baseTolerance = Mathf.Clamp(
+            timingTolerance, 0.05f, secondsPerBeat * 0.45f
         );
+
+        activeInspirationBonus = pendingInspirationBonus;
+        pendingInspirationBonus = 0f;
+        tolerance = baseTolerance + activeInspirationBonus;
+
+        if (activeInspirationBonus > 0f)
+        {
+            inspirationMessage =
+                "INSPIRED! +"
+                + Mathf.RoundToInt(activeInspirationBonus * 1000f)
+                + " ms timing allowance this attempt.";
+        }
+        else if (inspirationUsed)
+        {
+            inspirationMessage = "Your Inspiration has been spent.";
+        }
 
         inputOffset = Mathf.Clamp(inputOffsetSeconds, 0f, 0.5f);
 
         yield return PlayPattern(
-            currentPattern,
-            "GUIDE'S TURN",
-            null,
-            true
+            currentPattern, "GUIDE'S TURN", null, true
         );
 
-        DrumHitVisual[] npcDrums =
-        {
-            npc1Drum,
-            npc2Drum,
-            npc3Drum
-        };
+        DrumHitVisual[] npcDrums = { npc1Drum, npc2Drum, npc3Drum };
 
         string[] npcNames =
         {
@@ -500,14 +657,9 @@ public class BardAudition : MonoBehaviour
             float[] npcPattern;
 
             if (i == correctNpcIndex)
-            {
                 npcPattern = (float[])currentPattern.Clone();
-            }
             else
-            {
-                npcPattern = MakeWrongPattern(wrongVariation);
-                wrongVariation++;
-            }
+                npcPattern = MakeWrongPattern(wrongVariation++);
 
             yield return PlayPattern(
                 npcPattern,
@@ -518,7 +670,7 @@ public class BardAudition : MonoBehaviour
         }
 
         instruction = "YOU'RE NEXT";
-        feedback = "Hit the GUIDE'S original rhythm on the drum.";
+        feedback = "Repeat the GUIDE'S original rhythm.";
 
         yield return new WaitForSecondsRealtime(
             Mathf.Max(0f, pauseBetweenTurns)
@@ -544,8 +696,8 @@ public class BardAudition : MonoBehaviour
         while (Time.unscaledTime < playerStart - tolerance)
             yield return null;
 
-        while (midiHits.TryDequeue(out _)) { }
-
+        ClearMidiQueue();
+        lastLocalHitTime = float.NegativeInfinity;
         listening = true;
 
         while (Time.unscaledTime < playerStart)
@@ -554,8 +706,7 @@ public class BardAudition : MonoBehaviour
         feedback = "Your turn!";
 
         float lastTarget =
-            currentPattern[currentPattern.Length - 1]
-            * secondsPerBeat;
+            currentPattern[currentPattern.Length - 1] * secondsPerBeat;
 
         float finishTime = playerStart + Mathf.Max(
             4f * secondsPerBeat,
@@ -566,11 +717,9 @@ public class BardAudition : MonoBehaviour
         {
             int beat = Mathf.Clamp(
                 Mathf.FloorToInt(
-                    (Time.unscaledTime - playerStart)
-                    / secondsPerBeat
+                    (Time.unscaledTime - playerStart) / secondsPerBeat
                 ) + 1,
-                1,
-                4
+                1, 4
             );
 
             instruction = "YOUR TURN - BEAT " + beat;
@@ -579,32 +728,35 @@ public class BardAudition : MonoBehaviour
 
         listening = false;
 
-        int missed = currentPattern.Length - correctHits;
+        if (activeInspirationBonus > 0f)
+        {
+            inspirationMessage =
+                "Your Inspiration has been spent. The music is up to you now!";
+            activeInspirationBonus = 0f;
+        }
 
+        int missed = currentPattern.Length - correctHits;
         int score = Mathf.RoundToInt(
-            100f * correctHits
-            / (currentPattern.Length + extraHits)
+            100f * correctHits / (currentPattern.Length + extraHits)
         );
 
         passed = score >= passingScore;
 
         result =
             "Score: " + score + "%"
-            + "    |    On time: " + correctHits
-            + "    Missed: " + missed
-            + "    Extra/off-time: " + extraHits;
+            + " | On time: " + correctHits
+            + " | Missed: " + missed
+            + " | Extra/off-time: " + extraHits;
 
         if (passed && round == patterns.Length - 1)
         {
             BuildFestivalDrumPart();
-
             instruction = "AUDITION PASSED!";
             feedback = "Your bard plays the complete festival rhythm.";
 
             yield return PlayVictoryPerformance();
 
             recruited = true;
-
             instruction = "DRUMMER RECRUITED!";
             feedback =
                 "\"You kept the rhythm through all that confusion! "
@@ -613,8 +765,7 @@ public class BardAudition : MonoBehaviour
         else if (passed)
         {
             instruction = "ROUND PASSED!";
-            feedback =
-                "\"You remembered my rhythm! Ready for the next one?\"";
+            feedback = "\"You remembered my rhythm! Ready for the next one?\"";
         }
         else
         {
@@ -624,26 +775,21 @@ public class BardAudition : MonoBehaviour
                 + "not the other drummers' changes.\"";
         }
 
-        while (midiHits.TryDequeue(out _)) { }
-
+        ClearMidiQueue();
         busy = false;
     }
 
     string GetNpcName(string enteredName, int number)
     {
         return string.IsNullOrWhiteSpace(enteredName)
-            ? "NPC " + number
-            : enteredName;
+            ? "NPC " + number : enteredName;
     }
 
     IEnumerator PlayPattern(
-        float[] pattern,
-        string turnLabel,
-        DrumHitVisual npcDrum,
-        bool isGuide)
+        float[] pattern, string turnLabel,
+        DrumHitVisual npcDrum, bool isGuide)
     {
         instruction = turnLabel;
-
         feedback = isGuide
             ? "Listen carefully. This is the correct rhythm."
             : "Remember the guide's original rhythm.";
@@ -656,8 +802,7 @@ public class BardAudition : MonoBehaviour
 
         for (int i = 0; i < pattern.Length; i++)
         {
-            float target =
-                turnStart + pattern[i] * secondsPerBeat;
+            float target = turnStart + pattern[i] * secondsPerBeat;
 
             while (Time.unscaledTime < target)
                 yield return null;
@@ -707,7 +852,6 @@ public class BardAudition : MonoBehaviour
     // SCORING
     // ---------------------------------------------------------------
 
-    // latency compensates for time spent waiting in the MIDI queue.
     void HandleClap(float latency = 0f)
     {
         if (!listening)
@@ -744,9 +888,8 @@ public class BardAudition : MonoBehaviour
             matched[closest] = true;
             correctHits++;
 
-            int milliseconds = Mathf.RoundToInt(
-                Mathf.Abs(signedDifference) * 1000f
-            );
+            int milliseconds =
+                Mathf.RoundToInt(Mathf.Abs(signedDifference) * 1000f);
 
             feedback = milliseconds < 60
                 ? "Great timing!"
@@ -761,21 +904,18 @@ public class BardAudition : MonoBehaviour
     }
 
     // ---------------------------------------------------------------
-    // FESTIVAL DATA
+    // FESTIVAL DATA AND SOUND
     // ---------------------------------------------------------------
 
     void BuildFestivalDrumPart()
     {
         List<float> beats = new List<float>();
         List<float> strengths = new List<float>();
-
         int[] barOrder = { 0, 1, 2, 0 };
 
         for (int bar = 0; bar < barOrder.Length; bar++)
         {
-            float[] pattern = patterns[barOrder[bar]];
-
-            foreach (float beat in pattern)
+            foreach (float beat in patterns[barOrder[bar]])
             {
                 beats.Add(bar * 4f + beat);
                 strengths.Add(DrumStrengthForBeat(beat));
@@ -793,38 +933,25 @@ public class BardAudition : MonoBehaviour
 
     float DrumStrengthForBeat(float beat)
     {
-        float localBeat = Mathf.Repeat(beat, 4f);
+        float local = Mathf.Repeat(beat, 4f);
 
-        if (Mathf.Approximately(localBeat, 0f))
-            return 0.95f;
+        if (Mathf.Approximately(local, 0f)) return 0.95f;
+        if (Mathf.Approximately(local, 2f)) return 0.8f;
 
-        if (Mathf.Approximately(localBeat, 2f))
-            return 0.8f;
-
-        bool offbeat = !Mathf.Approximately(
-            localBeat,
-            Mathf.Round(localBeat)
-        );
-
-        return offbeat ? 0.45f : 0.65f;
+        return Mathf.Approximately(local, Mathf.Round(local))
+            ? 0.65f : 0.45f;
     }
 
     float DrumPitchForBeat(float beat)
     {
-        float localBeat = Mathf.Repeat(beat, 4f);
-
-        return Mathf.Approximately(localBeat, 0f)
-            || Mathf.Approximately(localBeat, 2f)
-            ? 125f
-            : 185f;
+        float local = Mathf.Repeat(beat, 4f);
+        return Mathf.Approximately(local, 0f)
+            || Mathf.Approximately(local, 2f) ? 125f : 185f;
     }
 
     string Number(float value)
     {
-        return value.ToString(
-            "0.0######",
-            CultureInfo.InvariantCulture
-        );
+        return value.ToString("0.0######", CultureInfo.InvariantCulture);
     }
 
     string ChuckArray(float[] values)
@@ -836,10 +963,6 @@ public class BardAudition : MonoBehaviour
 
         return "[" + string.Join(", ", entries) + "]";
     }
-
-    // ---------------------------------------------------------------
-    // SOUND
-    // ---------------------------------------------------------------
 
     string HandDrumCode()
     {
@@ -854,7 +977,6 @@ public class BardAudition : MonoBehaviour
                 pitch => low.freq;
                 pitch * 1.59 => middle.freq;
                 pitch * 2.14 => high.freq;
-
                 1400 => soften.freq;
                 0.65 => mix.gain;
 
@@ -872,16 +994,10 @@ public class BardAudition : MonoBehaviour
                         i / 3.0 => attack;
 
                     strength * attack => float level;
-
-                    0.32 * level * Math.exp(-t / 0.065)
-                        => low.gain;
-                    0.17 * level * Math.exp(-t / 0.035)
-                        => middle.gain;
-                    0.09 * level * Math.exp(-t / 0.022)
-                        => high.gain;
-                    0.18 * level * Math.exp(-t / 0.008)
-                        => hand.gain;
-
+                    0.32 * level * Math.exp(-t / 0.065) => low.gain;
+                    0.17 * level * Math.exp(-t / 0.035) => middle.gain;
+                    0.09 * level * Math.exp(-t / 0.022) => high.gain;
+                    0.18 * level * Math.exp(-t / 0.008) => hand.gain;
                     1::ms => now;
                 }
 
@@ -898,34 +1014,29 @@ public class BardAudition : MonoBehaviour
 
     void PlayHandDrum(float pitch, float strength)
     {
-        bool started = chuck.RunCode(
-            HandDrumCode()
-            + "tavernHit("
-            + Number(pitch) + ", "
-            + Number(strength) + ");"
-        );
-
-        if (!started)
+        if (!chuck.RunCode(
+            HandDrumCode() + "tavernHit("
+            + Number(pitch) + ", " + Number(strength) + ");"))
+        {
             Debug.LogError("ChucK could not play the hand drum.", this);
+        }
     }
 
     void PlayCountIn()
     {
-        bool started = chuck.RunCode(@"
+        if (!chuck.RunCode(@"
             SinOsc tone => ADSR envelope => dac;
-
             700 => tone.freq;
             0.12 => tone.gain;
-
             envelope.set(2::ms, 35::ms, 0.15, 90::ms);
             envelope.keyOn();
             45::ms => now;
             envelope.keyOff();
             100::ms => now;
-        ");
-
-        if (!started)
+        "))
+        {
             Debug.LogError("ChucK could not play the count-in.", this);
+        }
     }
 
     IEnumerator PlayVictoryPerformance()
@@ -941,34 +1052,24 @@ public class BardAudition : MonoBehaviour
 
         string code =
             HandDrumCode()
-            + ChuckArray(FestivalDrumBeats)
-            + " @=> float beats[];\n"
-            + ChuckArray(FestivalDrumStrengths)
-            + " @=> float strengths[];\n"
-            + ChuckArray(pitches)
-            + " @=> float pitches[];\n"
+            + ChuckArray(FestivalDrumBeats) + " @=> float beats[];\n"
+            + ChuckArray(FestivalDrumStrengths) + " @=> float strengths[];\n"
+            + ChuckArray(pitches) + " @=> float pitches[];\n"
             + Number(beatDuration) + "::second => dur beat;\n"
             + @"
                 now => time beginning;
-
                 for (0 => int i; i < beats.size(); i++)
                 {
                     beginning + beats[i] * beat => now;
                     spork ~ tavernHit(pitches[i], strengths[i]);
                 }
-
                 beginning + 16 * beat => now;
                 350::ms => now;
             ";
 
-        bool started = chuck.RunCode(code);
-
-        if (!started)
+        if (!chuck.RunCode(code))
         {
-            Debug.LogError(
-                "ChucK could not start the victory performance.",
-                this
-            );
+            Debug.LogError("Could not start victory performance.", this);
             yield break;
         }
 
@@ -978,17 +1079,14 @@ public class BardAudition : MonoBehaviour
             animatingBard = true;
         }
 
-        float phraseDuration =
-            FestivalDrumLengthBeats * beatDuration;
-
+        float phraseDuration = FestivalDrumLengthBeats * beatDuration;
         float elapsed = 0f;
         int nextVisualHit = 0;
 
         while (elapsed < phraseDuration + 0.35f)
         {
             while (nextVisualHit < FestivalDrumBeats.Length
-                && elapsed >=
-                    FestivalDrumBeats[nextVisualHit] * beatDuration)
+                && elapsed >= FestivalDrumBeats[nextVisualHit] * beatDuration)
             {
                 PlayerDrumHit?.Invoke();
                 nextVisualHit++;
@@ -996,18 +1094,14 @@ public class BardAudition : MonoBehaviour
 
             int bar = Mathf.Clamp(
                 Mathf.FloorToInt(elapsed / (4f * beatDuration)) + 1,
-                1,
-                4
+                1, 4
             );
-
             feedback = "Festival rhythm - bar " + bar + " of 4";
 
             if (bardPerformer != null && animatingBard)
             {
                 float pulse = elapsed < phraseDuration
-                    ? Mathf.Abs(
-                        Mathf.Sin(elapsed * Mathf.PI / beatDuration)
-                    )
+                    ? Mathf.Abs(Mathf.Sin(elapsed * Mathf.PI / beatDuration))
                     : 0f;
 
                 bardPerformer.localScale = new Vector3(
@@ -1038,119 +1132,203 @@ public class BardAudition : MonoBehaviour
 
     void OnGUI()
     {
+        // Use a reference resolution so the controls fit laptop screens.
+        Matrix4x4 previousMatrix = GUI.matrix;
+        Color previousBackground = GUI.backgroundColor;
+        bool previousEnabled = GUI.enabled;
+
+        float scale = Mathf.Min(
+            Screen.width / 1600f,
+            Screen.height / 1000f
+        );
+        scale = Mathf.Max(0.1f, scale);
+
+        GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
+
+        float virtualWidth = Screen.width / scale;
+
         GUIStyle label = new GUIStyle(GUI.skin.label)
         {
-            fontSize = 45,
+            fontSize = 28,
             wordWrap = true
         };
 
         GUIStyle title = new GUIStyle(label)
         {
-            fontSize = 50,
+            fontSize = 36,
             fontStyle = FontStyle.Bold
         };
 
         GUIStyle button = new GUIStyle(GUI.skin.button)
         {
-            fontSize = 35
+            fontSize = 25,
+            wordWrap = true
         };
 
-        GUIStyle panel = new GUIStyle(GUI.skin.box)
-        {
-            padding = new RectOffset(30, 30, 20, 20)
-        };
+        GUIStyle small = new GUIStyle(label) { fontSize = 23 };
+        GUIStyle gold = new GUIStyle(small);
+        gold.normal.textColor = new Color(1f, 0.85f, 0.4f);
 
         if (panelTexture == null)
         {
             panelTexture = new Texture2D(1, 1);
             panelTexture.SetPixel(
-                0,
-                0,
-                new Color(0.05f, 0.05f, 0.05f, 0.80f)
+                0, 0, new Color(0.05f, 0.05f, 0.05f, 0.80f)
             );
             panelTexture.Apply();
         }
 
+        GUIStyle panel = new GUIStyle(GUI.skin.box)
+        {
+            padding = new RectOffset(24, 24, 16, 16)
+        };
         panel.normal.background = panelTexture;
 
-        float width = Mathf.Min(1400f, Screen.width - 20f);
-        float left = (Screen.width - width) / 2f;
+        float width = Mathf.Min(1400f, virtualWidth - 20f);
 
         GUILayout.BeginArea(
-            new Rect(left, 0f, width, Screen.height - 20f)
+            new Rect((virtualWidth - width) / 2f, 10f,
+                width, Screen.height / scale - 20f)
         );
 
-        Color previousBackground = GUI.backgroundColor;
-
-        GUI.backgroundColor = new Color(0.1f, 0.1f, 0.1f, 0.95f);
+        GUI.backgroundColor = Color.white;
         GUILayout.BeginVertical(panel);
-        GUI.backgroundColor = previousBackground;
 
         GUILayout.BeginHorizontal();
-
         GUILayout.Label("THE DRUM CIRCLE TRIAL", title);
         GUILayout.FlexibleSpace();
-
         GUILayout.Label(
-            "Round " + (round + 1) + " / " + patterns.Length,
-            label
+            "Round " + (round + 1) + " / " + patterns.Length, label
+        );
+        GUILayout.EndHorizontal();
+
+        GUILayout.Space(8);
+        GUILayout.BeginHorizontal();
+
+        GUI.enabled = previousEnabled && !busy && !rollingInspiration;
+
+        string modeText =
+            inputMode == TrialInputMode.KeyboardAndMicrophone
+            ? "Input: Keyboard + Mic\nClick to switch"
+            : "Input: Controller + MIDI\nClick to switch";
+
+        bool modeClicked = GUILayout.Button(
+            modeText, button,
+            GUILayout.Width(400f), GUILayout.Height(65f)
         );
 
-        GUILayout.Space(15);
+        GUI.enabled =
+            previousEnabled && !busy && !rollingInspiration && chuck != null;
 
-        string buttonText = busy
-            ? "Performing..."
-            : recruited
-                ? "Exit Game"
-                : passed
-                    ? "Next Rhythm"
-                    : "Start / Retry";
+        string actionText = rollingInspiration
+            ? "Rolling..."
+            : busy ? "Performing..."
+            : recruited ? "Exit Game"
+            : passed ? "Next Rhythm"
+            : "Start / Retry";
 
-        bool previousEnabled = GUI.enabled;
-        GUI.enabled = previousEnabled && !busy && chuck != null;
-
-        bool clicked = GUILayout.Button(
-            buttonText,
-            button,
-            GUILayout.Width(225f),
-            GUILayout.Height(50f)
+        bool startClicked = GUILayout.Button(
+            actionText, button, GUILayout.Height(65f)
         );
 
         GUI.enabled = previousEnabled;
-
         GUILayout.EndHorizontal();
-        GUILayout.Space(40);
 
+        if (inputMode == TrialInputMode.KeyboardAndMicrophone)
+        {
+            GUILayout.Label(
+                "ENTER: start / next / exit   |   SPACE: drum   |   I: Inspiration",
+                small
+            );
+
+            if (clapDetector == null || !clapDetector.isActiveAndEnabled)
+            {
+                GUILayout.Label(
+                    "Microphone unavailable: add/enable BardClapDetector on DrumAudio.",
+                    small
+                );
+            }
+            else
+            {
+                enableMicrophoneClaps = GUILayout.Toggle(
+                    enableMicrophoneClaps,
+                    " Allow microphone clapping",
+                    new GUIStyle(GUI.skin.toggle)
+                    {
+                        fontSize = 23
+                    }
+                );
+            }
+        }
+        else
+        {
+            GUILayout.Label(
+                "West / X: start   |   South / A: drum   |   North / Y: Inspiration",
+                small
+            );
+            GUILayout.Label(
+                midiStatus + " | Microphone scoring OFF.", small
+            );
+#if !ENABLE_INPUT_SYSTEM
+            GUILayout.Label(
+                "Gamepad buttons require Unity's new Input System. MIDI and mouse still work.",
+                small
+            );
+#endif
+        }
+
+        GUILayout.Space(10);
         GUILayout.Label(instruction, label);
 
         if (!string.IsNullOrEmpty(feedback))
             GUILayout.Label(feedback, label);
 
         if (showRhythmHints && !recruited && !(busy && passed))
-            GUILayout.Label(rhythmHints[round], label);
+            GUILayout.Label(rhythmHints[round], small);
 
         if (!string.IsNullOrEmpty(result))
-            GUILayout.Label(result, label);
+            GUILayout.Label(result, small);
 
-        if (!busy)
+        bool inspirationClicked = false;
+
+        if (!recruited)
         {
-            GUILayout.Label(
-                recruited
-                    ? "Press ENTER, controller X, or hit the drum to exit."
-                    : "Press ENTER, controller X, or hit the drum to start.",
-                label
+            GUILayout.Space(10);
+            GUILayout.Label(inspirationMessage, gold);
+
+            GUI.enabled =
+                previousEnabled && !busy && !rollingInspiration
+                && !inspirationUsed && chuck != null;
+
+            inspirationClicked = GUILayout.Button(
+                rollingInspiration ? "Rolling..."
+                    : inspirationUsed ? "Inspiration Used"
+                    : "Roll Inspiration (d6)",
+                button, GUILayout.Height(46f)
             );
         }
 
+        GUI.enabled = previousEnabled;
         GUILayout.EndVertical();
         GUILayout.EndArea();
 
-        if (clicked)
+        GUI.matrix = previousMatrix;
+        GUI.backgroundColor = previousBackground;
+
+        // Perform actions after the GUI layout is finished.
+        if (modeClicked)
+            ToggleInputMode();
+        else if (inspirationClicked)
+            StartCoroutine(RollBardicInspiration());
+        else if (startClicked)
             StartOrRetryRound();
     }
 
     void OnDestroy()
     {
+        if (clapDetector != null)
+            clapDetector.ClapDetected -= HandleMicrophoneClap;
+
         CloseMidiInput();
         RestoreBardScale();
 

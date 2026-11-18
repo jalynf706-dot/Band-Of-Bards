@@ -1316,9 +1316,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BardClapDetector
   circleRenderer: {fileID: 865829941}
-  hitThreshold: 0.025
-  resetThreshold: 0.01
-  cooldownSeconds: 0.2
+  hitThreshold: 0.012
+  resetThreshold: 0.008
+  cooldownSeconds: 0.12
   hitCount: 0
 --- !u!114 &900895870
 MonoBehaviour:
@@ -1332,20 +1332,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6d5b0020023a4a1bac095a3a781ade5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BardAudition
+  inputMode: 0
+  enableMicrophoneClaps: 1
   beatsPerMinute: 80
-  timingTolerance: 0.35
+  timingTolerance: 0.3
   inputOffsetSeconds: 0.08
   passingScore: 60
   midiDeviceName: 
   target_midi_note: 41
+  minimumMidiVelocity: 25
+  midiRetriggerSeconds: 0.1
+  lastMidiVelocity: 0
+  acceptedMidiHits: 0
+  ignoredSoftMidiHits: 0
+  ignoredDuplicateMidiHits: 0
   npc1Drum: {fileID: 1648565505}
   npc2Drum: {fileID: 1901821873}
   npc3Drum: {fileID: 403812313}
   npc1Name: Doctor P.
   npc2Name: Gorp
   npc3Name: Ser Knight
-  pauseBetweenTurns: 1.5
+  pauseBetweenTurns: 1.2
   showRhythmHints: 0
+  inspirationSecondsPerPoint: 0.01
   bardPerformer: {fileID: 1659778416}
   returnSceneName: OverWorld
 --- !u!1 &1028300094
