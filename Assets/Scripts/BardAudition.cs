@@ -78,6 +78,10 @@ public class BardAudition : MonoBehaviour
     [Header("Bardic Inspiration")]
     [Range(0f, 0.02f)]
     public float inspirationSecondsPerPoint = 0.01f;
+    [Tooltip("Let the player enter a real d6 result instead of rolling randomly.")]
+    public bool usePhysicalDice = false;
+    [Range(1, 6)]
+    public int physicalDiceResult = 1;
 
     [Header("Victory performance")]
     public Transform bardPerformer;
@@ -498,25 +502,45 @@ public class BardAudition : MonoBehaviour
         inspirationUsed = true;
         rollingInspiration = true;
 
-        int finalRoll = Random.Range(1, 7);
+        // Capture the chosen mode and result when the roll is used.
+        bool physicalRoll = usePhysicalDice;
 
-        for (int i = 0; i < 12; i++)
+        int finalRoll = physicalRoll
+            ? Mathf.Clamp(physicalDiceResult, 1, 6)
+            : Random.Range(1, 7);
+
+        if (physicalRoll)
         {
-            inspirationRoll = Random.Range(1, 7);
-            inspirationMessage =
-                "Rolling Inspiration... [" + inspirationRoll + "]";
+            inspirationRoll = finalRoll;
 
-            yield return new WaitForSecondsRealtime(0.07f);
+            inspirationMessage =
+                "Your physical d6 roll: [" + finalRoll + "]";
+
+            yield return new WaitForSecondsRealtime(0.35f);
+        }
+        else
+        {
+            // Animate only the randomized roll.
+            for (int i = 0; i < 12; i++)
+            {
+                inspirationRoll = Random.Range(1, 7);
+
+                inspirationMessage =
+                    "Rolling Inspiration... [" + inspirationRoll + "]";
+
+                yield return new WaitForSecondsRealtime(0.07f);
+            }
         }
 
         inspirationRoll = finalRoll;
 
         pendingInspirationBonus =
-            inspirationRoll
+            finalRoll
             * Mathf.Clamp(inspirationSecondsPerPoint, 0f, 0.02f);
 
         inspirationMessage =
-            "Rolled " + inspirationRoll + "! +"
+            (physicalRoll ? "You entered " : "You rolled ")
+            + finalRoll + "! +"
             + Mathf.RoundToInt(pendingInspirationBonus * 1000f)
             + " ms timing allowance for your next attempt.";
 
@@ -1296,16 +1320,67 @@ public class BardAudition : MonoBehaviour
             GUILayout.Space(10);
             GUILayout.Label(inspirationMessage, gold);
 
-            GUI.enabled =
-                previousEnabled && !busy && !rollingInspiration
-                && !inspirationUsed && chuck != null;
+            bool canUseInspiration =
+                previousEnabled
+                && !busy
+                && !rollingInspiration
+                && !inspirationUsed
+                && chuck != null;
+
+            GUI.enabled = canUseInspiration;
+
+            usePhysicalDice = GUILayout.Toggle(
+                usePhysicalDice,
+                " Use physical dice — enter your own d6 result",
+                new GUIStyle(GUI.skin.toggle)
+                {
+                    fontSize = 23
+                }
+            );
+
+            if (usePhysicalDice)
+            {
+                GUILayout.Label(
+                    "Roll your real d6, then select its result:",
+                    small
+                );
+
+                physicalDiceResult = Mathf.Clamp(physicalDiceResult, 1, 6);
+
+                int selectedIndex = GUILayout.SelectionGrid(
+                    physicalDiceResult - 1,
+                    new string[] { "1", "2", "3", "4", "5", "6" },
+                    6,
+                    button,
+                    GUILayout.Height(42f)
+                );
+
+                physicalDiceResult = selectedIndex + 1;
+
+                GUILayout.Label(
+                    "Selected roll: " + physicalDiceResult,
+                    small
+                );
+            }
+
+            string inspirationButtonText;
+
+            if (rollingInspiration)
+                inspirationButtonText = "Applying Inspiration...";
+            else if (inspirationUsed)
+                inspirationButtonText = "Inspiration Used";
+            else if (usePhysicalDice)
+                inspirationButtonText = "Use Roll: " + physicalDiceResult;
+            else
+                inspirationButtonText = "Roll Inspiration (d6)";
 
             inspirationClicked = GUILayout.Button(
-                rollingInspiration ? "Rolling..."
-                    : inspirationUsed ? "Inspiration Used"
-                    : "Roll Inspiration (d6)",
-                button, GUILayout.Height(46f)
+                inspirationButtonText,
+                button,
+                GUILayout.Height(46f)
             );
+
+            GUI.enabled = previousEnabled;
         }
 
         GUI.enabled = previousEnabled;
