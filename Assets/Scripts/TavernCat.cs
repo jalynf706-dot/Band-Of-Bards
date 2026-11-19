@@ -1,28 +1,29 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class TavernCat : MonoBehaviour
 {
     [Header("Assign these in the Inspector")]
-    [SerializeField] private Transform player;
     [SerializeField] private Transform otherRestSpot;
     [SerializeField] private Animator animator;
     [SerializeField] private SpriteRenderer catRenderer;
 
     [Header("Settings")]
-    [SerializeField] private float interactionDistance = 1.5f;
     [SerializeField] private float runSpeed = 2f;
     [SerializeField] private bool artworkFacesRight = true;
 
     private Vector3 startingPosition;
     private Vector3 destination;
+
     private bool running;
     private bool atOtherSpot;
+    private bool initialized;
+
+    public bool IsRunningAway => running;
 
     private static readonly int IsRunning =
         Animator.StringToHash("IsRunning");
 
-    private void Start()
+    private void Awake()
     {
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
@@ -30,11 +31,16 @@ public class TavernCat : MonoBehaviour
         if (catRenderer == null)
             catRenderer = GetComponentInChildren<SpriteRenderer>();
 
-        if (player == null || otherRestSpot == null ||
-            animator == null || catRenderer == null)
+        startingPosition = transform.position;
+        destination = startingPosition;
+
+        if (otherRestSpot == null ||
+            animator == null ||
+            catRenderer == null)
         {
             Debug.LogError(
-                "Assign all four references on the TavernCat script.",
+                "Assign Other Rest Spot, Animator, and Cat Renderer "
+                + "on TavernCat.",
                 this
             );
 
@@ -42,46 +48,42 @@ public class TavernCat : MonoBehaviour
             return;
         }
 
-        startingPosition = transform.position;
+        initialized = true;
         animator.SetBool(IsRunning, false);
     }
 
     private void Update()
     {
         if (running)
-        {
             MoveCat();
+    }
+
+    // Call this ONLY when the singing challenge fails.
+    public void RunAway()
+    {
+        if (!initialized || !isActiveAndEnabled || running)
             return;
-        }
 
-        Keyboard keyboard = Keyboard.current;
+        destination = atOtherSpot
+            ? startingPosition
+            : otherRestSpot.position;
 
-        if (keyboard != null &&
-            PlayerIsNearby() &&
-            keyboard.eKey.wasPressedThisFrame)
+        destination.z = transform.position.z;
+
+        float horizontalDirection =
+            destination.x - transform.position.x;
+
+        if (Mathf.Abs(horizontalDirection) > 0.01f)
         {
-            destination = atOtherSpot
-                ? startingPosition
-                : otherRestSpot.position;
+            bool movingRight = horizontalDirection > 0f;
 
-            // Keep the cat on its existing 2D depth.
-            destination.z = transform.position.z;
-
-            float horizontalDirection =
-                destination.x - transform.position.x;
-
-            if (Mathf.Abs(horizontalDirection) > 0.01f)
-            {
-                bool movingRight = horizontalDirection > 0f;
-
-                catRenderer.flipX = artworkFacesRight
-                    ? !movingRight
-                    : movingRight;
-            }
-
-            running = true;
-            animator.SetBool(IsRunning, true);
+            catRenderer.flipX = artworkFacesRight
+                ? !movingRight
+                : movingRight;
         }
+
+        running = true;
+        animator.SetBool(IsRunning, true);
     }
 
     private void MoveCat()
@@ -89,7 +91,7 @@ public class TavernCat : MonoBehaviour
         transform.position = Vector3.MoveTowards(
             transform.position,
             destination,
-            runSpeed * Time.deltaTime
+            Mathf.Max(0f, runSpeed) * Time.deltaTime
         );
 
         if (Vector3.Distance(transform.position, destination) < 0.01f)
@@ -100,37 +102,5 @@ public class TavernCat : MonoBehaviour
 
             animator.SetBool(IsRunning, false);
         }
-    }
-
-    private bool PlayerIsNearby()
-    {
-        return player != null &&
-            Vector2.Distance(player.position, transform.position)
-            <= interactionDistance;
-    }
-
-    private void OnGUI()
-    {
-        if (!enabled || running || !PlayerIsNearby())
-            return;
-
-        GUI.Box(
-            new Rect(
-                Screen.width / 2f - 130f,
-                Screen.height - 80f,
-                260f,
-                40f
-            ),
-            "Press E to approach the cat"
-        );
-    }
-
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(
-            transform.position,
-            interactionDistance
-        );
     }
 }
