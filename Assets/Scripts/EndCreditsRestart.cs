@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 public class EndCreditsRestart : MonoBehaviour
 {
     [SerializeField]
-    private string overworldSceneName = "OverWorld";
+    private string overworldSceneName = "Start";
 
     private void Update()
     {

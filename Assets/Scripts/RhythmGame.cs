@@ -17,9 +17,15 @@ public class RhythmGame : MonoBehaviour
 
     const int BEATS_PER_MEASURE = 4;
     float BEAT_LENGTH = 60f / RhythmSaveData.BPM;
-    const float PASS_PERCENT = 70f;
+    float passPercent = 70f;
     const int TARGET_MIDI_NOTE = 41;
 
+    private int d20Roll;
+    private bool d20Success;
+
+    public GameObject dicePanel;
+    public TMP_Text diceNumberText;
+    public RectTransform diceImage;
     List<int> fullRhythm = new();
 
     //--------------------------------------------------
@@ -110,6 +116,101 @@ public class RhythmGame : MonoBehaviour
             midiDevice = null;
         }
     }
+    IEnumerator RollD20()
+    {
+        float delay = 0.015f;
+
+        Vector3 startPos = diceImage.localPosition;
+
+        float rollAngle = 0f;
+
+        dicePanel.SetActive(true);
+
+        instructionText.text = "Rolling D20...";
+
+        for (int i = 0; i < 50; i++)
+        {
+            int tempRoll = Random.Range(1, 21);
+
+            diceNumberText.text = tempRoll.ToString();
+
+            // Spin fast at first, slower near the end
+            rollAngle += Random.Range(35f, 70f);
+
+            // Match position to rotation
+            diceImage.localPosition =
+                startPos +
+                new Vector3(
+                    Mathf.Sin(rollAngle * Mathf.Deg2Rad) * 150f,
+                    Mathf.Sin(rollAngle * Mathf.Deg2Rad * 2f) * 75f,
+                    0f
+                );
+
+            // Rotate the die
+            diceImage.localEulerAngles =
+                new Vector3(
+                    0f,
+                    0f,
+                    rollAngle
+                );
+
+            yield return new WaitForSeconds(delay);
+
+            // Gradually slow down
+            delay += 0.003f;
+        }
+
+        d20Roll = Random.Range(1, 21);
+
+        diceNumberText.text = d20Roll.ToString();
+
+        d20Success = d20Roll >= 12;
+
+        passPercent = d20Success ? 55f : 70f;
+
+        // Smooth settle
+        float settleTime = 0.5f;
+
+        Vector3 currentPos = diceImage.localPosition;
+        Quaternion currentRot = diceImage.localRotation;
+
+        float timer = 0f;
+
+        while (timer < settleTime)
+        {
+            timer += Time.deltaTime;
+
+            float t = timer / settleTime;
+
+            diceImage.localPosition =
+                Vector3.Lerp(
+                    currentPos,
+                    startPos,
+                    t
+                );
+
+            diceImage.localRotation =
+                Quaternion.Lerp(
+                    currentRot,
+                    Quaternion.identity,
+                    t
+                );
+
+            yield return null;
+        }
+
+        diceImage.localPosition = startPos;
+        diceImage.localRotation = Quaternion.identity;
+
+        instructionText.text =
+            d20Success
+            ? "Lucky Roll!\nD20 = " + d20Roll + "\nRequired Score Reduced to 55%"
+            : "D20 = " + d20Roll + "\nRequired Score Remains 70%";
+
+        yield return new WaitForSeconds(1.5f);
+
+        dicePanel.SetActive(false);
+    }
 
     //--------------------------------------------------
     // START
@@ -140,6 +241,27 @@ public class RhythmGame : MonoBehaviour
     {
 
         fullRhythm.Clear();
+        yield return StartCoroutine(RollD20());
+        if (d20Success)
+        {
+            yield return StartCoroutine(
+                WaitForEnter(
+                    "Lucky Roll! D20 = "
+                    + d20Roll
+                    + "\nRequired Score Reduced to 55%\nPress ENTER or X"
+                )
+            );
+        }
+        else
+        {
+            yield return StartCoroutine(
+                WaitForEnter(
+                    "D20 = "
+                    + d20Roll
+                    + "\nRequired Score Remains 70%\nPress ENTER or X"
+                )
+            );
+        }
 
         //--------------------------------
         // ROUND 1
@@ -585,7 +707,7 @@ public class RhythmGame : MonoBehaviour
         );
 
         if (
-            percent >= PASS_PERCENT
+            percent >= passPercent
         )
         {
             RhythmSaveData.SimonRhythm = new List<int>(fullRhythm);
