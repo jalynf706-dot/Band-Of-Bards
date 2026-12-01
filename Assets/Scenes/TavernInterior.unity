@@ -13403,11 +13403,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 540dc5f85df68428c8a247b720a46760, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TavernCat
-  player: {fileID: 436824752}
   otherRestSpot: {fileID: 676000190}
   animator: {fileID: 1062310465}
   catRenderer: {fileID: 1062310463}
-  interactionDistance: 1.5
   runSpeed: 2
   artworkFacesRight: 1
 --- !u!114 &1062310467
@@ -16396,7 +16394,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
